@@ -21,32 +21,41 @@ jobs:
         with:
           python-version: "3.12"
 
-      # 1. Ставимо компілятор і збираємо C++ ядро твоїм же build.bat -> travelcore.dll
+      # 1. Ставимо компілятор C++ (MinGW -> g++ у PATH після refreshenv)
       - name: Install MinGW
         run: choco install mingw -y
 
-      - name: Build C++ core
+      # 2. Збираємо ВЕСЬ C++ код програми (Models\Src\*.cpp + Controllers\Src\*.cpp)
+      #    у travelcore.dll — тим самим шляхом, що й локально: Code\run.bat --build-only
+      #    (всередині run.bat: пошук g++ -> clang++ -> MSVC cl).
+      - name: Build C++ core (travelcore.dll) via Code\run.bat --build-only
+        shell: cmd
         run: |
           refreshenv
-          .\Code\build.bat
+          call .\Code\run.bat --build-only
+          if %errorlevel% neq 0 exit /b 1
+          dir Code\Controllers\travelcore.dll
 
-      # 2. Залежності GUI + PyInstaller
+      # 3. Залежності GUI + PyInstaller
       - name: Install Python deps
         run: pip install pyinstaller PyQt6
 
-      # 3. Збираємо .exe у папку (onedir, без консолі) з головної точки входу Code\Main.py.
+      # 4. Збираємо .exe у папку (onedir, без консолі) з головної точки входу Code\Main.py.
       #    --paths Code\View — щоб PyInstaller знайшов модулі представлення
-      #    (app.py, main_window.py, travel_client.py, db_loader.py) і запакував їх.
+      #    (app.py, main_window.py, travel_client.py, db_loader.py, lane_types.py);
+      #    --add-binary/--add-data — dll ядра та картинки всередину exe (у _MEIPASS).
       - name: "Package app with PyInstaller (entry: Code\\Main.py)"
         run: |
           pyinstaller --noconfirm --clean --onedir --windowed `
             --paths Code\View `
+            --add-binary "Code\Controllers\travelcore.dll;." `
+            --add-data "Code\View\images;images" `
             --name TravelSystem `
             --distpath dist --workpath .pybuild --specpath .pybuild `
             Code\Main.py
 
-      # 4. Складаємо папку апки: View/ (exe) + Controllers/ (dll) + DataBase/ (json)
-      #    так, щоб відносні шляхи ../Controllers і ../DataBase з app.py знаходились
+      # 5. Складаємо папку апки: View/ (exe) + Controllers/ (dll) + DataBase/ (json),
+      #    щоб відносні шляхи ../Controllers і ../DataBase з app.py знаходились.
       - name: Compose app folder
         shell: cmd
         run: |
@@ -58,42 +67,53 @@ jobs:
           copy Code\DataBase\travel_db.json dist\TravelSystemApp\DataBase\
           xcopy Code\View\images dist\TravelSystemApp\View\images\ /E /I /Y
 
-      # 5. Файли запуску ЛЕЖАТЬ ЗОВНІ папки програми (на рівень вище, поруч з нею).
-      #    Шляхи у них ВІДНОСНІ, тому після розпакування архіву будь-де все працює.
-      #    (Раніше ярлик створювався з абсолютним шляхом раннера D:\a\... — тому був "пустий".)
-      - name: Create run.bat launcher (outside app folder)
+      # 6. Smoke-тест зібраного exe у консольному режимі (GUI на ранері не стартує)
+      - name: Smoke test the built exe (--console)
         shell: cmd
         run: |
-          (
-            echo @echo off
-            echo cd /d "%%~dp0TravelSystemApp\View"
-            echo start "" "TravelSystem.exe"
-          ) > dist\run.bat
+          dist\TravelSystemApp\View\TravelSystem.exe --console
+          if %errorlevel% neq 0 exit /b 1
 
-      - name: Create TravelSystem.lnk shortcut (outside app folder, relative paths)
+      # 7. run.bat ЛЕЖИТЬ ЗОВНІ папки програми (поруч із TravelSystemApp\).
+      #    Він запускає exe і ПЕРЕСТВОРЮЄ ярлик TravelSystem.lnk поруч із собою
+      #    з абсолютними шляхами до свого поточного розташування — тому після
+      #    розпакування архіву будь-де ярлик завжди робочий.
+      - name: Create run.bat launcher (outside app folder)
         shell: powershell
         run: |
-          Set-Location dist
-          $ws = New-Object -ComObject WScript.Shell
-          $lnk = $ws.CreateShortcut((Join-Path (Get-Location) 'TravelSystem.lnk'))
-          $lnk.TargetPath = 'TravelSystemApp\View\TravelSystem.exe'
-          $lnk.WorkingDirectory = 'TravelSystemApp\View'
-          $lnk.IconLocation = 'TravelSystemApp\View\TravelSystem.exe,0'
-          $lnk.Save()
+          $bat = @'
+          @echo off
+          chcp 65001 >nul
+          cd /d "%~dp0"
+          if not exist "TravelSystemApp\View\TravelSystem.exe" (
+              echo TravelSystemApp\View\TravelSystem.exe not found
+              exit /b 1
+          )
+          powershell -NoProfile -Command "$ws=New-Object -ComObject WScript.Shell;$l=$ws.CreateShortcut('%~dp0TravelSystem.lnk');$l.TargetPath='%~dp0TravelSystemApp\View\TravelSystem.exe';$l.WorkingDirectory='%~dp0TravelSystemApp\View';$l.IconLocation='%~dp0TravelSystemApp\View\TravelSystem.exe,0';$l.WindowStyle=1;$l.Save()" >nul 2>nul
+          start "" "TravelSystemApp\View\TravelSystem.exe"
+          '@
+          $bat | Set-Content -Path dist\run.bat -Encoding Ascii
 
-      # 6. Архівуємо: в архіві буде папка TravelSystemApp/ + run.bat + TravelSystem.lnk поруч з нею.
+      # 8. Нормальний ярлик TravelSystem.lnk поруч із run.bat: генератор .github\make_lnk.py
+      #    пише ВІДНОСНИЙ шлях (HasRelativePath, без абсолютного LinkInfo) — архів можна
+      #    розпакувати будь-де, ярлик резолвиться відносно своєї папки. А run.bat при
+      #    першому запуску ще й перестворює ярлик з абсолютними шляхами до актуального місця.
+      - name: Create TravelSystem.lnk shortcut (relative target -> TravelSystemApp\View\TravelSystem.exe)
+        run: python .github\make_lnk.py dist\TravelSystem.lnk TravelSystemApp\View\TravelSystem.exe TravelSystemApp\View TravelSystemApp\View\TravelSystem.exe,0
+
+      # 9. Архівуємо: в архіві папка TravelSystemApp\ + run.bat + TravelSystem.lnk поруч.
       #    Zip кладемо в корінь репо (не в dist), щоб він не потрапив сам у себе.
       - name: Zip
         run: powershell -NoProfile -Command "Compress-Archive -Path dist\* -DestinationPath TravelSystemApp-win.zip -Force"
 
-      # 7. Завжди прикріплюємо zip із .exe до артефактів збірки (завантажити можна зі вкладки Actions)
+      # 10. Завжди прикріплюємо zip із .exe до артефактів збірки (вкладка Actions)
       - name: Upload .exe artifact
         uses: actions/upload-artifact@v4
         with:
           name: TravelSystemApp-win
           path: TravelSystemApp-win.zip
 
-      # 8. Release з цим zip публікується автоматично лише при пуші тега v*
+      # 11. Release з цим zip публікується автоматично лише при пуші тега v*
       - name: Publish Release (tags only)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2

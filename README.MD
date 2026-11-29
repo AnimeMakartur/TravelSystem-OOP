@@ -75,13 +75,7 @@
     │   ├── travel_client.py     #   ctypes-обгортка над C API (loadData передає дані через ts_add_*)
     │   ├── main_window.py       #   головне вікно PyQt6 (каталог, план, метрики, шлях)
     │   └── app.py               #   логіка запуску: GUI (PyQt6) або --console (з Main.py)
-    ├── Tests/
-    │   ├── smoke_test.cpp       #   консольний тест ядра без GUI і без JSON (демо-дані в коді)
-    │   └── sample_db.json       #   демо-база з двома містами для Python-режиму --console
-    ├── build.bat                #   збірка DLL (Windows: g++ / clang++ / MSVC cl), прапорець --tests
-    ├── run.bat                  #   запуск програми: python Main.py (GUI/--console, --build)
-    ├── test.bat                 #   запуск smoke-тестів ядра
-    └── build.sh                 #   збірка .so (Linux/macOS: g++ / clang++), прапорець --tests
+    └── run.bat                  #   єдиний скрипт запуску: САМ збирає C++ ядро (travelcore.dll) і запускає програму
 ```
 
 ## Класи (відповідно до діаграми класів, розширено)
@@ -104,9 +98,9 @@
 ## Вимоги
 
 - **Docker** (рекомендовано): Docker Engine + Docker Compose v2.
-- **Локально**: Python 3.10+ із `PyQt6` (`pip install -r requirements.txt`) та компілятор
-  C++17: Windows — MinGW/MSYS2 (`g++`), LLVM (`clang++`) або MSVC Build Tools (`cl`);
-  Linux/macOS — `g++` або `clang++`.
+- **Локально**: Python 3.10+ із `PyQt6` (`pip install PyQt6`) та компілятор C++17 —
+  `g++` (MinGW/MSYS2), `clang++` (LLVM) або MSVC Build Tools (`cl`); `Code\run.bat`
+  знайде потрібний компілятор автоматично і сам збере `travelcore.dll`.
 
 ## Розгортання та запуск
 
@@ -115,52 +109,41 @@
 Windows (з кореня проєкту):
 
 ```bat
-Code\build.bat            REM або Code\build.bat --tests — ще й smoke-тест
-Code\run.bat              REM або вручну: cd Code && python Main.py   (GUI, потрібен pip install PyQt6)
+Code\\run.bat              REM сам збирає travelcore.dll (g++/clang++/MSVC — знайде автоматично) і запускає GUI
+Code\\run.bat --console    REM консольний режим (без GUI, PyQt6 не потрібен)
+Code\\run.bat --build-only REM лише перезібрати DLL і вийти
+REM або вручну: cd Code && python Main.py   (GUI, потрібен pip install PyQt6)
 ```
 
-Linux/macOS:
-
-```bash
-cd Code && chmod +x build.sh && ./build.sh        # або ./build.sh --tests
-python Main.py                                     # GUI
-```
-
-→ з'явиться `Code/Controllers/travelcore.dll` (Windows) або `libtravelcore.so` (Linux/macOS).
+→ з'явиться `Code/Controllers/travelcore.dll`.
 
 ### 3. Консольний режим (без GUI)
 
 ```bat
 cd Code
 python Main.py --console DataBase\travel_db.json
-REM або з демо-базою:  python Main.py --console Tests\sample_db.json
-```
-
-### 4. C++ smoke-тест (без Python і без JSON)
-
-Демо-дані задані прямо в коді тесту (C++ ядро JSON не парсить):
-
-```bat
-cd Code\Tests
-g++ -std=c++17 -Wall -Wextra -I ..\Models\Include -I ..\Controllers\Include smoke_test.cpp ..\Models\Src\*.cpp ..\Controllers\Src\Algorithms.cpp ..\Controllers\Src\TravelSystem.cpp -o smoke_test
-smoke_test
-REM або одразу зі скриптом збірки: Code\build.bat --tests / Code\test.bat  /  ./build.sh --tests
 ```
 
 ### 5. Збірка .exe через GitHub Actions
 
-Workflow `.github/workflows/release.yml` збирає Windows-.exe з точки входу
-`Code/Main.py` (PyInstaller, `--windowed`) на кожному пушу в `master` і вручну
-(`workflow_dispatch`): zip `TravelSystemApp-win.zip` прикріплюється до артефактів
-збірки у вкладці Actions. При пуші тега `v*` той самий zip автоматично
+Workflow `.github/workflows/release.yml` збирає **весь** код програми: спочатку
+C++ ядро у `travelcore.dll` (тим самим `Code\run.bat --build-only`, що й локально),
+потім Windows-.exe з точки входу `Code/Main.py` (PyInstaller, `--windowed`), далі —
+smoke-тест exe у консольному режимі. На кожному пушу в `master` і вручну
+(`workflow_dispatch`) zip `TravelSystemApp-win.zip` прикріплюється до артефактів
+збірки у вкладці Actions; при пуші тега `v*` той самий zip автоматично
 публікується як GitHub Release.
+
+В архіві: папка `TravelSystemApp\` (`View\TravelSystem.exe` + `Controllers\travelcore.dll`
++ `DataBase\travel_db.json`) і поруч із нею `run.bat` та ярлик `TravelSystem.lnk`
+(відносний шлях до `TravelSystemApp\View\TravelSystem.exe` — архів можна розпакувати
+будь-де). Запуск — подвійним кліком по `TravelSystem.lnk` або `run.bat`.
 
 ### 6. Наповнення бази даних
 
-`Code/DataBase/travel_db.json` у репозиторії — порожній шаблон
-(`{"cities": [], "destinations": [], "routes": []}`). Формат файлу та приклад
-записів із кількома містами й дорогами зі смугами транспорту — у
-`Code/DataBase/schema.md`; робочий приклад — `Code/Tests/sample_db.json`.
+`Code/DataBase/travel_db.json` у репозиторії — робоча база (міста + об'єкти + графи).
+Формат файлу та приклад записів із кількома містами й дорогами зі смугами
+транспорту — у `Code/DataBase/schema.md` (розділ «Приклад запису»).
 
 ## Зауваження
 

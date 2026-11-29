@@ -55,7 +55,7 @@ def findLibrary(explicitPath=None):
                 return candidate
     raise FileNotFoundError(
         "Core library not found (travelcore.dll / libtravelcore.so). "
-        "Build it first: Code\\build.bat or Code/build.sh. "
+        "Build it first: Code\\run.bat (or run.bat --build-only). "
         "Or set the path via the TRAVELCORE_LIB environment variable."
     )
 
