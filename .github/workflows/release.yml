@@ -30,10 +30,13 @@ jobs:
       #    bat-файла на ранері крихкий (навіть CRLF/LF дрібниця валить сценарій мовчки),
       #    а тут кожна команда має явну перевірку і dll обов'язково перевіряється в кінці.
       #    (Локально збирати й запускати можна як і раніше: Code\run.bat / run.bat --build-only.)
+      #    УВАГА: refreshenv обов'язково з call — без call bat-чейнінг зупиняє увесь
+      #    сценарій кроку одразу після refreshenv (і крок "зеленіє" з кодом 0, так і не
+      #    скомпілювавши dll — тому dll потім не знаходив compose).
       - name: Build C++ core (travelcore.dll)
         shell: cmd
         run: |
-          refreshenv
+          call refreshenv
           setlocal enabledelayedexpansion
           set "SOURCES="
           for %%F in (Code\Models\Src\*.cpp Code\Controllers\Src\*.cpp) do set "SOURCES=!SOURCES! %%F"
