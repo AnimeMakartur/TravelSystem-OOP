@@ -25,23 +25,31 @@ jobs:
       - name: Install MinGW
         run: choco install mingw -y
 
-      # 2. Збираємо ВЕСЬ C++ код програми (Models\Src\*.cpp + Controllers\Src\*.cpp)
-      #    у travelcore.dll — тим самим шляхом, що й локально: Code\run.bat --build-only
-      #    (всередині run.bat: пошук g++ -> clang++ -> MSVC cl).
-      #    УВАГА: шляхи абсолютні через %GITHUB_WORKSPACE% — run.bat заходить у свою
-      #    папку (pushd/popd, CWD не тікає), але так надійніше й видніше в логах.
-      - name: Build C++ core (travelcore.dll) via Code\run.bat --build-only
+      # 2. Збираємо ВЕСЬ C++ код програми (Models\Src\*.cpp + Controllers\Src\*.cpp) у travelcore.dll.
+      #    Компілятор кличемо НАПРЯМУ (g++ -> clang++), а не через Code\run.bat: cmd-парсинг
+      #    bat-файла на ранері крихкий (навіть CRLF/LF дрібниця валить сценарій мовчки),
+      #    а тут кожна команда має явну перевірку і dll обов'язково перевіряється в кінці.
+      #    (Локально збирати й запускати можна як і раніше: Code\run.bat / run.bat --build-only.)
+      - name: Build C++ core (travelcore.dll)
         shell: cmd
         run: |
           refreshenv
-          call "%GITHUB_WORKSPACE%\Code\run.bat" --build-only
+          setlocal enabledelayedexpansion
+          set "SOURCES="
+          for %%F in (Code\Models\Src\*.cpp Code\Controllers\Src\*.cpp) do set "SOURCES=!SOURCES! %%F"
+          where g++ >nul 2>nul
+          if %errorlevel%==0 (
+              g++ -std=c++17 -O2 -Wall -Wextra -shared -static -D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH -I Code\Models\Include -I Code\Controllers\Include !SOURCES! -o Code\Controllers\travelcore.dll
+          ) else (
+              clang++ -std=c++17 -O2 -Wall -Wextra -shared -static -D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH -I Code\Models\Include -I Code\Controllers\Include !SOURCES! -o Code\Controllers\travelcore.dll
+          )
           if %errorlevel% neq 0 exit /b 1
-          if not exist "%GITHUB_WORKSPACE%\Code\Controllers\travelcore.dll" (
-              echo travelcore.dll was NOT produced by run.bat --build-only
-              dir "%GITHUB_WORKSPACE%\Code\Controllers"
+          if not exist Code\Controllers\travelcore.dll (
+              echo travelcore.dll was NOT produced
+              dir Code\Controllers
               exit /b 1
           )
-          dir "%GITHUB_WORKSPACE%\Code\Controllers\travelcore.dll"
+          dir Code\Controllers\travelcore.dll
 
       # 3. Залежності GUI + PyInstaller
       - name: Install Python deps
@@ -64,16 +72,23 @@ jobs:
 
       # 5. Складаємо папку апки: View/ (exe) + Controllers/ (dll) + DataBase/ (json),
       #    щоб відносні шляхи ../Controllers і ../DataBase з app.py знаходились.
+      #    Кожна команда з || exit /b 1: у cmd наступна команда виконується навіть якщо
+      #    попередня впала, тому без перевірок copy/xcopy могли мовчки не скопіювати dll.
       - name: Compose app folder
         shell: cmd
         run: |
           REM View НЕ створюємо заздалегідь: інакше move покладе TravelSystem ВСЕРЕДИНУ View,
           REM а run.bat/lnk чекають exe прямо в TravelSystemApp\View\TravelSystem.exe
+          if not exist dist\TravelSystem\TravelSystem.exe (
+              echo PyInstaller output dist\TravelSystem\TravelSystem.exe not found
+              exit /b 1
+          )
           mkdir dist\TravelSystemApp\Controllers dist\TravelSystemApp\DataBase
-          move dist\TravelSystem dist\TravelSystemApp\View
-          copy Code\Controllers\travelcore.dll dist\TravelSystemApp\Controllers\
-          copy Code\DataBase\travel_db.json dist\TravelSystemApp\DataBase\
-          xcopy Code\View\images dist\TravelSystemApp\View\images\ /E /I /Y
+          move dist\TravelSystem dist\TravelSystemApp\View || exit /b 1
+          copy Code\Controllers\travelcore.dll dist\TravelSystemApp\Controllers\ || exit /b 1
+          copy Code\DataBase\travel_db.json dist\TravelSystemApp\DataBase\ || exit /b 1
+          xcopy Code\View\images dist\TravelSystemApp\View\images\ /E /I /Y || exit /b 1
+          dir dist\TravelSystemApp\View\TravelSystem.exe dist\TravelSystemApp\Controllers\travelcore.dll dist\TravelSystemApp\DataBase\travel_db.json
 
       # 6. Smoke-тест зібраного exe у консольному режимі (GUI на ранері не стартує)
       - name: Smoke test the built exe (--console)
