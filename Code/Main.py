@@ -16,6 +16,14 @@
 import os
 import sys
 
+# Консоль Windows може мати будь-яке кодування (напр. cp1252 на CI-ранерах чи EN-локалях),
+# і тоді print() українського тексту падає з UnicodeEncodeError (у зібраному exe — на
+# першому ж print у --console). Примусово виводимо UTF-8 із заміною незмаплених символів.
+# У windowed-режимі без консолі sys.stdout може бути None — тоді пропускаємо.
+for _stream in (sys.stdout, sys.stderr):
+    if _stream is not None and hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 CODE_DIR = os.path.dirname(os.path.abspath(__file__))
 VIEW_DIR = os.path.join(CODE_DIR, "View")
 if VIEW_DIR not in sys.path:

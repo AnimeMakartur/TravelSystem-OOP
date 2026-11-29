@@ -93,10 +93,14 @@ jobs:
           xcopy Code\View\images dist\TravelSystemApp\View\images\ /E /I /Y || exit /b 1
           dir dist\TravelSystemApp\View\TravelSystem.exe dist\TravelSystemApp\Controllers\travelcore.dll dist\TravelSystemApp\DataBase\travel_db.json
 
-      # 6. Smoke-тест зібраного exe у консольному режимі (GUI на ранері не стартує)
+      # 6. Smoke-тест зібраного exe у консольному режимі (GUI на ранері не стартує).
+      #    PYTHONUTF8=1 + chcp 65001: консоль ранера cp1252, і print українського тексту
+      #    без цього падає з UnicodeEncodeError (в app код уже є reconfigure, це запасний).
       - name: Smoke test the built exe (--console)
         shell: cmd
         run: |
+          set PYTHONUTF8=1
+          chcp 65001 >nul
           dist\TravelSystemApp\View\TravelSystem.exe --console
           if %errorlevel% neq 0 exit /b 1
 
