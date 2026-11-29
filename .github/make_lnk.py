@@ -17,6 +17,12 @@ import os
 import struct
 import sys
 
+# Консоль Windows (зокрема CI-ранер із cp1252) не вміє кирилицю в print —
+# перемикаємо stdout/stderr у UTF-8, щоб не падати з UnicodeEncodeError.
+for _s in (sys.stdout, sys.stderr):
+    if _s is not None and hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
+
 # LinkFlags (MS-SHLLINK 2.1.1)
 HAS_RELATIVE_PATH = 0x08
 HAS_WORKING_DIR = 0x10

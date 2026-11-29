@@ -14,6 +14,10 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
+    env:
+      # консоль ранера cp1252: без цього будь-який python-скрипт із кирилицею в print
+      # падає з UnicodeEncodeError (make_lnk.py, smoke-тест тощо)
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
 
