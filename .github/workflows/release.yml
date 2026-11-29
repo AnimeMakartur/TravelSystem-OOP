@@ -28,13 +28,20 @@ jobs:
       # 2. Збираємо ВЕСЬ C++ код програми (Models\Src\*.cpp + Controllers\Src\*.cpp)
       #    у travelcore.dll — тим самим шляхом, що й локально: Code\run.bat --build-only
       #    (всередині run.bat: пошук g++ -> clang++ -> MSVC cl).
+      #    УВАГА: шляхи абсолютні через %GITHUB_WORKSPACE% — run.bat заходить у свою
+      #    папку (pushd/popd, CWD не тікає), але так надійніше й видніше в логах.
       - name: Build C++ core (travelcore.dll) via Code\run.bat --build-only
         shell: cmd
         run: |
           refreshenv
-          call .\Code\run.bat --build-only
+          call "%GITHUB_WORKSPACE%\Code\run.bat" --build-only
           if %errorlevel% neq 0 exit /b 1
-          dir Code\Controllers\travelcore.dll
+          if not exist "%GITHUB_WORKSPACE%\Code\Controllers\travelcore.dll" (
+              echo travelcore.dll was NOT produced by run.bat --build-only
+              dir "%GITHUB_WORKSPACE%\Code\Controllers"
+              exit /b 1
+          )
+          dir "%GITHUB_WORKSPACE%\Code\Controllers\travelcore.dll"
 
       # 3. Залежності GUI + PyInstaller
       - name: Install Python deps

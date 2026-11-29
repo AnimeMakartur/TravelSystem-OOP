@@ -12,9 +12,16 @@ REM   run.bat --build [args...]      — примусово перезібрат
 REM   run.bat --build-only           — лише зібрати travelcore.dll і вийти
 REM
 REM Збірка ядра: порядок пошуку компілятора g++ -> clang++ -> MSVC cl.
+REM УВАГА: скрипт НЕ змінює поточну папку викликника (pushd/popd), тому
+REM його безпечно викликати через call з будь-якого каталогу.
 REM ================================================================
-cd /d "%~dp0"
+pushd "%~dp0" || exit /b 1
+call :main %*
+set "RC=%errorlevel%"
+popd
+exit /b %RC%
 
+:main
 set "NEED_BUILD=0"
 set "BUILD_ONLY=0"
 set "ARGS="
