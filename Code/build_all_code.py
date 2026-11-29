@@ -31,9 +31,13 @@ FILES = [
     "Controllers/Src/c_api.cpp",
     "View/app.py",
     "View/db_loader.py",
+    "View/formatters.py",
     "View/lane_types.py",
     "View/main_window.py",
+    "View/profile_page.py",
+    "View/styles.py",
     "View/travel_client.py",
+    "View/ui_config.py",
 ]
 
 

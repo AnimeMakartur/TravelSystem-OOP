@@ -2,302 +2,29 @@
 БД travel_db.json автозавантажується при старті — за кулісами, без кнопок вибору файлу."""
 
 import os
+
 from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QColor, QPainter, QPixmap
 from PyQt6.QtWidgets import *
+
+from formatters import fmt_transport, item
+from profile_page import ProfilePage
+from styles import AppStyleSheet  # reexport for app.py: from main_window import AppStyleSheet
 from travel_client import TravelClient, appBaseDir
+from ui_config import (
+    CatalogColumns,
+    CatalogNumeric,
+    CatalogSearchColumns,
+    HotelMarkers,
+    PathColumns,
+    PlanColumns,
+    SortAscending,
+    SortColumnMap,
+    SortOptions,
+)
 
 DefaultDb = os.path.normpath(
     os.path.join(appBaseDir(), "..", "DataBase", "travel_db.json")
 )
-
-# Задник сторінки створення профілю туриста — фото з View/images
-_ViewDir = appBaseDir()
-ProfileBgImage = os.path.normpath(
-    os.path.join(_ViewDir, "images", "istockphoto-1477997501-1024x1024.jpg")
-)
-if not os.path.exists(ProfileBgImage):
-    # фолбек на колишнє розміщення в корені репозиторію
-    _legacy = os.path.normpath(
-        os.path.join(_ViewDir, "..", "..", "istockphoto-1477997501-1024x1024.jpg")
-    )
-    if os.path.exists(_legacy):
-        ProfileBgImage = _legacy
-
-# Основна кольорова тема застосунку: синій + білий.
-# Базове правило QWidget — щоб ЛЮБИЙ віджет (у т.ч. при темній системній палітрі)
-# мав білий фон і темний текст: без нього лишки теми та "білий текст на білому".
-AppStyleSheet = """
-QWidget {
-    background: #ffffff;
-    color: #1a2b4a;
-}
-QMainWindow, QStackedWidget, QDialog {
-    background: #ffffff;
-}
-QLabel {
-    color: #1a2b4a;
-}
-QGroupBox {
-    background: #ffffff;
-    border: 1px solid #c9d9f5;
-    border-radius: 8px;
-    margin-top: 14px;
-    padding: 10px;
-    font-weight: bold;
-}
-QGroupBox::title {
-    subcontrol-origin: margin;
-    subcontrol-position: top left;
-    left: 12px;
-    padding: 0 6px;
-    color: #1a4fb0;
-    background: #ffffff;
-}
-QPushButton {
-    background: #2d6cdf;
-    color: #ffffff;
-    border: none;
-    border-radius: 6px;
-    padding: 7px 16px;
-    font-weight: bold;
-}
-QPushButton:hover {
-    background: #1a4fb0;
-}
-QPushButton:pressed {
-    background: #143c8a;
-}
-QPushButton:disabled {
-    background: #b9cff2;
-    color: #f0f5ff;
-}
-QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit {
-    background: #ffffff;
-    border: 1px solid #c9d9f5;
-    border-radius: 6px;
-    padding: 5px 8px;
-    color: #1a2b4a;
-    selection-background-color: #2d6cdf;
-    selection-color: #ffffff;
-}
-QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus {
-    border: 1px solid #2d6cdf;
-}
-QTextEdit:focus {
-    border: 1px solid #2d6cdf;
-}
-QComboBox QAbstractItemView {
-    background: #ffffff;
-    color: #1a2b4a;
-    border: 1px solid #c9d9f5;
-    selection-background-color: #e8f0fd;
-    selection-color: #1a4fb0;
-}
-QMenu {
-    background: #ffffff;
-    color: #1a2b4a;
-    border: 1px solid #c9d9f5;
-}
-QMenu::item:selected {
-    background: #2d6cdf;
-    color: #ffffff;
-}
-QToolTip {
-    background: #ffffff;
-    color: #1a2b4a;
-    border: 1px solid #c9d9f5;
-}
-QScrollBar:vertical, QScrollBar:horizontal {
-    background: #f2f7ff;
-    border: none;
-}
-QScrollBar:vertical {
-    width: 12px;
-}
-QScrollBar:horizontal {
-    height: 12px;
-}
-QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
-    background: #c9d9f5;
-    border-radius: 6px;
-    min-height: 24px;
-    min-width: 24px;
-}
-QScrollBar::handle:vertical:hover, QScrollBar::handle:horizontal:hover {
-    background: #2d6cdf;
-}
-QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical,
-QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
-    height: 0;
-    width: 0;
-}
-QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical,
-QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
-    background: transparent;
-}
-QCheckBox {
-    color: #1a2b4a;
-    spacing: 6px;
-}
-QCheckBox::indicator {
-    width: 16px;
-    height: 16px;
-    border: 1px solid #c9d9f5;
-    border-radius: 4px;
-    background: #ffffff;
-}
-QCheckBox::indicator:checked {
-    background: #2d6cdf;
-    border-color: #2d6cdf;
-}
-QTableWidget, QTreeWidget {
-    background: #ffffff;
-    alternate-background-color: #f2f7ff;
-    gridline-color: #d7e4fa;
-    border: 1px solid #c9d9f5;
-    selection-background-color: #2d6cdf;
-    selection-color: #ffffff;
-    color: #1a2b4a;
-}
-QHeaderView::section {
-    background: #2d6cdf;
-    color: #ffffff;
-    border: none;
-    padding: 6px;
-    font-weight: bold;
-}
-QTabWidget::pane {
-    border: 1px solid #c9d9f5;
-    background: #ffffff;
-    border-radius: 6px;
-}
-QTabBar::tab {
-    background: #e8f0fd;
-    color: #1a4fb0;
-    padding: 8px 18px;
-    border-top-left-radius: 6px;
-    border-top-right-radius: 6px;
-    margin-right: 2px;
-    font-weight: bold;
-}
-QTabBar::tab:selected {
-    background: #2d6cdf;
-    color: #ffffff;
-}
-QStatusBar {
-    background: #1a4fb0;
-    color: #ffffff;
-}
-QSplitter::handle {
-    background: #c9d9f5;
-}
-"""
-
-# Теги інтересів: (категорія, [(ключ_для_ядра, підпис_UI), ...])
-InterestCategories = [
-    (
-        "Thematic interests",
-        [
-            ("history", "History"),
-            ("architecture", "Architecture"),
-            ("art", "Art"),
-            ("science_tech", "Science and Technology"),
-            ("nature", "Nature"),
-            ("religion", "Religion and Temples"),
-            ("entertainment", "Entertainment"),
-            ("gastronomy", "Gastronomy"),
-            ("shopping", "Shopping"),
-            ("panoramic", "Panoramas"),
-        ],
-    ),
-    (
-        "Space and location format",
-        [
-            ("outdoor", "Outdoor"),
-            ("indoor", "Indoor"),
-            ("scenic_route", "Scenic pedestrian routes"),
-        ],
-    ),
-    (
-        "Pace and duration",
-        [
-            ("quick_visit", "Quick visit (15–45 min)"),
-            ("deep_dive", "Deep dive (1.5–3+ h)"),
-            ("relaxing", "Relaxing"),
-            ("active", "Active leisure"),
-        ],
-    ),
-    (
-        "Budget and audience",
-        [
-            ("free_entry", "Free entry"),
-            ("budget_friendly", "Budget friendly"),
-            ("premium", "Premium / Exclusive"),
-            ("family_friendly", "Family friendly"),
-            ("nightlife", "Nightlife"),
-            ("accessible", "Accessible"),
-        ],
-    ),
-]
-AllInterestKeys = [k for _, items in InterestCategories for k, _ in items]
-DefaultInterests = {"history", "architecture"}
-HotelMarkers = {"hotel", "hotels", "hostel", "accommodation", "lodging"}
-CatalogColumns = ["Type", "Name", "Price, EUR", "Rating", "Opens", "Closes", "Tags", "Details"]
-CatalogNumeric = {2, 3, 4, 5}
-CatalogSearchColumns = (0, 1, 6, 7)
-SortOptions = ["No sorting", "Relevance ↓", "Price ↑", "Price ↓", "Rating ↓"]
-SortColumnMap = {2: 2, 3: 2, 4: 3}
-SortAscending = {2: True, 3: False, 4: False}
-PlanColumns = ["Step", "Time, h", "Cost, EUR", "Details"]
-PathColumns = ["Transfer", "Distance, km", "Time, h", "Cost, EUR", "Chosen transport / line"]
-TagChipStyle = (
-    "QPushButton { border: 1px solid #c9d9f5; border-radius: 10px; padding: 3px 10px;"
-    " background: #ffffff; color: #1a4fb0; }"
-    "QPushButton:hover { border-color: #2d6cdf; background: #e8f0fd; }"
-    "QPushButton:checked { background: #2d6cdf; color: #ffffff; border-color: #2d6cdf; }"
-)
-
-
-def _item(value, text=None, numeric=False):
-    t = text if text is not None else (f"{value:g}" if numeric else str(value))
-    it = QTableWidgetItem(t)
-    it.setData(Qt.ItemDataRole.EditRole, float(value) if numeric else str(value))
-    return it
-
-
-def _fmtTransport(lane):
-    t = lane.get("transportUkr") or lane.get("description") or lane.get("type", "")
-    rn = lane.get("routeName", "")
-    return f"{t} «{rn}»" if rn else t
-
-
-class _BackgroundPage(QWidget):
-    """Сторінка з фоновим фото: картинка розтягується на весь віджет (cover)."""
-
-    def __init__(self, imagePath, parent=None):
-        super().__init__(parent)
-        self._bg = QPixmap(imagePath)
-
-    def paintEvent(self, event):
-        super().paintEvent(event)
-        if self._bg.isNull():
-            return
-        painter = QPainter(self)
-        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-        scaled = self._bg.scaled(
-            self.size(),
-            Qt.AspectRatioMode.KeepAspectRatioByExpanding,
-            Qt.TransformationMode.SmoothTransformation,
-        )
-        painter.drawPixmap(
-            (self.width() - scaled.width()) // 2,
-            (self.height() - scaled.height()) // 2,
-            scaled,
-        )
-        # легке синє тонування поверх фото — під колірну тему застосунку
-        painter.fillRect(self.rect(), QColor(26, 79, 176, 28))
-
 
 class MainWindow(QMainWindow):
     def __init__(self, dbPath=None):
@@ -309,7 +36,6 @@ class MainWindow(QMainWindow):
         self.cities = []
         self.lastPlan = None
         self._searchText = ""
-        self.tagButtons = {}
         self.dbPath = os.path.normpath(dbPath) if dbPath else DefaultDb
         self._buildUi()
         self._connectClient()
@@ -357,81 +83,35 @@ class MainWindow(QMainWindow):
     def _buildUi(self):
         self.stack = QStackedWidget(self)
         self.setCentralWidget(self.stack)
-        self.stack.addWidget(self._buildProfilePage())
+        self.profilePage = ProfilePage()
+        self.profilePage.profileSubmitted.connect(self.onProfileSubmitted)
+        self.stack.addWidget(self.profilePage)
         self.stack.addWidget(self._buildPlannerPage())
         self.stack.setCurrentIndex(0)
 
-    def _buildProfilePage(self):
-        page = _BackgroundPage(ProfileBgImage)
-        outer = QVBoxLayout(page)
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QScrollArea.Shape.NoFrame)
-        scroll.setStyleSheet(
-            "QScrollArea, QScrollArea > QWidget { background: transparent; border: none; }"
+    def onProfileSubmitted(self, params):
+        if not self._requireClient():
+            return
+        if not params["name"].strip():
+            self._showError("Profile not filled", "Input your name")
+            return
+        if not params["tags"]:
+            self._showError("Profile not filled", "Chose tags, min one required")
+            return
+        try:
+            self._applyProfile(params)
+        except Exception as e:
+            self._showError("Profile error", str(e))
+            return
+        self.stack.setCurrentIndex(1)
+        if self.cities:
+            self.comboCity.setCurrentIndex(0)
+            self.onCityChanged(0)
+        p = self.client.getProfile()
+        carNote = "has a car (direct drives)" if p.get("hasCar") else "no car (walk/bike/transit)"
+        self.statusBar().showMessage(
+            f"Profile applied: {p.get('name')}, tags: {', '.join(p.get('interests', []))}, {carNote}. Chosen city: {self.comboCity.currentText()}."
         )
-        inner = QWidget()
-        inner.setObjectName("profileCard")
-        inner.setMaximumWidth(1000)
-        inner.setStyleSheet(
-            "#profileCard { background-color: rgba(255, 255, 255, 0.92); border-radius: 14px; }"
-        )
-        lay = QVBoxLayout(inner)
-        lay.setContentsMargins(20, 20, 20, 20)
-        scroll.setWidget(inner)
-        row = QHBoxLayout()
-        row.addStretch(1)
-        row.addWidget(scroll, 3)
-        row.addStretch(1)
-        outer.addLayout(row, 1)
-
-        gb = self._group("Tourist Profile", QFormLayout)
-        form = gb.layout()
-        self.editName = QLineEdit("Tourist")
-        form.addRow("Name:", self.editName)
-        self.spinBudget = self._spin(QDoubleSpinBox, 0, 10_000_000, 20, " €")
-        form.addRow("Budget:", self.spinBudget)
-        self.comboBudgetMode = self._combo(["on day", "for the whole trip"])
-        form.addRow("Budget mode:", self.comboBudgetMode)
-        self.spinDays = self._spin(QSpinBox, 1, 30, 2)
-        form.addRow("Trip duration (days):", self.spinDays)
-        self.spinTime = self._spin(QDoubleSpinBox, 1, 24, 8, " h")
-        form.addRow("Hours per day:", self.spinTime)
-        self.chkHasCar = QCheckBox("Has a car")
-        self.chkHasCar.setChecked(False)
-        form.addRow("Transport:", self.chkHasCar)
-        lay.addWidget(gb)
-
-        gbTags = self._group("Interests (tags)")
-        tagsLay = gbTags.layout()
-        for catTitle, items in InterestCategories:
-            catBox = self._group(catTitle, QGridLayout)
-            grid = catBox.layout()
-            for i, (key, label) in enumerate(items):
-                chip = QPushButton(label)
-                chip.setCheckable(True)
-                chip.setChecked(key in DefaultInterests)
-                chip.setStyleSheet(TagChipStyle)
-                chip.setToolTip(key)
-                chip.toggled.connect(self.onTagToggled)
-                self.tagButtons[key] = chip
-                grid.addWidget(chip, i // 3, i % 3)
-            tagsLay.addWidget(catBox)
-        tagsLay.addWidget(self._label("Selected tag keys:"))
-        self.lblSelectedTags = self._label("", wrap=True, gray=True)
-        tagsLay.addWidget(self.lblSelectedTags)
-        self._updateSelectedTagsLabel()
-        lay.addWidget(gbTags)
-
-        btnRow = QHBoxLayout()
-        btnRow.addStretch(1)
-        self.btnContinue = self._btn(
-            "Apply profile and proceed to city selection →", self.onContinueProfile
-        )
-        btnRow.addWidget(self.btnContinue)
-        lay.addLayout(btnRow)
-        lay.addStretch(1)
-        return page
 
     def _buildPlannerPage(self):
         page = QWidget()
@@ -583,13 +263,8 @@ class MainWindow(QMainWindow):
         return self._comboId(self.comboStart)
 
     def _selectedTags(self):
-        return [
-            k for k in AllInterestKeys if k in self.tagButtons and self.tagButtons[k].isChecked()
-        ]
+        return self.profilePage.selectedTags()
 
-    def _updateSelectedTagsLabel(self):
-        tags = self._selectedTags()
-        self.lblSelectedTags.setText(", ".join(tags) if tags else "—")
 
     @staticmethod
     def _isHotel(dest):
@@ -597,24 +272,27 @@ class MainWindow(QMainWindow):
         tags = {str(t).lower() for t in dest.get("tags", [])}
         return bool(tags & HotelMarkers) or any(m in text for m in ("hotel", "hostel", "готель"))
 
-    def _applyProfile(self):
+    def _applyProfile(self, params=None):
+        if params is None:
+            params = self.profilePage.profileParams()
         self.client.setTourist(
-            self.editName.text().strip() or "Tourist",
-            self.spinBudget.value(),
-            self.comboBudgetMode.currentIndex() == 1,
-            self.spinDays.value(),
-            self.spinTime.value(),
-            self._selectedTags(),
+            params["name"].strip() or "Tourist",
+            params["budget"],
+            params["budgetModeTotal"],
+            params["days"],
+            params["hoursPerDay"],
+            params["tags"],
             cityId=self._currentCityId(),
-            hasCar=self.chkHasCar.isChecked(),
+            hasCar=params["hasCar"],
         )
+
 
     def _fillCities(self):
         self.comboCity.blockSignals(True)
         self.comboCity.clear()
         for c in self.cities:
-            label = (
-                f"{c['name']} (id={c['id']}" + (f", {c['region']}" if c.get("region") else "") + ")"
+            label = c["name"] + (
+                f" — {c['region']}" if c.get("region") and c["region"] != c["name"] else ""
             )
             self.comboCity.addItem(label, c["id"])
         self.comboCity.blockSignals(False)
@@ -641,7 +319,7 @@ class MainWindow(QMainWindow):
             key=lambda d: str(d.get("name", "")),
         )
         for h in hotels:
-            self.comboStart.addItem(f"{h['name']} (id={h['id']})", h["id"])
+            self.comboStart.addItem(h["name"], h["id"])
         self.comboStart.blockSignals(False)
         self.lblStartHint.setText(
             f"Готелів у місті: {len(hotels)} — старт маршруту обирається зі списку."
@@ -660,7 +338,7 @@ class MainWindow(QMainWindow):
             key=lambda d: str(d.get("name", "")),
         )
         for d in dests:
-            self.comboTo.addItem(f"{d['name']} (id={d['id']})", d["id"])
+            self.comboTo.addItem(d["name"], d["id"])
         self.comboTo.blockSignals(False)
 
     def _fillCatalogTable(self, rows):
@@ -680,7 +358,7 @@ class MainWindow(QMainWindow):
                 d.get("details", ""),
             ]
             for col, v in enumerate(vals):
-                self.tableCatalog.setItem(r, col, _item(v, numeric=col in CatalogNumeric))
+                self.tableCatalog.setItem(r, col, item(v, numeric=col in CatalogNumeric))
         self.tableCatalog.setSortingEnabled(True)
         self._applySearchFilter()
         self.lblCatalogInfo.setText(f"Showing destinations: {self.tableCatalog.rowCount()}")
@@ -721,33 +399,6 @@ class MainWindow(QMainWindow):
             f"Database loaded automatically: {self.dbPath} — fill in the tourist profile"
         )
         self.stack.setCurrentIndex(0)
-
-    def onTagToggled(self, _checked):
-        self._updateSelectedTagsLabel()
-
-    def onContinueProfile(self):
-        if not self._requireClient():
-            return
-        if not self.editName.text().strip():
-            self._showError("Profile not filled", "Input your name")
-            return
-        if not self._selectedTags():
-            self._showError("Profile not filled", "Chose tags, min one required")
-            return
-        try:
-            self._applyProfile()
-        except Exception as e:
-            self._showError("Profile error", str(e))
-            return
-        self.stack.setCurrentIndex(1)
-        if self.cities:
-            self.comboCity.setCurrentIndex(0)
-            self.onCityChanged(0)
-        p = self.client.getProfile()
-        carNote = "has a car (direct drives)" if p.get("hasCar") else "no car (walk/bike/transit)"
-        self.statusBar().showMessage(
-            f"Profile applied: {p.get('name')}, tags: {', '.join(p.get('interests', []))}, {carNote}. Chosen city: {self.comboCity.currentText()}."
-        )
 
     def onBackToProfile(self):
         self.stack.setCurrentIndex(0)
@@ -849,7 +500,7 @@ class MainWindow(QMainWindow):
                             f"→ transfer {t.get('fromName', t['fromId'])} → {t.get('toName', t['toId'])}",
                             f"{t['timeHours']:.3f}",
                             f"{t['cost']:g}",
-                            f"{t['distanceKm']:g} km — {_fmtTransport(t.get('lane', {}))}",
+                            f"{t['distanceKm']:g} km — {fmt_transport(t.get('lane', {}))}",
                         ],
                     )
                     tTime += t["timeHours"]
@@ -919,7 +570,7 @@ class MainWindow(QMainWindow):
                     f"{s['distanceKm']:g}",
                     f"{s['timeHours']:.3f}",
                     f"{s['cost']:g}",
-                    _fmtTransport(s.get("lane", {})),
+                    fmt_transport(s.get("lane", {})),
                 ],
             )
             tTime += s["timeHours"]
