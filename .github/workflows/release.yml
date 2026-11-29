@@ -42,14 +42,16 @@ jobs:
 
       # 4. Збираємо .exe у папку (onedir, без консолі) з головної точки входу Code\Main.py.
       #    --paths Code\View — щоб PyInstaller знайшов модулі представлення
-      #    (app.py, main_window.py, travel_client.py, db_loader.py, lane_types.py);
-      #    --add-binary/--add-data — dll ядра та картинки всередину exe (у _MEIPASS).
+      #    (app.py, main_window.py, travel_client.py, db_loader.py, lane_types.py).
+      #    УВАГА: --specpath .pybuild зсуває базу відносних шляхів у .spec до .pybuild,
+      #    тому --add-binary/--add-data задаємо АБСОЛЮТНИМИ шляхами через $env:GITHUB_WORKSPACE
+      #    (інакше PyInstaller шукає dll у .pybuild\Code\Controllers\... і падає).
       - name: "Package app with PyInstaller (entry: Code\\Main.py)"
         run: |
           pyinstaller --noconfirm --clean --onedir --windowed `
             --paths Code\View `
-            --add-binary "Code\Controllers\travelcore.dll;." `
-            --add-data "Code\View\images;images" `
+            --add-binary "$env:GITHUB_WORKSPACE\Code\Controllers\travelcore.dll;." `
+            --add-data "$env:GITHUB_WORKSPACE\Code\View\images;images" `
             --name TravelSystem `
             --distpath dist --workpath .pybuild --specpath .pybuild `
             Code\Main.py
