@@ -48,24 +48,32 @@ if %errorlevel% neq 0 (
 :build_ok
 if %BUILD_ONLY%==1 exit /b 0
 
-where python >nul 2>nul
+REM У PATH може бути кілька python (зокрема заглушка Microsoft Store у WindowsApps),
+REM і не факт, що той python, що перший у PATH, бачить пакети з pip.
+REM Тому вибираємо інтерпретатор за ФАКТИЧНИМ import і запускаємо програму ним же.
+set "PYTHON="
+echo %ARGS% | findstr /i /c:"--console" >nul
 if %errorlevel% neq 0 (
-    echo Помилка: не знайдено python у PATH.
+    REM GUI: потрібен інтерпретатор зі встановленим PyQt6
+    if not defined PYTHON python -c "import PyQt6" >nul 2>nul && set "PYTHON=python"
+    if not defined PYTHON py -3 -c "import PyQt6" >nul 2>nul && set "PYTHON=py -3"
+    if not defined PYTHON python3 -c "import PyQt6" >nul 2>nul && set "PYTHON=python3"
+) else (
+    REM --console: PyQt6 не потрібен, достатньо будь-якого робочого python
+    if not defined PYTHON python -c "import sys" >nul 2>nul && set "PYTHON=python"
+    if not defined PYTHON py -3 -c "import sys" >nul 2>nul && set "PYTHON=py -3"
+    if not defined PYTHON python3 -c "import sys" >nul 2>nul && set "PYTHON=python3"
+)
+if not defined PYTHON (
+    echo Помилка: не знайдено робочий python у PATH; для GUI потрібен ще й PyQt6.
+    echo Встановіть PyQt6 у той самий інтерпретатор, який стартує першим:
+    echo     python -m pip install PyQt6
+    echo або через py-лаунчер:  py -3 -m pip install PyQt6
     exit /b 1
 )
 
-REM PyQt6 потрібен лише для GUI; у --console режимі перевірку пропускаємо
-echo %ARGS% | findstr /i /c:"--console" >nul
-if %errorlevel% neq 0 (
-    python -c "import PyQt6" >nul 2>nul
-    if %errorlevel% neq 0 (
-        echo Помилка: не встановлено PyQt6. Встановіть: pip install PyQt6
-        exit /b 1
-    )
-)
-
-echo === Запуск TravelSystem ===
-python Main.py %ARGS%
+echo === Запуск TravelSystem (%PYTHON%) ===
+%PYTHON% Main.py %ARGS%
 exit /b %errorlevel%
 
 REM ================================================================
