@@ -4,7 +4,6 @@
 
     python Main.py                  — GUI (PyQt6), база DataBase/travel_db.json
     python Main.py <файл_бд.json>   — GUI з вказаною базою
-    python Main.py --console [бд]   — консольний режим (без вікна)
 
 .exe збирається через GitHub Actions (PyInstaller, див.
 .github/workflows/release.yml) саме з цього файла.
@@ -17,9 +16,8 @@ import os
 import sys
 
 # Консоль Windows може мати будь-яке кодування (напр. cp1252 на CI-ранерах чи EN-локалях),
-# і тоді print() українського тексту падає з UnicodeEncodeError (у зібраному exe — на
-# першому ж print у --console). Примусово виводимо UTF-8 із заміною незмаплених символів.
-# У windowed-режимі без консолі sys.stdout може бути None — тоді пропускаємо.
+# і тоді print() українського тексту падає з UnicodeEncodeError. Примусово виводимо UTF-8
+# із заміною незмаплених символів. У windowed-режимі без консолі sys.stdout може бути None — тоді пропускаємо.
 for _stream in (sys.stdout, sys.stderr):
     if _stream is not None and hasattr(_stream, "reconfigure"):
         _stream.reconfigure(encoding="utf-8", errors="replace")

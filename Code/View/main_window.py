@@ -14,8 +14,6 @@ from ui_config import (
     CatalogColumns,
     CatalogNumeric,
     CatalogSearchColumns,
-    HotelMarkers,
-    PathColumns,
     PlanColumns,
     SortAscending,
     SortColumnMap,
@@ -147,34 +145,12 @@ class MainWindow(QMainWindow):
         gbCity.layout().addWidget(self.lblCityDesc)
         lay.addWidget(gbCity)
 
-        gbStart = self._group("2. Starting point of the route (city hotel)")
-        sRow = QHBoxLayout()
-        sRow.addWidget(QLabel("Hotel:"))
-        self.comboStart = self._combo([], self.onStartChanged)
-        sRow.addWidget(self.comboStart, 1)
-        gbStart.layout().addLayout(sRow)
-        self.lblStartHint = self._label("", wrap=True, gray=True)
-        gbStart.layout().addWidget(self.lblStartHint)
-        lay.addWidget(gbStart)
-
-        gbAct = self._group("3. Actions")
+        gbAct = self._group("2. Actions")
         act = gbAct.layout()
         act.addWidget(self._btn("Catalog of the selected city", self.onShowCatalog))
         act.addWidget(self._btn("Filter by tourist parameters", self.onFilter))
         act.addWidget(self._btn("Sort by relevance", self.onSorted))
         act.addWidget(self._btn("Generate personalized plan", self.onGenerate))
-        pRow = QHBoxLayout()
-        pRow.addWidget(QLabel("To:"))
-        self.comboTo = self._combo([])
-        pRow.addWidget(self.comboTo, 1)
-        act.addLayout(pRow)
-        bRow = QHBoxLayout()
-        self.chkBudget = QCheckBox("Custom path budget:")
-        bRow.addWidget(self.chkBudget)
-        self.spinPathBudget = self._spin(QDoubleSpinBox, 0, 1_000_000, 10, " €")
-        bRow.addWidget(self.spinPathBudget)
-        act.addLayout(bRow)
-        act.addWidget(self._btn("Find shortest path from the hotel (Dijkstra)", self.onFindPath))
         lay.addWidget(gbAct)
         lay.addStretch(1)
         return scroll
@@ -219,16 +195,6 @@ class MainWindow(QMainWindow):
 
         tab = QWidget()
         lay = QVBoxLayout(tab)
-        self.treePath = QTreeWidget()
-        self.treePath.setHeaderLabels(PathColumns)
-        self.treePath.header().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
-        lay.addWidget(self.treePath)
-        self.lblPathTotal = QLabel("")
-        lay.addWidget(self.lblPathTotal)
-        self.tabs.addTab(tab, "Path (Dijkstra)")
-
-        tab = QWidget()
-        lay = QVBoxLayout(tab)
         self.lblMetrics = self._label("Plan not generated yet", wrap=True)
         lay.addWidget(self.lblMetrics)
         self.txtSummary = QTextEdit()
@@ -259,18 +225,8 @@ class MainWindow(QMainWindow):
     def _currentCityId(self):
         return self._comboId(self.comboCity)
 
-    def _currentStartId(self):
-        return self._comboId(self.comboStart)
-
     def _selectedTags(self):
         return self.profilePage.selectedTags()
-
-
-    @staticmethod
-    def _isHotel(dest):
-        text = f"{dest.get('type', '')} {dest.get('name', '')}".lower()
-        tags = {str(t).lower() for t in dest.get("tags", [])}
-        return bool(tags & HotelMarkers) or any(m in text for m in ("hotel", "hostel", "готель"))
 
     def _applyProfile(self, params=None):
         if params is None:
@@ -305,41 +261,6 @@ class MainWindow(QMainWindow):
         self.lblCityDesc.setText(
             self.cities[idx].get("description", "") if 0 <= idx < len(self.cities) else ""
         )
-
-    def _fillStartPoints(self):
-        self.comboStart.blockSignals(True)
-        self.comboStart.clear()
-        cityId = self._currentCityId()
-        hotels = sorted(
-            (
-                d
-                for d in (self.client.getCatalog(cityId) if cityId >= 0 and self.client else [])
-                if self._isHotel(d)
-            ),
-            key=lambda d: str(d.get("name", "")),
-        )
-        for h in hotels:
-            self.comboStart.addItem(h["name"], h["id"])
-        self.comboStart.blockSignals(False)
-        self.lblStartHint.setText(
-            f"Готелів у місті: {len(hotels)} — старт маршруту обирається зі списку."
-            if hotels
-            else "У базі немає готелів обраного міста (потрібен об'єкт із тегом hotel/accommodation) — шлях від готелю недоступний."
-        )
-        self._fillEndPoints()
-
-    def _fillEndPoints(self):
-        """Список усіх об'єктів обраного міста для вибору кінцевої точки маршруту (за назвами)."""
-        self.comboTo.blockSignals(True)
-        self.comboTo.clear()
-        cityId = self._currentCityId()
-        dests = sorted(
-            (self.client.getCatalog(cityId) if cityId >= 0 and self.client else []),
-            key=lambda d: str(d.get("name", "")),
-        )
-        for d in dests:
-            self.comboTo.addItem(d["name"], d["id"])
-        self.comboTo.blockSignals(False)
 
     def _fillCatalogTable(self, rows):
         self.tableCatalog.setSortingEnabled(False)
@@ -414,14 +335,8 @@ class MainWindow(QMainWindow):
                 self._applyProfile()
             except Exception:
                 pass
-        self._fillStartPoints()
         self.statusBar().showMessage(f"Selected city id={cityId}")
         self.onShowCatalog()
-
-    def onStartChanged(self, _index):
-        sid = self._currentStartId()
-        if sid >= 0 and self.client:
-            self.statusBar().showMessage(f"Start point: {self.client.destinationName(sid)}")
 
     def onShowCatalog(self):
         if not self._requireClient():
@@ -529,54 +444,3 @@ class MainWindow(QMainWindow):
             f"Total plan time: {plan.get('totalDuration', 0):.2f} h\nSelected city: id={plan.get('targetCityId', -1)}"
         )
         self.txtSummary.setPlainText(plan.get("summary", ""))
-
-    def onFindPath(self):
-        if not self._requireClient():
-            return
-        try:
-            self._applyProfile()
-        except Exception:
-            pass
-        a = self._currentStartId()
-        if a < 0:
-            self._showError(
-                "Стартова точка не обрана",
-                "Оберіть готель зі списку стартових точок обраного міста.",
-            )
-            return
-        b = self._comboId(self.comboTo)
-        if b < 0:
-            self._showError(
-                "Кінцева точка не обрана",
-                "Оберіть об'єкт зі списку «To» обраного міста.",
-            )
-            return
-        budget = self.spinPathBudget.value() if self.chkBudget.isChecked() else None
-        steps = self.client.findShortestPath(a, b, budget=budget)
-        nameA = self.client.destinationName(a)
-        nameB = self.client.destinationName(b)
-        self.treePath.clear()
-        tTime = tCost = 0.0
-        if not steps:
-            QTreeWidgetItem(
-                self.treePath,
-                [f"No path {nameA} → {nameB} within the selected city", "", "", "", ""],
-            )
-        for s in steps:
-            QTreeWidgetItem(
-                self.treePath,
-                [
-                    f"{s.get('fromName', s['fromId'])} → {s.get('toName', s['toId'])}",
-                    f"{s['distanceKm']:g}",
-                    f"{s['timeHours']:.3f}",
-                    f"{s['cost']:g}",
-                    fmt_transport(s.get("lane", {})),
-                ],
-            )
-            tTime += s["timeHours"]
-            tCost += s["cost"]
-        self.lblPathTotal.setText(
-            f"Total: {len(steps)} transfers, {tTime:.3f} h travel, {tCost:g} EUR"
-            + (f" (path budget: {budget:g} EUR)" if budget is not None else " (profile budget)")
-        )
-        self.tabs.setCurrentIndex(2)

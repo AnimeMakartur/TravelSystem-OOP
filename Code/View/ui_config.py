@@ -48,7 +48,6 @@ InterestCategories = [
 ]
 AllInterestKeys = [k for _, items in InterestCategories for k, _ in items]
 DefaultInterests = {"history", "architecture"}
-HotelMarkers = {"hotel", "hotels", "hostel", "accommodation", "lodging"}
 CatalogColumns = ["Type", "Name", "Price, EUR", "Rating", "Opens", "Closes", "Tags", "Details"]
 CatalogNumeric = {2, 3, 4, 5}
 CatalogSearchColumns = (0, 1, 6, 7)
@@ -56,4 +55,3 @@ SortOptions = ["No sorting", "Relevance ↓", "Price ↑", "Price ↓", "Rating 
 SortColumnMap = {2: 2, 3: 2, 4: 3}
 SortAscending = {2: True, 3: False, 4: False}
 PlanColumns = ["Step", "Time, h", "Cost, EUR", "Details"]
-PathColumns = ["Transfer", "Distance, km", "Time, h", "Cost, EUR", "Chosen transport / line"]

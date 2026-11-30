@@ -172,18 +172,6 @@ std::string destinationsToJson(const std::vector<TouristDestination*>& list) {
     return out;
 }
 
-std::string pathToJson(const std::vector<PathStep>& path) {
-
-    std::string out = "[";
-    for (size_t i = 0; i < path.size(); ++i) {
-        if (i)
-            out += ",";
-        out += pathStepToJson(path[i]);
-    }
-    out += "]";
-    return out;
-}
-
 std::vector<std::string> splitCsv(const std::string& text) {
 
     std::vector<std::string> result;
@@ -392,22 +380,6 @@ TRAVEL_API char* ts_get_routes(void* handle, int cityId) {
     }
     out += "]";
     return toCString(out);
-}
-
-TRAVEL_API char* ts_find_shortest_path(void* handle, int fromId, int toId) {
-
-    if (!handle)
-        return toCString("[]");
-    return toCString(pathToJson(asSystem(handle)->findShortestPath(fromId, toId)));
-}
-
-// Дейкстра із явним залишком бюджету (визначає, які лінії транспорту доступні).
-TRAVEL_API char* ts_find_shortest_path_budget(void* handle, int fromId, int toId, double budget) {
-
-    if (!handle)
-        return toCString("[]");
-    TravelSystem* sys = asSystem(handle);
-    return toCString(pathToJson(sys->findShortestPath(fromId, toId, sys->activeCityId(), budget)));
 }
 
 TRAVEL_API char* ts_generate_plan(void* handle) {

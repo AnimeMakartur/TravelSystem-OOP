@@ -10,7 +10,7 @@
 
 | Шар                                | Мова                 | Папка                                                                                | Призначення                                                                                                                   |
 | ---------------------------------- | -------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| Представлення (GUI)                | Python 3 + **PyQt6** | `Code/View`, точка входу `Code/Main.py`                                              | Віконний інтерфейс: вибір міста, профіль туриста, каталог (QTableWidget), план по днях, метрики; консольний режим `--console` |
+| Представлення (GUI)                | Python 3 + **PyQt6** | `Code/View`, точка входу `Code/Main.py`                                              | Віконний інтерфейс: вибір міста, профіль туриста, каталог (QTableWidget), план по днях, метрики                                          |
 | Бізнес-логіка / обчислювальне ядро | **C++17**            | `Code/Controllers`, `Code/Models` (підпапки `Include/` для `.h` і `Src/` для `.cpp`) | Моделі предметної області, алгоритми (лінійний пошук, сортування, Дейкстра з чергою з пріоритетом), фасад `TravelSystem`      |
 | Дані та міжмовна взаємодія         | JSON + C API         | `Code/DataBase`, `Controllers/Src/c_api.cpp`                                         | Локальна база `travel_db.json` (міста + об'єкти + графи), `extern "C"` API для ctypes                                          |
 
@@ -50,7 +50,7 @@
 ├── Dockerfile / docker-compose.yml / requirements.txt   # розгортання в один клік
 ├── README.MD                                            # цей файл
 └── Code/
-    ├── Main.py                  # головна точка входу: python Main.py (GUI/--console); з нього ж збирається .exe
+    ├── Main.py                  # головна точка входу: python Main.py (GUI); з нього ж збирається .exe
     ├── Models/                  # класи предметної області (ООП)
     │   ├── Include/             #   заголовки (.h)
     │   │   ├── City.h           #   місто/агломерація (id, назва, регіон, опис)
@@ -73,8 +73,8 @@
     ├── View/
     │   ├── db_loader.py         #   JSON-парсер бази: готовий парсер stdlib (json.load)
     │   ├── travel_client.py     #   ctypes-обгортка над C API (loadData передає дані через ts_add_*)
-    │   ├── main_window.py       #   головне вікно PyQt6 (каталог, план, метрики, шлях)
-    │   └── app.py               #   логіка запуску: GUI (PyQt6) або --console (з Main.py)
+    │   ├── main_window.py       #   головне вікно PyQt6 (каталог, план, метрики)
+    │   └── app.py               #   логіка запуску GUI (PyQt6) (з Main.py)
     └── run.bat                  #   єдиний скрипт запуску: САМ збирає C++ ядро (travelcore.dll) і запускає програму
 ```
 
@@ -85,7 +85,7 @@
 - `TravelSystem` — фасад: наповнення даними через `clearData`/`addCity`/`addDestination`/`addRoute`/`addLane`
   (JSON читає Python), `getCities`, `setTouristProfile`,
   `filterDestinations` (лінійний пошук **за targetCityId**), `sortDestinations` (релевантність, 1.4),
-  `generatePersonalizedPlan`, `findShortestPath` (Дейкстра з бюджетом і вибором лінії).
+  `generatePersonalizedPlan` (внутрішньо — Дейкстра з бюджетом і вибором лінії).
 - `TouristDestination` (abstract) — `cityId`, `isOpen`, поліморфні `calculateRelevance`, `getDetails`, `getType`.
 - `Attraction`, `Museum` — похідні класи.
 - `Lane` — смуга/лінія: `type`, `routeName`, `speedMultiplier`, `baseSpeedKmh`, `cost`, `waitTimeHours`,
@@ -110,26 +110,17 @@ Windows (з кореня проєкту):
 
 ```bat
 Code\\run.bat              REM сам збирає travelcore.dll (g++/clang++/MSVC — знайде автоматично) і запускає GUI
-Code\\run.bat --console    REM консольний режим (без GUI, PyQt6 не потрібен)
 Code\\run.bat --build-only REM лише перезібрати DLL і вийти
 REM або вручну: cd Code && python Main.py   (GUI, потрібен pip install PyQt6)
 ```
 
 → з'явиться `Code/Controllers/travelcore.dll`.
 
-### 3. Консольний режим (без GUI)
-
-```bat
-cd Code
-python Main.py --console DataBase\travel_db.json
-```
-
-### 5. Збірка .exe через GitHub Actions
+### 4. Збірка .exe через GitHub Actions
 
 Workflow `.github/workflows/release.yml` збирає **весь** код програми: спочатку
 C++ ядро у `travelcore.dll` (тим самим `Code\run.bat --build-only`, що й локально),
-потім Windows-.exe з точки входу `Code/Main.py` (PyInstaller, `--windowed`), далі —
-smoke-тест exe у консольному режимі. На кожному пушу в `master` і вручну
+потім Windows-.exe з точки входу `Code/Main.py` (PyInstaller, `--windowed`). На кожному пушу в `master` і вручну
 (`workflow_dispatch`) zip `TravelSystemApp-win.zip` прикріплюється до артефактів
 збірки у вкладці Actions; при пуші тега `v*` той самий zip автоматично
 публікується як GitHub Release.

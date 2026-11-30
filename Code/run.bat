@@ -7,7 +7,6 @@ REM
 REM Використання:
 REM   run.bat                        — GUI, база DataBase\travel_db.json
 REM   run.bat <файл_бд.json>         — GUI з вказаною базою
-REM   run.bat --console [бд.json]    — консольний режим (без вікна, PyQt6 не потрібен)
 REM   run.bat --build [args...]      — примусово перезібрати DLL, потім запуск
 REM   run.bat --build-only           — лише зібрати travelcore.dll і вийти
 REM
@@ -59,20 +58,12 @@ REM У PATH може бути кілька python (зокрема заглушк
 REM і не факт, що той python, що перший у PATH, бачить пакети з pip.
 REM Тому вибираємо інтерпретатор за ФАКТИЧНИМ import і запускаємо програму ним же.
 set "PYTHON="
-echo %ARGS% | findstr /i /c:"--console" >nul
-if %errorlevel% neq 0 (
-    REM GUI: потрібен інтерпретатор зі встановленим PyQt6
-    if not defined PYTHON python -c "import PyQt6" >nul 2>nul && set "PYTHON=python"
-    if not defined PYTHON py -3 -c "import PyQt6" >nul 2>nul && set "PYTHON=py -3"
-    if not defined PYTHON python3 -c "import PyQt6" >nul 2>nul && set "PYTHON=python3"
-) else (
-    REM --console: PyQt6 не потрібен, достатньо будь-якого робочого python
-    if not defined PYTHON python -c "import sys" >nul 2>nul && set "PYTHON=python"
-    if not defined PYTHON py -3 -c "import sys" >nul 2>nul && set "PYTHON=py -3"
-    if not defined PYTHON python3 -c "import sys" >nul 2>nul && set "PYTHON=python3"
-)
+REM GUI: потрібен інтерпретатор зі встановленим PyQt6
+if not defined PYTHON python -c "import PyQt6" >nul 2>nul && set "PYTHON=python"
+if not defined PYTHON py -3 -c "import PyQt6" >nul 2>nul && set "PYTHON=py -3"
+if not defined PYTHON python3 -c "import PyQt6" >nul 2>nul && set "PYTHON=python3"
 if not defined PYTHON (
-    echo Помилка: не знайдено робочий python у PATH; для GUI потрібен ще й PyQt6.
+    echo Помилка: не знайдено робочий python у PATH; потрібен інтерпретатор зі встановленим PyQt6.
     echo Встановіть PyQt6 у той самий інтерпретатор, який стартує першим:
     echo     python -m pip install PyQt6
     echo або через py-лаунчер:  py -3 -m pip install PyQt6

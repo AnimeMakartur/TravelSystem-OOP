@@ -166,10 +166,6 @@ class TravelClient:
         lib.ts_filter_destinations.argtypes = [c_void_p]
         lib.ts_sorted_destinations.restype = c_void_p
         lib.ts_sorted_destinations.argtypes = [c_void_p]
-        lib.ts_find_shortest_path.restype = c_void_p
-        lib.ts_find_shortest_path.argtypes = [c_void_p, c_int, c_int]
-        lib.ts_find_shortest_path_budget.restype = c_void_p
-        lib.ts_find_shortest_path_budget.argtypes = [c_void_p, c_int, c_int, c_double]
         lib.ts_generate_plan.restype = c_void_p
         lib.ts_generate_plan.argtypes = [c_void_p]
         lib.ts_free_string.restype = None
@@ -346,31 +342,6 @@ class TravelClient:
     def sortedDestinations(self):
         """Фільтрація + оцінка релевантності + сортування (UC6, UC7, UC9)."""
         return self._takeJson(self._lib.ts_sorted_destinations(self._handle)) or []
-
-    def findShortestPath(self, fromId, toId, budget=None):
-        """Оптимальний маршрут алгоритмом Дейкстри (UC8) з деталізацією ліній транспорту.
-
-        Кожен крок додатково містить fromName/toName — назви об'єктів замість ID вершин,
-        а lane збагачений рядковими/українськими полями (type, typeUkr, transportUkr, description).
-        """
-        if budget is None:
-            steps = (
-                self._takeJson(
-                    self._lib.ts_find_shortest_path(self._handle, int(fromId), int(toId))
-                )
-                or []
-            )
-        else:
-            steps = (
-                self._takeJson(
-                    self._lib.ts_find_shortest_path_budget(
-                        self._handle, int(fromId), int(toId), float(budget)
-                    )
-                )
-                or []
-            )
-        enrich_lanes(steps)
-        return self._enrichPath(steps)
 
     def generatePlan(self):
         """Згенерувати персоналізований туристичний план (UC2).

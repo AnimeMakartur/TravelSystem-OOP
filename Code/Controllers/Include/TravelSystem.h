@@ -72,12 +72,6 @@ class TravelSystem {
     // Персоналізований підбір плану в межах обраного міста:
     // фільтрація -> релевантність -> сортування -> жадібний розподіл по днях з Дейкстрою
     TravelPlan generatePersonalizedPlan();
-    // Оптимальний маршрут (Дейкстра) між двома вершинами графа ОБРАНОГО міста
-    // з урахуванням денного бюджету туриста
-    std::vector<PathStep> findShortestPath(int startId, int endId);
-    // Явна версія: задане місто, залишок бюджету та дозвіл на car_lane (чи є машина)
-    std::vector<PathStep> findShortestPath(int startId, int endId, int cityId,
-                                           double remainingBudget, bool allowCar = true);
     const TravelPlan* getCurrentPlan() const;
     size_t getCatalogSize() const;
     size_t getRoutesCount() const;

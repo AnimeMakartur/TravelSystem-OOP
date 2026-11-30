@@ -16,7 +16,7 @@ jobs:
     runs-on: windows-latest
     env:
       # консоль ранера cp1252: без цього будь-який python-скрипт із кирилицею в print
-      # падає з UnicodeEncodeError (make_lnk.py, smoke-тест тощо)
+      # падає з UnicodeEncodeError (make_lnk.py тощо)
       PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
@@ -97,18 +97,7 @@ jobs:
           xcopy Code\View\images dist\TravelSystemApp\View\images\ /E /I /Y || exit /b 1
           dir dist\TravelSystemApp\View\TravelSystem.exe dist\TravelSystemApp\Controllers\travelcore.dll dist\TravelSystemApp\DataBase\travel_db.json
 
-      # 6. Smoke-тест зібраного exe у консольному режимі (GUI на ранері не стартує).
-      #    PYTHONUTF8=1 + chcp 65001: консоль ранера cp1252, і print українського тексту
-      #    без цього падає з UnicodeEncodeError (в app код уже є reconfigure, це запасний).
-      - name: Smoke test the built exe (--console)
-        shell: cmd
-        run: |
-          set PYTHONUTF8=1
-          chcp 65001 >nul
-          dist\TravelSystemApp\View\TravelSystem.exe --console
-          if %errorlevel% neq 0 exit /b 1
-
-      # 7. run.bat ЛЕЖИТЬ ЗОВНІ папки програми (поруч із TravelSystemApp\).
+      # 6. run.bat ЛЕЖИТЬ ЗОВНІ папки програми (поруч із TravelSystemApp\).
       #    Він запускає exe і ПЕРЕСТВОРЮЄ ярлик TravelSystem.lnk поруч із собою
       #    з абсолютними шляхами до свого поточного розташування — тому після
       #    розпакування архіву будь-де ярлик завжди робочий.
@@ -128,26 +117,26 @@ jobs:
           '@
           $bat | Set-Content -Path dist\run.bat -Encoding Ascii
 
-      # 8. Нормальний ярлик TravelSystem.lnk поруч із run.bat: генератор .github\make_lnk.py
+      # 7. Нормальний ярлик TravelSystem.lnk поруч із run.bat: генератор .github\make_lnk.py
       #    пише ВІДНОСНИЙ шлях (HasRelativePath, без абсолютного LinkInfo) — архів можна
       #    розпакувати будь-де, ярлик резолвиться відносно своєї папки. А run.bat при
       #    першому запуску ще й перестворює ярлик з абсолютними шляхами до актуального місця.
       - name: Create TravelSystem.lnk shortcut (relative target -> TravelSystemApp\View\TravelSystem.exe)
         run: python .github\make_lnk.py dist\TravelSystem.lnk TravelSystemApp\View\TravelSystem.exe TravelSystemApp\View TravelSystemApp\View\TravelSystem.exe,0
 
-      # 9. Архівуємо: в архіві папка TravelSystemApp\ + run.bat + TravelSystem.lnk поруч.
+      # 8. Архівуємо: в архіві папка TravelSystemApp\ + run.bat + TravelSystem.lnk поруч.
       #    Zip кладемо в корінь репо (не в dist), щоб він не потрапив сам у себе.
       - name: Zip
         run: powershell -NoProfile -Command "Compress-Archive -Path dist\* -DestinationPath TravelSystemApp-win.zip -Force"
 
-      # 10. Завжди прикріплюємо zip із .exe до артефактів збірки (вкладка Actions)
+      # 9. Завжди прикріплюємо zip із .exe до артефактів збірки (вкладка Actions)
       - name: Upload .exe artifact
         uses: actions/upload-artifact@v4
         with:
           name: TravelSystemApp-win
           path: TravelSystemApp-win.zip
 
-      # 11. Release з цим zip публікується автоматично лише при пуші тега v*
+      # 10. Release з цим zip публікується автоматично лише при пуші тега v*
       - name: Publish Release (tags only)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2

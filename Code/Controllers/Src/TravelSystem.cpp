@@ -179,19 +179,6 @@ TravelPlan TravelSystem::generatePersonalizedPlan() {
     currentPlan = new TravelPlan(plan);
     return plan;
 }
-std::vector<PathStep> TravelSystem::findShortestPath(int startId, int endId) {
-    double budget = hasTourist ? currentTourist.getDailyBudget() : 0.0;
-    bool allowCar = hasTourist && currentTourist.getHasCar();
-    return findShortestPath(startId, endId, activeCityId(), budget, allowCar);
-}
-std::vector<PathStep> TravelSystem::findShortestPath(int startId, int endId, int cityId,
-                                                     double remainingBudget, bool allowCar) {
-    std::vector<PathStep> path =
-        algorithms::dijkstra(routesForCity(cityId), startId, endId, remainingBudget, allowCar);
-    if (allowCar)
-        path = collapseCarPath(path, startId, endId, cityId);
-    return path;
-}
 const TravelPlan* TravelSystem::getCurrentPlan() const { return currentPlan; }
 size_t TravelSystem::getCatalogSize() const { return catalog.size(); }
 size_t TravelSystem::getRoutesCount() const { return routes.size(); }

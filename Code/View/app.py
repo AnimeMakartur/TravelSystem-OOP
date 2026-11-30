@@ -2,7 +2,6 @@
 
 Програму запускають з головної точки входу Code/Main.py:
     python Main.py [шлях_до_db.json]          — GUI
-    python Main.py --console [шлях_до_db.json] — консольний режим
 Цей модуль (app.py) можна запускати й напряму з папки View — поводінка та ж.
 
 База даних завантажується автоматично при старті зі шляху за замовчуванням
@@ -10,92 +9,12 @@
 парсить готовий парсер Python (стандартний модуль json, див. db_loader.py).
 """
 
-import json
 import os
 import sys
 
-from travel_client import TravelClient, appBaseDir
+from travel_client import appBaseDir
 
 DefaultDb = os.path.join(appBaseDir(), "..", "DataBase", "travel_db.json")
-
-
-def runConsole(dbPath):
-    """Консольна демонстрація роботи без GUI (для перевірки після збірки)."""
-    with TravelClient() as client:
-        client.loadData(dbPath)
-        cities = client.getCities()
-        print(
-            f"Завантажено міст: {client.citiesCount()}, "
-            f"об'єктів: {client.catalogSize()}, ребер графів: {client.routesCount()}"
-        )
-        for c in cities:
-            print(
-                f"  місто #{c['id']}: {c['name']} ({c.get('region', '')}) — {c.get('description', '')}"
-            )
-        if not cities:
-            print(
-                "База порожня — додайте міста, об'єкти та маршрути у travel_db.json (див. schema.md)"
-            )
-            return 0
-
-        cityId = cities[0]["id"]
-        client.setTourist(
-            "Єгор",
-            20,
-            True,
-            2,
-            8.0,
-            ["history", "architecture", "nature"],
-            cityId=cityId,
-        )
-        print("\nПрофіль:", json.dumps(client.getProfile(), ensure_ascii=False, indent=2))
-
-        print("\nКаталог обраного міста:")
-        for d in client.getCatalog(cityId):
-            print(
-                f"  id={d['id']} cityId={d['cityId']} [{d['type']}] {d['name']} — "
-                f"{d['cost']} EUR, рейтинг {d['rating']}, {d['visitDuration']} год"
-            )
-
-        print("\nРебра графа міста (смуги/лінії):")
-        for r in client.getRoutes(cityId):
-            lanes = ", ".join(
-                f"{l['type']}" + (f" «{l['routeName']}»" if l.get("routeName") else "")
-                for l in r["lanes"]
-            )
-            print(f"  {r['fromId']} -> {r['toId']}: {r['distanceKm']} км | {lanes}")
-
-        print(
-            "\nФільтр (лінійний пошук):",
-            json.dumps(client.filterDestinations(), ensure_ascii=False, indent=2),
-        )
-        print(
-            "\nСортовано за релевантністю:",
-            json.dumps(client.sortedDestinations(), ensure_ascii=False, indent=2),
-        )
-
-        filtered = client.filterDestinations()
-        if len(filtered) >= 2:
-            a, b = filtered[0]["id"], filtered[-1]["id"]
-            path = client.findShortestPath(a, b)
-            print(
-                f"\nНайкоротший шлях {client.destinationName(a)} -> {client.destinationName(b)}"
-                " (Дейкстра, деталізація по лініях):"
-            )
-            for s in path:
-                lane = s["lane"]
-                name = f" «{lane['routeName']}»" if lane.get("routeName") else ""
-                print(
-                    f"  {s.get('fromName', s['fromId'])} -> {s.get('toName', s['toId'])}: "
-                    f"{s['distanceKm']} км, "
-                    f"{s['timeHours']:.3f} год, {s['cost']} EUR — "
-                    f"{lane['transportUkr']}{name}"
-                )
-
-        plan = client.generatePlan()
-        print("\n" + plan.get("summary", ""))
-        print("\nПлан (JSON):", json.dumps(plan, ensure_ascii=False, indent=2))
-    return 0
 
 
 def _displayReachable():
@@ -156,10 +75,6 @@ def runGui(dbPath=None):
 
 def main():
     args = sys.argv[1:]
-    if "--console" in args:
-        idx = args.index("--console")
-        db = args[idx + 1] if idx + 1 < len(args) else os.path.normpath(DefaultDb)
-        sys.exit(runConsole(db))
     db = args[0] if args else os.path.normpath(DefaultDb)
     sys.exit(runGui(db))
 
