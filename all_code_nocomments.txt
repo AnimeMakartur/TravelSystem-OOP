@@ -1512,6 +1512,72 @@ def normalizeLane(lane, defaults):
 
 
 ================================================================================
+FILE: View/formatters.py
+================================================================================
+from lane_types import enrich_lane
+def item(value, text=None, numeric=False):
+    from PyQt6.QtCore import Qt
+    from PyQt6.QtWidgets import QTableWidgetItem
+    t = text if text is not None else (f"{value:g}" if numeric else str(value))
+    it = QTableWidgetItem(t)
+    it.setData(Qt.ItemDataRole.EditRole, float(value) if numeric else str(value))
+    return it
+def fmt_transport(lane):
+    t = lane.get("transportUkr") or lane.get("description") or lane.get("type", "")
+    rn = lane.get("routeName", "")
+    return f"{t} «{rn}»" if rn else t
+def enrich_lanes(obj):
+    if isinstance(obj, dict):
+        if "type" in obj and isinstance(obj.get("type"), int) and "routeName" in obj:
+            enrich_lane(obj)
+        for v in obj.values():
+            enrich_lanes(v)
+    elif isinstance(obj, list):
+        for item in obj:
+            enrich_lanes(item)
+    return obj
+def fmt_plan_summary(plan):
+    lines = [
+        f"=== Personalized travel plan for {plan.get('tourist', '')} "
+        f"(city id={plan.get('targetCityId', -1)}) ===",
+        f"Total: cost {plan.get('totalCost', 0):g} EUR "
+        f"(remaining budget {plan.get('remainingBudget', 0):g} EUR), "
+        f"time on site {plan.get('totalVisitTime', 0):g} h, "
+        f"travel time {plan.get('totalTravelTime', 0):g} h, "
+        f"total {plan.get('totalDuration', 0):g} h.",
+        "",
+    ]
+    for day in plan.get("days", []):
+        lines.append(f"Day {day['day']}:")
+        items = day.get("items", [])
+        if not items:
+            lines.append("  (free day)")
+            lines.append("")
+            continue
+        for i, item in enumerate(items):
+            for t in item.get("transfers", []):
+                lane = t.get("lane", {})
+                desc = lane.get("description", lane.get("type", ""))
+                lines.append(
+                    f"  -> transfer {t.get('fromName', t['fromId'])} -> "
+                    f"{t.get('toName', t['toId'])}: {t['distanceKm']:g} km, "
+                    f"{t['timeHours']:g} h, {t['cost']:g} EUR — {desc}"
+                )
+            dest = item.get("destination")
+            if dest:
+                lines.append(
+                    f"  {i + 1}. {dest['name']} ({dest['type']}, {dest['cost']:g} EUR, "
+                    f"{dest['visitDuration']:g} h, rating {dest['rating']:g})"
+                )
+        lines.append("")
+    return "\n".join(lines)
+_item = item
+_fmtTransport = fmt_transport
+_enrichLanes = enrich_lanes
+_fmtPlanSummary = fmt_plan_summary
+
+
+================================================================================
 FILE: View/lane_types.py
 ================================================================================
 LANE_KEYS = [
@@ -1615,114 +1681,25 @@ FILE: View/main_window.py
 ================================================================================
 import os
 from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QColor, QPainter, QPixmap
 from PyQt6.QtWidgets import *
+from formatters import fmt_transport, item
+from profile_page import ProfilePage
+from styles import AppStyleSheet
 from travel_client import TravelClient, appBaseDir
+from ui_config import (
+    CatalogColumns,
+    CatalogNumeric,
+    CatalogSearchColumns,
+    HotelMarkers,
+    PathColumns,
+    PlanColumns,
+    SortAscending,
+    SortColumnMap,
+    SortOptions,
+)
 DefaultDb = os.path.normpath(
     os.path.join(appBaseDir(), "..", "DataBase", "travel_db.json")
 )
-_ViewDir = appBaseDir()
-ProfileBgImage = os.path.normpath(
-    os.path.join(_ViewDir, "images", "istockphoto-1477997501-1024x1024.jpg")
-)
-if not os.path.exists(ProfileBgImage):
-    _legacy = os.path.normpath(
-        os.path.join(_ViewDir, "..", "..", "istockphoto-1477997501-1024x1024.jpg")
-    )
-    if os.path.exists(_legacy):
-        ProfileBgImage = _legacy
-InterestCategories = [
-    (
-        "Thematic interests",
-        [
-            ("history", "History"),
-            ("architecture", "Architecture"),
-            ("art", "Art"),
-            ("science_tech", "Science and Technology"),
-            ("nature", "Nature"),
-            ("religion", "Religion and Temples"),
-            ("entertainment", "Entertainment"),
-            ("gastronomy", "Gastronomy"),
-            ("shopping", "Shopping"),
-            ("panoramic", "Panoramas"),
-        ],
-    ),
-    (
-        "Space and location format",
-        [
-            ("outdoor", "Outdoor"),
-            ("indoor", "Indoor"),
-            ("scenic_route", "Scenic pedestrian routes"),
-        ],
-    ),
-    (
-        "Pace and duration",
-        [
-            ("quick_visit", "Quick visit (15–45 min)"),
-            ("deep_dive", "Deep dive (1.5–3+ h)"),
-            ("relaxing", "Relaxing"),
-            ("active", "Active leisure"),
-        ],
-    ),
-    (
-        "Budget and audience",
-        [
-            ("free_entry", "Free entry"),
-            ("budget_friendly", "Budget friendly"),
-            ("premium", "Premium / Exclusive"),
-            ("family_friendly", "Family friendly"),
-            ("nightlife", "Nightlife"),
-            ("accessible", "Accessible"),
-        ],
-    ),
-]
-AllInterestKeys = [k for _, items in InterestCategories for k, _ in items]
-DefaultInterests = {"history", "architecture"}
-HotelMarkers = {"hotel", "hotels", "hostel", "accommodation", "lodging"}
-CatalogColumns = ["Type", "Name", "Price, EUR", "Rating", "Opens", "Closes", "Tags", "Details"]
-CatalogNumeric = {2, 3, 4, 5}
-CatalogSearchColumns = (0, 1, 6, 7)
-SortOptions = ["No sorting", "Relevance ↓", "Price ↑", "Price ↓", "Rating ↓"]
-SortColumnMap = {2: 2, 3: 2, 4: 3}
-SortAscending = {2: True, 3: False, 4: False}
-PlanColumns = ["Step", "Time, h", "Cost, EUR", "Details"]
-PathColumns = ["Transfer", "Distance, km", "Time, h", "Cost, EUR", "Chosen transport / line"]
-TagChipStyle = (
-    "QPushButton { border: 1px solid #c9d9f5; border-radius: 10px; padding: 3px 10px;"
-    " background: #ffffff; color: #1a4fb0; }"
-    "QPushButton:hover { border-color: #2d6cdf; background: #e8f0fd; }"
-    "QPushButton:checked { background: #2d6cdf; color: #ffffff; border-color: #2d6cdf; }"
-)
-def _item(value, text=None, numeric=False):
-    t = text if text is not None else (f"{value:g}" if numeric else str(value))
-    it = QTableWidgetItem(t)
-    it.setData(Qt.ItemDataRole.EditRole, float(value) if numeric else str(value))
-    return it
-def _fmtTransport(lane):
-    t = lane.get("transportUkr") or lane.get("description") or lane.get("type", "")
-    rn = lane.get("routeName", "")
-    return f"{t} «{rn}»" if rn else t
-class _BackgroundPage(QWidget):
-    def __init__(self, imagePath, parent=None):
-        super().__init__(parent)
-        self._bg = QPixmap(imagePath)
-    def paintEvent(self, event):
-        super().paintEvent(event)
-        if self._bg.isNull():
-            return
-        painter = QPainter(self)
-        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-        scaled = self._bg.scaled(
-            self.size(),
-            Qt.AspectRatioMode.KeepAspectRatioByExpanding,
-            Qt.TransformationMode.SmoothTransformation,
-        )
-        painter.drawPixmap(
-            (self.width() - scaled.width()) // 2,
-            (self.height() - scaled.height()) // 2,
-            scaled,
-        )
-        painter.fillRect(self.rect(), QColor(26, 79, 176, 28))
 class MainWindow(QMainWindow):
     def __init__(self, dbPath=None):
         super().__init__()
@@ -1733,7 +1710,6 @@ class MainWindow(QMainWindow):
         self.cities = []
         self.lastPlan = None
         self._searchText = ""
-        self.tagButtons = {}
         self.dbPath = os.path.normpath(dbPath) if dbPath else DefaultDb
         self._buildUi()
         self._connectClient()
@@ -1774,77 +1750,34 @@ class MainWindow(QMainWindow):
     def _buildUi(self):
         self.stack = QStackedWidget(self)
         self.setCentralWidget(self.stack)
-        self.stack.addWidget(self._buildProfilePage())
+        self.profilePage = ProfilePage()
+        self.profilePage.profileSubmitted.connect(self.onProfileSubmitted)
+        self.stack.addWidget(self.profilePage)
         self.stack.addWidget(self._buildPlannerPage())
         self.stack.setCurrentIndex(0)
-    def _buildProfilePage(self):
-        page = _BackgroundPage(ProfileBgImage)
-        outer = QVBoxLayout(page)
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QScrollArea.Shape.NoFrame)
-        scroll.setStyleSheet(
-            "QScrollArea, QScrollArea > QWidget { background: transparent; border: none; }"
+    def onProfileSubmitted(self, params):
+        if not self._requireClient():
+            return
+        if not params["name"].strip():
+            self._showError("Profile not filled", "Input your name")
+            return
+        if not params["tags"]:
+            self._showError("Profile not filled", "Chose tags, min one required")
+            return
+        try:
+            self._applyProfile(params)
+        except Exception as e:
+            self._showError("Profile error", str(e))
+            return
+        self.stack.setCurrentIndex(1)
+        if self.cities:
+            self.comboCity.setCurrentIndex(0)
+            self.onCityChanged(0)
+        p = self.client.getProfile()
+        carNote = "has a car (direct drives)" if p.get("hasCar") else "no car (walk/bike/transit)"
+        self.statusBar().showMessage(
+            f"Profile applied: {p.get('name')}, tags: {', '.join(p.get('interests', []))}, {carNote}. Chosen city: {self.comboCity.currentText()}."
         )
-        inner = QWidget()
-        inner.setObjectName("profileCard")
-        inner.setMaximumWidth(1000)
-        inner.setStyleSheet(
-            "#profileCard { background-color: rgba(255, 255, 255, 0.92); border-radius: 14px; }"
-        )
-        lay = QVBoxLayout(inner)
-        lay.setContentsMargins(20, 20, 20, 20)
-        scroll.setWidget(inner)
-        row = QHBoxLayout()
-        row.addStretch(1)
-        row.addWidget(scroll, 3)
-        row.addStretch(1)
-        outer.addLayout(row, 1)
-        gb = self._group("Tourist Profile", QFormLayout)
-        form = gb.layout()
-        self.editName = QLineEdit("Tourist")
-        form.addRow("Name:", self.editName)
-        self.spinBudget = self._spin(QDoubleSpinBox, 0, 10_000_000, 20, " €")
-        form.addRow("Budget:", self.spinBudget)
-        self.comboBudgetMode = self._combo(["on day", "for the whole trip"])
-        form.addRow("Budget mode:", self.comboBudgetMode)
-        self.spinDays = self._spin(QSpinBox, 1, 30, 2)
-        form.addRow("Trip duration (days):", self.spinDays)
-        self.spinTime = self._spin(QDoubleSpinBox, 1, 24, 8, " h")
-        form.addRow("Hours per day:", self.spinTime)
-        self.chkHasCar = QCheckBox("Has a car")
-        self.chkHasCar.setChecked(False)
-        form.addRow("Transport:", self.chkHasCar)
-        lay.addWidget(gb)
-        gbTags = self._group("Interests (tags)")
-        tagsLay = gbTags.layout()
-        for catTitle, items in InterestCategories:
-            catBox = self._group(catTitle, QGridLayout)
-            grid = catBox.layout()
-            for i, (key, label) in enumerate(items):
-                chip = QPushButton(label)
-                chip.setCheckable(True)
-                chip.setChecked(key in DefaultInterests)
-                chip.setStyleSheet(TagChipStyle)
-                chip.setToolTip(key)
-                chip.toggled.connect(self.onTagToggled)
-                self.tagButtons[key] = chip
-                grid.addWidget(chip, i // 3, i % 3)
-            tagsLay.addWidget(catBox)
-        tagsLay.addWidget(self._label("Selected tag keys:"))
-        self.lblSelectedTags = self._label("", wrap=True, gray=True)
-        tagsLay.addWidget(self.lblSelectedTags)
-        self._updateSelectedTagsLabel()
-        lay.addWidget(gbTags)
-        btnRow = QHBoxLayout()
-        btnRow.addStretch(1)
-        self.btnContinue = self._btn(
-            "Apply profile and proceed to city selection →", self.onContinueProfile
-        )
-        btnRow.addWidget(self.btnContinue)
-        lay.addLayout(btnRow)
-        lay.addStretch(1)
-        return page
     def _buildPlannerPage(self):
         page = QWidget()
         QHBoxLayout(page)
@@ -1978,27 +1911,24 @@ class MainWindow(QMainWindow):
     def _currentStartId(self):
         return self._comboId(self.comboStart)
     def _selectedTags(self):
-        return [
-            k for k in AllInterestKeys if k in self.tagButtons and self.tagButtons[k].isChecked()
-        ]
-    def _updateSelectedTagsLabel(self):
-        tags = self._selectedTags()
-        self.lblSelectedTags.setText(", ".join(tags) if tags else "—")
+        return self.profilePage.selectedTags()
     @staticmethod
     def _isHotel(dest):
         text = f"{dest.get('type', '')} {dest.get('name', '')}".lower()
         tags = {str(t).lower() for t in dest.get("tags", [])}
         return bool(tags & HotelMarkers) or any(m in text for m in ("hotel", "hostel", "готель"))
-    def _applyProfile(self):
+    def _applyProfile(self, params=None):
+        if params is None:
+            params = self.profilePage.profileParams()
         self.client.setTourist(
-            self.editName.text().strip() or "Tourist",
-            self.spinBudget.value(),
-            self.comboBudgetMode.currentIndex() == 1,
-            self.spinDays.value(),
-            self.spinTime.value(),
-            self._selectedTags(),
+            params["name"].strip() or "Tourist",
+            params["budget"],
+            params["budgetModeTotal"],
+            params["days"],
+            params["hoursPerDay"],
+            params["tags"],
             cityId=self._currentCityId(),
-            hasCar=self.chkHasCar.isChecked(),
+            hasCar=params["hasCar"],
         )
     def _fillCities(self):
         self.comboCity.blockSignals(True)
@@ -2066,7 +1996,7 @@ class MainWindow(QMainWindow):
                 d.get("details", ""),
             ]
             for col, v in enumerate(vals):
-                self.tableCatalog.setItem(r, col, _item(v, numeric=col in CatalogNumeric))
+                self.tableCatalog.setItem(r, col, item(v, numeric=col in CatalogNumeric))
         self.tableCatalog.setSortingEnabled(True)
         self._applySearchFilter()
         self.lblCatalogInfo.setText(f"Showing destinations: {self.tableCatalog.rowCount()}")
@@ -2103,31 +2033,6 @@ class MainWindow(QMainWindow):
             f"Database loaded automatically: {self.dbPath} — fill in the tourist profile"
         )
         self.stack.setCurrentIndex(0)
-    def onTagToggled(self, _checked):
-        self._updateSelectedTagsLabel()
-    def onContinueProfile(self):
-        if not self._requireClient():
-            return
-        if not self.editName.text().strip():
-            self._showError("Profile not filled", "Input your name")
-            return
-        if not self._selectedTags():
-            self._showError("Profile not filled", "Chose tags, min one required")
-            return
-        try:
-            self._applyProfile()
-        except Exception as e:
-            self._showError("Profile error", str(e))
-            return
-        self.stack.setCurrentIndex(1)
-        if self.cities:
-            self.comboCity.setCurrentIndex(0)
-            self.onCityChanged(0)
-        p = self.client.getProfile()
-        carNote = "has a car (direct drives)" if p.get("hasCar") else "no car (walk/bike/transit)"
-        self.statusBar().showMessage(
-            f"Profile applied: {p.get('name')}, tags: {', '.join(p.get('interests', []))}, {carNote}. Chosen city: {self.comboCity.currentText()}."
-        )
     def onBackToProfile(self):
         self.stack.setCurrentIndex(0)
         self.statusBar().showMessage("Changed to profile editing")
@@ -2219,7 +2124,7 @@ class MainWindow(QMainWindow):
                             f"→ transfer {t.get('fromName', t['fromId'])} → {t.get('toName', t['toId'])}",
                             f"{t['timeHours']:.3f}",
                             f"{t['cost']:g}",
-                            f"{t['distanceKm']:g} km — {_fmtTransport(t.get('lane', {}))}",
+                            f"{t['distanceKm']:g} km — {fmt_transport(t.get('lane', {}))}",
                         ],
                     )
                     tTime += t["timeHours"]
@@ -2287,7 +2192,7 @@ class MainWindow(QMainWindow):
                     f"{s['distanceKm']:g}",
                     f"{s['timeHours']:.3f}",
                     f"{s['cost']:g}",
-                    _fmtTransport(s.get("lane", {})),
+                    fmt_transport(s.get("lane", {})),
                 ],
             )
             tTime += s["timeHours"]
@@ -2300,6 +2205,188 @@ class MainWindow(QMainWindow):
 
 
 ================================================================================
+FILE: View/profile_page.py
+================================================================================
+import os
+from PyQt6.QtCore import pyqtSignal
+from PyQt6.QtWidgets import *
+from styles import BackgroundPage, TagChipStyle
+from travel_client import appBaseDir
+from ui_config import AllInterestKeys, DefaultInterests, InterestCategories
+_ViewDir = appBaseDir()
+ProfileBgImage = os.path.normpath(
+    os.path.join(_ViewDir, "images", "istockphoto-1477997501-1024x1024.jpg")
+)
+if not os.path.exists(ProfileBgImage):
+    _legacy = os.path.normpath(
+        os.path.join(_ViewDir, "..", "..", "istockphoto-1477997501-1024x1024.jpg")
+    )
+    if os.path.exists(_legacy):
+        ProfileBgImage = _legacy
+class ProfilePage(BackgroundPage):
+    profileSubmitted = pyqtSignal(dict)
+    def __init__(self, parent=None):
+        super().__init__(ProfileBgImage, parent)
+        self.tagButtons = {}
+        self._buildUi()
+    @staticmethod
+    def _spin(cls, mn, mx, val, suffix=""):
+        s = cls()
+        s.setRange(mn, mx)
+        s.setValue(val)
+        if suffix:
+            s.setSuffix(suffix)
+        return s
+    @staticmethod
+    def _btn(text, slot):
+        b = QPushButton(text)
+        b.clicked.connect(slot)
+        return b
+    @staticmethod
+    def _combo(items, slot=None):
+        c = QComboBox()
+        c.addItems(items)
+        if slot:
+            c.currentIndexChanged.connect(slot)
+        return c
+    @staticmethod
+    def _label(text="", wrap=False, gray=False):
+        l = QLabel(text)
+        if wrap:
+            l.setWordWrap(True)
+        if gray:
+            l.setStyleSheet("color: #5b6b8c;")
+        return l
+    @staticmethod
+    def _group(title, layout_cls=QVBoxLayout):
+        g = QGroupBox(title)
+        layout_cls(g)
+        return g
+    def _buildUi(self):
+        outer = QVBoxLayout(self)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QScrollArea.Shape.NoFrame)
+        scroll.setStyleSheet(
+            "QScrollArea, QScrollArea > QWidget { background: transparent; border: none; }"
+        )
+        inner = QWidget()
+        inner.setObjectName("profileCard")
+        inner.setMaximumWidth(1000)
+        inner.setStyleSheet(
+            "#profileCard { background-color: rgba(255, 255, 255, 0.92); border-radius: 14px; }"
+        )
+        lay = QVBoxLayout(inner)
+        lay.setContentsMargins(20, 20, 20, 20)
+        scroll.setWidget(inner)
+        row = QHBoxLayout()
+        row.addStretch(1)
+        row.addWidget(scroll, 3)
+        row.addStretch(1)
+        outer.addLayout(row, 1)
+        gb = self._group("Tourist Profile", QFormLayout)
+        form = gb.layout()
+        self.editName = QLineEdit("Tourist")
+        form.addRow("Name:", self.editName)
+        self.spinBudget = self._spin(QDoubleSpinBox, 0, 10_000_000, 20, " €")
+        form.addRow("Budget:", self.spinBudget)
+        self.comboBudgetMode = self._combo(["on day", "for the whole trip"])
+        form.addRow("Budget mode:", self.comboBudgetMode)
+        self.spinDays = self._spin(QSpinBox, 1, 30, 2)
+        form.addRow("Trip duration (days):", self.spinDays)
+        self.spinTime = self._spin(QDoubleSpinBox, 1, 24, 8, " h")
+        form.addRow("Hours per day:", self.spinTime)
+        self.chkHasCar = QCheckBox("Has a car")
+        self.chkHasCar.setChecked(False)
+        form.addRow("Transport:", self.chkHasCar)
+        lay.addWidget(gb)
+        gbTags = self._group("Interests (tags)")
+        tagsLay = gbTags.layout()
+        for catTitle, items in InterestCategories:
+            catBox = self._group(catTitle, QGridLayout)
+            grid = catBox.layout()
+            for i, (key, label) in enumerate(items):
+                chip = QPushButton(label)
+                chip.setCheckable(True)
+                chip.setChecked(key in DefaultInterests)
+                chip.setStyleSheet(TagChipStyle)
+                chip.setToolTip(key)
+                chip.toggled.connect(self.onTagToggled)
+                self.tagButtons[key] = chip
+                grid.addWidget(chip, i // 3, i % 3)
+            tagsLay.addWidget(catBox)
+        tagsLay.addWidget(self._label("Selected tag keys:"))
+        self.lblSelectedTags = self._label("", wrap=True, gray=True)
+        tagsLay.addWidget(self.lblSelectedTags)
+        self._updateSelectedTagsLabel()
+        lay.addWidget(gbTags)
+        btnRow = QHBoxLayout()
+        btnRow.addStretch(1)
+        self.btnContinue = self._btn(
+            "Apply profile and proceed to city selection →", self.onContinue
+        )
+        btnRow.addWidget(self.btnContinue)
+        lay.addLayout(btnRow)
+        lay.addStretch(1)
+    def selectedTags(self):
+        return [
+            k for k in AllInterestKeys if k in self.tagButtons and self.tagButtons[k].isChecked()
+        ]
+    def _updateSelectedTagsLabel(self):
+        tags = self.selectedTags()
+        self.lblSelectedTags.setText(", ".join(tags) if tags else "—")
+    def onTagToggled(self, _checked):
+        self._updateSelectedTagsLabel()
+    def profileParams(self):
+        return {
+            "name": self.editName.text(),
+            "budget": self.spinBudget.value(),
+            "budgetModeTotal": self.comboBudgetMode.currentIndex() == 1,
+            "days": self.spinDays.value(),
+            "hoursPerDay": self.spinTime.value(),
+            "hasCar": self.chkHasCar.isChecked(),
+            "tags": self.selectedTags(),
+        }
+    def onContinue(self):
+        self.profileSubmitted.emit(self.profileParams())
+
+
+================================================================================
+FILE: View/styles.py
+================================================================================
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QColor, QPainter, QPixmap
+from PyQt6.QtWidgets import QWidget
+TagChipStyle = (
+    "QPushButton { border: 1px solid #c9d9f5; border-radius: 10px; padding: 3px 10px;"
+    " background: #ffffff; color: #1a4fb0; }"
+    "QPushButton:hover { border-color: #2d6cdf; background: #e8f0fd; }"
+    "QPushButton:checked { background: #2d6cdf; color: #ffffff; border-color: #2d6cdf; }"
+)
+class BackgroundPage(QWidget):
+    def __init__(self, imagePath, parent=None):
+        super().__init__(parent)
+        self._bg = QPixmap(imagePath)
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        if self._bg.isNull():
+            return
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        scaled = self._bg.scaled(
+            self.size(),
+            Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+            Qt.TransformationMode.SmoothTransformation,
+        )
+        painter.drawPixmap(
+            (self.width() - scaled.width()) // 2,
+            (self.height() - scaled.height()) // 2,
+            scaled,
+        )
+        painter.fillRect(self.rect(), QColor(26, 79, 176, 28))
+
+
+================================================================================
 FILE: View/travel_client.py
 ================================================================================
 import ctypes
@@ -2308,7 +2395,8 @@ import os
 import sys
 from ctypes import c_char_p, c_double, c_int, c_void_p
 from db_loader import loadDatabase, normalizeLane
-from lane_types import enrich_lane, lane_defaults, lane_type_to_int
+from formatters import enrich_lanes, fmt_plan_summary
+from lane_types import lane_defaults, lane_type_to_int
 _CandidateNames = ("travelcore.dll", "libtravelcore.so", "libtravelcore.dylib")
 def appBaseDir():
     if getattr(sys, "frozen", False):
@@ -2332,54 +2420,9 @@ def findLibrary(explicitPath=None):
                 return candidate
     raise FileNotFoundError(
         "Core library not found (travelcore.dll / libtravelcore.so). "
-        "Build it first: Code\\build.bat or Code/build.sh. "
+        "Build it first: Code\\run.bat (or run.bat --build-only). "
         "Or set the path via the TRAVELCORE_LIB environment variable."
     )
-def _enrichLanes(obj):
-    if isinstance(obj, dict):
-        if "type" in obj and isinstance(obj.get("type"), int) and "routeName" in obj:
-            enrich_lane(obj)
-        for v in obj.values():
-            _enrichLanes(v)
-    elif isinstance(obj, list):
-        for item in obj:
-            _enrichLanes(item)
-    return obj
-def _fmtPlanSummary(plan):
-    lines = [
-        f"=== Personalized travel plan for {plan.get('tourist', '')} "
-        f"(city id={plan.get('targetCityId', -1)}) ===",
-        f"Total: cost {plan.get('totalCost', 0):g} EUR "
-        f"(remaining budget {plan.get('remainingBudget', 0):g} EUR), "
-        f"time on site {plan.get('totalVisitTime', 0):g} h, "
-        f"travel time {plan.get('totalTravelTime', 0):g} h, "
-        f"total {plan.get('totalDuration', 0):g} h.",
-        "",
-    ]
-    for day in plan.get("days", []):
-        lines.append(f"Day {day['day']}:")
-        items = day.get("items", [])
-        if not items:
-            lines.append("  (free day)")
-            lines.append("")
-            continue
-        for i, item in enumerate(items):
-            for t in item.get("transfers", []):
-                lane = t.get("lane", {})
-                desc = lane.get("description", lane.get("type", ""))
-                lines.append(
-                    f"  -> transfer {t.get('fromName', t['fromId'])} -> "
-                    f"{t.get('toName', t['toId'])}: {t['distanceKm']:g} km, "
-                    f"{t['timeHours']:g} h, {t['cost']:g} EUR — {desc}"
-                )
-            dest = item.get("destination")
-            if dest:
-                lines.append(
-                    f"  {i + 1}. {dest['name']} ({dest['type']}, {dest['cost']:g} EUR, "
-                    f"{dest['visitDuration']:g} h, rating {dest['rating']:g})"
-                )
-        lines.append("")
-    return "\n".join(lines)
 class TravelClient:
     def __init__(self, libPath=None):
         libPath = findLibrary(libPath)
@@ -2609,7 +2652,7 @@ class TravelClient:
         return self._takeJson(self._lib.ts_catalog(self._handle, int(cityId))) or []
     def getRoutes(self, cityId=-1):
         routes = self._takeJson(self._lib.ts_get_routes(self._handle, int(cityId))) or []
-        return _enrichLanes(routes)
+        return enrich_lanes(routes)
     def filterDestinations(self):
         return self._takeJson(self._lib.ts_filter_destinations(self._handle)) or []
     def sortedDestinations(self):
@@ -2631,16 +2674,16 @@ class TravelClient:
                 )
                 or []
             )
-        _enrichLanes(steps)
+        enrich_lanes(steps)
         return self._enrichPath(steps)
     def generatePlan(self):
         plan = self._takeJson(self._lib.ts_generate_plan(self._handle))
         if plan:
-            _enrichLanes(plan)
+            enrich_lanes(plan)
             for day in plan.get("days", []):
                 for item in day.get("items", []):
                     self._enrichPath(item.get("transfers", []))
-            plan["summary"] = _fmtPlanSummary(plan)
+            plan["summary"] = fmt_plan_summary(plan)
         return plan
     def close(self):
         if self._handle is not None:
@@ -2655,3 +2698,64 @@ class TravelClient:
             self.close()
         except Exception:
             pass
+
+
+================================================================================
+FILE: View/ui_config.py
+================================================================================
+InterestCategories = [
+    (
+        "Thematic interests",
+        [
+            ("history", "History"),
+            ("architecture", "Architecture"),
+            ("art", "Art"),
+            ("science_tech", "Science and Technology"),
+            ("nature", "Nature"),
+            ("religion", "Religion and Temples"),
+            ("entertainment", "Entertainment"),
+            ("gastronomy", "Gastronomy"),
+            ("shopping", "Shopping"),
+            ("panoramic", "Panoramas"),
+        ],
+    ),
+    (
+        "Space and location format",
+        [
+            ("outdoor", "Outdoor"),
+            ("indoor", "Indoor"),
+            ("scenic_route", "Scenic pedestrian routes"),
+        ],
+    ),
+    (
+        "Pace and duration",
+        [
+            ("quick_visit", "Quick visit (15–45 min)"),
+            ("deep_dive", "Deep dive (1.5–3+ h)"),
+            ("relaxing", "Relaxing"),
+            ("active", "Active leisure"),
+        ],
+    ),
+    (
+        "Budget and audience",
+        [
+            ("free_entry", "Free entry"),
+            ("budget_friendly", "Budget friendly"),
+            ("premium", "Premium / Exclusive"),
+            ("family_friendly", "Family friendly"),
+            ("nightlife", "Nightlife"),
+            ("accessible", "Accessible"),
+        ],
+    ),
+]
+AllInterestKeys = [k for _, items in InterestCategories for k, _ in items]
+DefaultInterests = {"history", "architecture"}
+HotelMarkers = {"hotel", "hotels", "hostel", "accommodation", "lodging"}
+CatalogColumns = ["Type", "Name", "Price, EUR", "Rating", "Opens", "Closes", "Tags", "Details"]
+CatalogNumeric = {2, 3, 4, 5}
+CatalogSearchColumns = (0, 1, 6, 7)
+SortOptions = ["No sorting", "Relevance ↓", "Price ↑", "Price ↓", "Rating ↓"]
+SortColumnMap = {2: 2, 3: 2, 4: 3}
+SortAscending = {2: True, 3: False, 4: False}
+PlanColumns = ["Step", "Time, h", "Cost, EUR", "Details"]
+PathColumns = ["Transfer", "Distance, km", "Time, h", "Cost, EUR", "Chosen transport / line"]

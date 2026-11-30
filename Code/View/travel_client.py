@@ -17,7 +17,8 @@ import sys
 from ctypes import c_char_p, c_double, c_int, c_void_p
 
 from db_loader import loadDatabase, normalizeLane
-from lane_types import enrich_lane, lane_defaults, lane_type_to_int
+from formatters import enrich_lanes, fmt_plan_summary
+from lane_types import lane_defaults, lane_type_to_int
 
 # Можливі місця розташування зібраної бібліотеки (за пріоритетом)
 _CandidateNames = ("travelcore.dll", "libtravelcore.so", "libtravelcore.dylib")
@@ -58,57 +59,6 @@ def findLibrary(explicitPath=None):
         "Build it first: Code\\run.bat (or run.bat --build-only). "
         "Or set the path via the TRAVELCORE_LIB environment variable."
     )
-
-
-def _enrichLanes(obj):
-    """Рекурсивно збагатити всі lane-об'єкти в структурі рядковими/укр. полями."""
-    if isinstance(obj, dict):
-        if "type" in obj and isinstance(obj.get("type"), int) and "routeName" in obj:
-            enrich_lane(obj)
-        for v in obj.values():
-            _enrichLanes(v)
-    elif isinstance(obj, list):
-        for item in obj:
-            _enrichLanes(item)
-    return obj
-
-
-def _fmtPlanSummary(plan):
-    """Текстовий підсумок плану (колишній TravelPlan::exportPlanSummary у C++)."""
-    lines = [
-        f"=== Personalized travel plan for {plan.get('tourist', '')} "
-        f"(city id={plan.get('targetCityId', -1)}) ===",
-        f"Total: cost {plan.get('totalCost', 0):g} EUR "
-        f"(remaining budget {plan.get('remainingBudget', 0):g} EUR), "
-        f"time on site {plan.get('totalVisitTime', 0):g} h, "
-        f"travel time {plan.get('totalTravelTime', 0):g} h, "
-        f"total {plan.get('totalDuration', 0):g} h.",
-        "",
-    ]
-    for day in plan.get("days", []):
-        lines.append(f"Day {day['day']}:")
-        items = day.get("items", [])
-        if not items:
-            lines.append("  (free day)")
-            lines.append("")
-            continue
-        for i, item in enumerate(items):
-            for t in item.get("transfers", []):
-                lane = t.get("lane", {})
-                desc = lane.get("description", lane.get("type", ""))
-                lines.append(
-                    f"  -> transfer {t.get('fromName', t['fromId'])} -> "
-                    f"{t.get('toName', t['toId'])}: {t['distanceKm']:g} km, "
-                    f"{t['timeHours']:g} h, {t['cost']:g} EUR — {desc}"
-                )
-            dest = item.get("destination")
-            if dest:
-                lines.append(
-                    f"  {i + 1}. {dest['name']} ({dest['type']}, {dest['cost']:g} EUR, "
-                    f"{dest['visitDuration']:g} h, rating {dest['rating']:g})"
-                )
-        lines.append("")
-    return "\n".join(lines)
 
 
 class TravelClient:
@@ -387,7 +337,7 @@ class TravelClient:
     def getRoutes(self, cityId=-1):
         """Ребра транспортного графа міста зі списком смуг/ліній (lane збагачені рядковими полями)."""
         routes = self._takeJson(self._lib.ts_get_routes(self._handle, int(cityId))) or []
-        return _enrichLanes(routes)
+        return enrich_lanes(routes)
 
     def filterDestinations(self):
         """Лінійний пошук/фільтрація каталогу обраного міста (UC6)."""
@@ -419,7 +369,7 @@ class TravelClient:
                 )
                 or []
             )
-        _enrichLanes(steps)
+        enrich_lanes(steps)
         return self._enrichPath(steps)
 
     def generatePlan(self):
@@ -430,11 +380,11 @@ class TravelClient:
         """
         plan = self._takeJson(self._lib.ts_generate_plan(self._handle))
         if plan:
-            _enrichLanes(plan)
+            enrich_lanes(plan)
             for day in plan.get("days", []):
                 for item in day.get("items", []):
                     self._enrichPath(item.get("transfers", []))
-            plan["summary"] = _fmtPlanSummary(plan)
+            plan["summary"] = fmt_plan_summary(plan)
         return plan
 
     def close(self):
