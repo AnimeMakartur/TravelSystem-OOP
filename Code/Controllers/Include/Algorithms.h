@@ -30,8 +30,5 @@ void sortByRelevance(std::vector<TouristDestination*>& list);
 // або порожній вектор, якщо шляху немає.
 std::vector<PathStep> dijkstra(const std::vector<Route>& routes, int startId, int endId,
                                double remainingBudget, bool allowCar = true);
-// Перевантаження без бюджетного обмеження (budget = +inf): найшвидша лінія на кожному ребрі.
-std::vector<PathStep> dijkstra(const std::vector<Route>& routes, int startId, int endId,
-                               bool allowCar = true);
 } // namespace algorithms
 } // namespace travel

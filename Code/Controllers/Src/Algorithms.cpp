@@ -119,10 +119,5 @@ std::vector<PathStep> dijkstra(const std::vector<Route>& routes, int startId, in
     return path;
 }
 
-std::vector<PathStep> dijkstra(const std::vector<Route>& routes, int startId, int endId,
-                               bool allowCar) {
-    return dijkstra(routes, startId, endId, std::numeric_limits<double>::infinity(), allowCar);
-}
-
 } // namespace algorithms
 } // namespace travel
