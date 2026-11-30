@@ -686,9 +686,6 @@ class TravelSystem {
     std::vector<Route> getRoutes(int cityId) const;
     void sortDestinations(std::vector<TouristDestination*>& list);
     TravelPlan generatePersonalizedPlan();
-    std::vector<PathStep> findShortestPath(int startId, int endId);
-    std::vector<PathStep> findShortestPath(int startId, int endId, int cityId,
-                                           double remainingBudget, bool allowCar = true);
     const TravelPlan* getCurrentPlan() const;
     size_t getCatalogSize() const;
     size_t getRoutesCount() const;
@@ -965,19 +962,6 @@ TravelPlan TravelSystem::generatePersonalizedPlan() {
     currentPlan = new TravelPlan(plan);
     return plan;
 }
-std::vector<PathStep> TravelSystem::findShortestPath(int startId, int endId) {
-    double budget = hasTourist ? currentTourist.getDailyBudget() : 0.0;
-    bool allowCar = hasTourist && currentTourist.getHasCar();
-    return findShortestPath(startId, endId, activeCityId(), budget, allowCar);
-}
-std::vector<PathStep> TravelSystem::findShortestPath(int startId, int endId, int cityId,
-                                                     double remainingBudget, bool allowCar) {
-    std::vector<PathStep> path =
-        algorithms::dijkstra(routesForCity(cityId), startId, endId, remainingBudget, allowCar);
-    if (allowCar)
-        path = collapseCarPath(path, startId, endId, cityId);
-    return path;
-}
 const TravelPlan* TravelSystem::getCurrentPlan() const { return currentPlan; }
 size_t TravelSystem::getCatalogSize() const { return catalog.size(); }
 size_t TravelSystem::getRoutesCount() const { return routes.size(); }
@@ -1122,16 +1106,6 @@ std::string destinationsToJson(const std::vector<TouristDestination*>& list) {
         if (i)
             out += ",";
         out += destinationToJson(list[i]);
-    }
-    out += "]";
-    return out;
-}
-std::string pathToJson(const std::vector<PathStep>& path) {
-    std::string out = "[";
-    for (size_t i = 0; i < path.size(); ++i) {
-        if (i)
-            out += ",";
-        out += pathStepToJson(path[i]);
     }
     out += "]";
     return out;
@@ -1297,17 +1271,6 @@ TRAVEL_API char* ts_get_routes(void* handle, int cityId) {
     out += "]";
     return toCString(out);
 }
-TRAVEL_API char* ts_find_shortest_path(void* handle, int fromId, int toId) {
-    if (!handle)
-        return toCString("[]");
-    return toCString(pathToJson(asSystem(handle)->findShortestPath(fromId, toId)));
-}
-TRAVEL_API char* ts_find_shortest_path_budget(void* handle, int fromId, int toId, double budget) {
-    if (!handle)
-        return toCString("[]");
-    TravelSystem* sys = asSystem(handle);
-    return toCString(pathToJson(sys->findShortestPath(fromId, toId, sys->activeCityId(), budget)));
-}
 TRAVEL_API char* ts_generate_plan(void* handle) {
     if (!handle)
         return toCString("{}");
@@ -1352,81 +1315,10 @@ TRAVEL_API void ts_free_string(char* str) { delete[] str; }
 ================================================================================
 FILE: View/app.py
 ================================================================================
-import json
 import os
 import sys
-from travel_client import TravelClient, appBaseDir
+from travel_client import appBaseDir
 DefaultDb = os.path.join(appBaseDir(), "..", "DataBase", "travel_db.json")
-def runConsole(dbPath):
-    with TravelClient() as client:
-        client.loadData(dbPath)
-        cities = client.getCities()
-        print(
-            f"Завантажено міст: {client.citiesCount()}, "
-            f"об'єктів: {client.catalogSize()}, ребер графів: {client.routesCount()}"
-        )
-        for c in cities:
-            print(
-                f"  місто #{c['id']}: {c['name']} ({c.get('region', '')}) — {c.get('description', '')}"
-            )
-        if not cities:
-            print(
-                "База порожня — додайте міста, об'єкти та маршрути у travel_db.json (див. schema.md)"
-            )
-            return 0
-        cityId = cities[0]["id"]
-        client.setTourist(
-            "Єгор",
-            20,
-            True,
-            2,
-            8.0,
-            ["history", "architecture", "nature"],
-            cityId=cityId,
-        )
-        print("\nПрофіль:", json.dumps(client.getProfile(), ensure_ascii=False, indent=2))
-        print("\nКаталог обраного міста:")
-        for d in client.getCatalog(cityId):
-            print(
-                f"  id={d['id']} cityId={d['cityId']} [{d['type']}] {d['name']} — "
-                f"{d['cost']} EUR, рейтинг {d['rating']}, {d['visitDuration']} год"
-            )
-        print("\nРебра графа міста (смуги/лінії):")
-        for r in client.getRoutes(cityId):
-            lanes = ", ".join(
-                f"{l['type']}" + (f" «{l['routeName']}»" if l.get("routeName") else "")
-                for l in r["lanes"]
-            )
-            print(f"  {r['fromId']} -> {r['toId']}: {r['distanceKm']} км | {lanes}")
-        print(
-            "\nФільтр (лінійний пошук):",
-            json.dumps(client.filterDestinations(), ensure_ascii=False, indent=2),
-        )
-        print(
-            "\nСортовано за релевантністю:",
-            json.dumps(client.sortedDestinations(), ensure_ascii=False, indent=2),
-        )
-        filtered = client.filterDestinations()
-        if len(filtered) >= 2:
-            a, b = filtered[0]["id"], filtered[-1]["id"]
-            path = client.findShortestPath(a, b)
-            print(
-                f"\nНайкоротший шлях {client.destinationName(a)} -> {client.destinationName(b)}"
-                " (Дейкстра, деталізація по лініях):"
-            )
-            for s in path:
-                lane = s["lane"]
-                name = f" «{lane['routeName']}»" if lane.get("routeName") else ""
-                print(
-                    f"  {s.get('fromName', s['fromId'])} -> {s.get('toName', s['toId'])}: "
-                    f"{s['distanceKm']} км, "
-                    f"{s['timeHours']:.3f} год, {s['cost']} EUR — "
-                    f"{lane['transportUkr']}{name}"
-                )
-        plan = client.generatePlan()
-        print("\n" + plan.get("summary", ""))
-        print("\nПлан (JSON):", json.dumps(plan, ensure_ascii=False, indent=2))
-    return 0
 def _displayReachable():
     if os.environ.get("WAYLAND_DISPLAY"):
         return True
@@ -1471,10 +1363,6 @@ def runGui(dbPath=None):
     return app.exec()
 def main():
     args = sys.argv[1:]
-    if "--console" in args:
-        idx = args.index("--console")
-        db = args[idx + 1] if idx + 1 < len(args) else os.path.normpath(DefaultDb)
-        sys.exit(runConsole(db))
     db = args[0] if args else os.path.normpath(DefaultDb)
     sys.exit(runGui(db))
 if __name__ == "__main__":
@@ -1690,8 +1578,6 @@ from ui_config import (
     CatalogColumns,
     CatalogNumeric,
     CatalogSearchColumns,
-    HotelMarkers,
-    PathColumns,
     PlanColumns,
     SortAscending,
     SortColumnMap,
@@ -1808,33 +1694,12 @@ class MainWindow(QMainWindow):
         self.lblCityDesc = self._label("", wrap=True)
         gbCity.layout().addWidget(self.lblCityDesc)
         lay.addWidget(gbCity)
-        gbStart = self._group("2. Starting point of the route (city hotel)")
-        sRow = QHBoxLayout()
-        sRow.addWidget(QLabel("Hotel:"))
-        self.comboStart = self._combo([], self.onStartChanged)
-        sRow.addWidget(self.comboStart, 1)
-        gbStart.layout().addLayout(sRow)
-        self.lblStartHint = self._label("", wrap=True, gray=True)
-        gbStart.layout().addWidget(self.lblStartHint)
-        lay.addWidget(gbStart)
-        gbAct = self._group("3. Actions")
+        gbAct = self._group("2. Actions")
         act = gbAct.layout()
         act.addWidget(self._btn("Catalog of the selected city", self.onShowCatalog))
         act.addWidget(self._btn("Filter by tourist parameters", self.onFilter))
         act.addWidget(self._btn("Sort by relevance", self.onSorted))
         act.addWidget(self._btn("Generate personalized plan", self.onGenerate))
-        pRow = QHBoxLayout()
-        pRow.addWidget(QLabel("To:"))
-        self.comboTo = self._combo([])
-        pRow.addWidget(self.comboTo, 1)
-        act.addLayout(pRow)
-        bRow = QHBoxLayout()
-        self.chkBudget = QCheckBox("Custom path budget:")
-        bRow.addWidget(self.chkBudget)
-        self.spinPathBudget = self._spin(QDoubleSpinBox, 0, 1_000_000, 10, " €")
-        bRow.addWidget(self.spinPathBudget)
-        act.addLayout(bRow)
-        act.addWidget(self._btn("Find shortest path from the hotel (Dijkstra)", self.onFindPath))
         lay.addWidget(gbAct)
         lay.addStretch(1)
         return scroll
@@ -1876,15 +1741,6 @@ class MainWindow(QMainWindow):
         self.tabs.addTab(tab, "Travel Plan")
         tab = QWidget()
         lay = QVBoxLayout(tab)
-        self.treePath = QTreeWidget()
-        self.treePath.setHeaderLabels(PathColumns)
-        self.treePath.header().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
-        lay.addWidget(self.treePath)
-        self.lblPathTotal = QLabel("")
-        lay.addWidget(self.lblPathTotal)
-        self.tabs.addTab(tab, "Path (Dijkstra)")
-        tab = QWidget()
-        lay = QVBoxLayout(tab)
         self.lblMetrics = self._label("Plan not generated yet", wrap=True)
         lay.addWidget(self.lblMetrics)
         self.txtSummary = QTextEdit()
@@ -1908,15 +1764,8 @@ class MainWindow(QMainWindow):
         return int(d) if d is not None else -1
     def _currentCityId(self):
         return self._comboId(self.comboCity)
-    def _currentStartId(self):
-        return self._comboId(self.comboStart)
     def _selectedTags(self):
         return self.profilePage.selectedTags()
-    @staticmethod
-    def _isHotel(dest):
-        text = f"{dest.get('type', '')} {dest.get('name', '')}".lower()
-        tags = {str(t).lower() for t in dest.get("tags", [])}
-        return bool(tags & HotelMarkers) or any(m in text for m in ("hotel", "hostel", "готель"))
     def _applyProfile(self, params=None):
         if params is None:
             params = self.profilePage.profileParams()
@@ -1934,8 +1783,8 @@ class MainWindow(QMainWindow):
         self.comboCity.blockSignals(True)
         self.comboCity.clear()
         for c in self.cities:
-            label = (
-                f"{c['name']} (id={c['id']}" + (f", {c['region']}" if c.get("region") else "") + ")"
+            label = c["name"] + (
+                f" — {c['region']}" if c.get("region") and c["region"] != c["name"] else ""
             )
             self.comboCity.addItem(label, c["id"])
         self.comboCity.blockSignals(False)
@@ -1947,38 +1796,6 @@ class MainWindow(QMainWindow):
         self.lblCityDesc.setText(
             self.cities[idx].get("description", "") if 0 <= idx < len(self.cities) else ""
         )
-    def _fillStartPoints(self):
-        self.comboStart.blockSignals(True)
-        self.comboStart.clear()
-        cityId = self._currentCityId()
-        hotels = sorted(
-            (
-                d
-                for d in (self.client.getCatalog(cityId) if cityId >= 0 and self.client else [])
-                if self._isHotel(d)
-            ),
-            key=lambda d: str(d.get("name", "")),
-        )
-        for h in hotels:
-            self.comboStart.addItem(f"{h['name']} (id={h['id']})", h["id"])
-        self.comboStart.blockSignals(False)
-        self.lblStartHint.setText(
-            f"Готелів у місті: {len(hotels)} — старт маршруту обирається зі списку."
-            if hotels
-            else "У базі немає готелів обраного міста (потрібен об'єкт із тегом hotel/accommodation) — шлях від готелю недоступний."
-        )
-        self._fillEndPoints()
-    def _fillEndPoints(self):
-        self.comboTo.blockSignals(True)
-        self.comboTo.clear()
-        cityId = self._currentCityId()
-        dests = sorted(
-            (self.client.getCatalog(cityId) if cityId >= 0 and self.client else []),
-            key=lambda d: str(d.get("name", "")),
-        )
-        for d in dests:
-            self.comboTo.addItem(f"{d['name']} (id={d['id']})", d["id"])
-        self.comboTo.blockSignals(False)
     def _fillCatalogTable(self, rows):
         self.tableCatalog.setSortingEnabled(False)
         self.tableCatalog.setRowCount(0)
@@ -2046,13 +1863,8 @@ class MainWindow(QMainWindow):
                 self._applyProfile()
             except Exception:
                 pass
-        self._fillStartPoints()
         self.statusBar().showMessage(f"Selected city id={cityId}")
         self.onShowCatalog()
-    def onStartChanged(self, _index):
-        sid = self._currentStartId()
-        if sid >= 0 and self.client:
-            self.statusBar().showMessage(f"Start point: {self.client.destinationName(sid)}")
     def onShowCatalog(self):
         if not self._requireClient():
             return
@@ -2152,56 +1964,6 @@ class MainWindow(QMainWindow):
             f"Total plan time: {plan.get('totalDuration', 0):.2f} h\nSelected city: id={plan.get('targetCityId', -1)}"
         )
         self.txtSummary.setPlainText(plan.get("summary", ""))
-    def onFindPath(self):
-        if not self._requireClient():
-            return
-        try:
-            self._applyProfile()
-        except Exception:
-            pass
-        a = self._currentStartId()
-        if a < 0:
-            self._showError(
-                "Стартова точка не обрана",
-                "Оберіть готель зі списку стартових точок обраного міста.",
-            )
-            return
-        b = self._comboId(self.comboTo)
-        if b < 0:
-            self._showError(
-                "Кінцева точка не обрана",
-                "Оберіть об'єкт зі списку «To» обраного міста.",
-            )
-            return
-        budget = self.spinPathBudget.value() if self.chkBudget.isChecked() else None
-        steps = self.client.findShortestPath(a, b, budget=budget)
-        nameA = self.client.destinationName(a)
-        nameB = self.client.destinationName(b)
-        self.treePath.clear()
-        tTime = tCost = 0.0
-        if not steps:
-            QTreeWidgetItem(
-                self.treePath,
-                [f"No path {nameA} → {nameB} within the selected city", "", "", "", ""],
-            )
-        for s in steps:
-            QTreeWidgetItem(
-                self.treePath,
-                [
-                    f"{s.get('fromName', s['fromId'])} → {s.get('toName', s['toId'])}",
-                    f"{s['distanceKm']:g}",
-                    f"{s['timeHours']:.3f}",
-                    f"{s['cost']:g}",
-                    fmt_transport(s.get("lane", {})),
-                ],
-            )
-            tTime += s["timeHours"]
-            tCost += s["cost"]
-        self.lblPathTotal.setText(
-            f"Total: {len(steps)} transfers, {tTime:.3f} h travel, {tCost:g} EUR"
-            + (f" (path budget: {budget:g} EUR)" if budget is not None else " (profile budget)")
-        )
-        self.tabs.setCurrentIndex(2)
 
 
 ================================================================================
@@ -2521,10 +2283,6 @@ class TravelClient:
         lib.ts_filter_destinations.argtypes = [c_void_p]
         lib.ts_sorted_destinations.restype = c_void_p
         lib.ts_sorted_destinations.argtypes = [c_void_p]
-        lib.ts_find_shortest_path.restype = c_void_p
-        lib.ts_find_shortest_path.argtypes = [c_void_p, c_int, c_int]
-        lib.ts_find_shortest_path_budget.restype = c_void_p
-        lib.ts_find_shortest_path_budget.argtypes = [c_void_p, c_int, c_int, c_double]
         lib.ts_generate_plan.restype = c_void_p
         lib.ts_generate_plan.argtypes = [c_void_p]
         lib.ts_free_string.restype = None
@@ -2657,25 +2415,6 @@ class TravelClient:
         return self._takeJson(self._lib.ts_filter_destinations(self._handle)) or []
     def sortedDestinations(self):
         return self._takeJson(self._lib.ts_sorted_destinations(self._handle)) or []
-    def findShortestPath(self, fromId, toId, budget=None):
-        if budget is None:
-            steps = (
-                self._takeJson(
-                    self._lib.ts_find_shortest_path(self._handle, int(fromId), int(toId))
-                )
-                or []
-            )
-        else:
-            steps = (
-                self._takeJson(
-                    self._lib.ts_find_shortest_path_budget(
-                        self._handle, int(fromId), int(toId), float(budget)
-                    )
-                )
-                or []
-            )
-        enrich_lanes(steps)
-        return self._enrichPath(steps)
     def generatePlan(self):
         plan = self._takeJson(self._lib.ts_generate_plan(self._handle))
         if plan:
@@ -2750,7 +2489,6 @@ InterestCategories = [
 ]
 AllInterestKeys = [k for _, items in InterestCategories for k, _ in items]
 DefaultInterests = {"history", "architecture"}
-HotelMarkers = {"hotel", "hotels", "hostel", "accommodation", "lodging"}
 CatalogColumns = ["Type", "Name", "Price, EUR", "Rating", "Opens", "Closes", "Tags", "Details"]
 CatalogNumeric = {2, 3, 4, 5}
 CatalogSearchColumns = (0, 1, 6, 7)
@@ -2758,4 +2496,3 @@ SortOptions = ["No sorting", "Relevance ↓", "Price ↑", "Price ↓", "Rating 
 SortColumnMap = {2: 2, 3: 2, 4: 3}
 SortAscending = {2: True, 3: False, 4: False}
 PlanColumns = ["Step", "Time, h", "Cost, EUR", "Details"]
-PathColumns = ["Transfer", "Distance, km", "Time, h", "Cost, EUR", "Chosen transport / line"]
