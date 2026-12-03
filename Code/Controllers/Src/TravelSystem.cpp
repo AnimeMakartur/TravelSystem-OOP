@@ -125,6 +125,7 @@ TravelPlan TravelSystem::generatePersonalizedPlan() {
         double budgetLeft = currentTourist.getDailyBudget();
         double timeLeft = currentTourist.getDailyTimeLimit();
         double currentHour = DAY_START_HOUR;
+        double ticketValidUntil = -1.0; // час закінчення чинного квитка (-1 — квитка ще не купувався)
         int currentId = -1; // вершина, у якій перебуває турист на початку кроку
 
         for (TouristDestination* dest : candidates) {
@@ -152,9 +153,23 @@ TravelPlan TravelSystem::generatePersonalizedPlan() {
                     path = collapseCarPath(path, currentId, dest->getId(), cityId);
                 if (path.empty())
                     continue; // вершина недосяжна — пропускаємо
-                for (const PathStep& step : path) {
+                // Облік вартості шляху з квитком на 1 годину: перша платна лінія
+                // (ціна > 0) купує квиток (ticketValidUntil = поточний_час + 1 год),
+                // наступні платні лінії до закінчення квитка — безкоштовна пересадка.
+                double stepHour = currentHour; // поточний час на старті кроку шляху
+                for (PathStep& step : path) {
                     travelTime += step.timeHours;
-                    travelCost += step.cost;
+                    double charged = step.cost; // повна ціна лінії до знижки за квиток
+                    if (charged > 0.0) {
+                        if (stepHour <= ticketValidUntil) {
+                            charged = 0.0; // пересадка протягом години — безкоштовно
+                        } else {
+                            ticketValidUntil = stepHour + TICKET_VALID_HOURS; // новий квиток
+                        }
+                    }
+                    step.cost = charged; // зберігаємо реально стягнуту ціну
+                    travelCost += charged;
+                    stepHour += step.timeHours;
                 }
                 if (travelTime + dest->getVisitDuration() > timeLeft)
                     continue;

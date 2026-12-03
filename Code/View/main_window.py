@@ -6,7 +6,7 @@ import os
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import *
 
-from formatters import fmt_transport, item
+from formatters import fmt_transfer_cost, fmt_transport, item
 from profile_page import ProfilePage
 from styles import AppStyleSheet  # reexport for app.py: from main_window import AppStyleSheet
 from travel_client import TravelClient, appBaseDir
@@ -414,7 +414,7 @@ class MainWindow(QMainWindow):
                         [
                             f"→ transfer {t.get('fromName', t['fromId'])} → {t.get('toName', t['toId'])}",
                             f"{t['timeHours']:.3f}",
-                            f"{t['cost']:g}",
+                            fmt_transfer_cost(t),
                             f"{t['distanceKm']:g} km — {fmt_transport(t.get('lane', {}))}",
                         ],
                     )

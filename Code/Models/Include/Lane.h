@@ -26,19 +26,27 @@ struct Lane {
     double speedMultiplier = 1.0;
     double baseSpeedKmh = 5.0;
     double cost = 0.0;
+    double costPerKm = 0.0; // ціна за кілометр (напр. bike_lane); для інших ліній 0
     double waitTimeHours = 0.0;
 
     Lane() = default;
     Lane(LaneType laneType, const std::string& name, double mult, double baseSpeed,
-         double laneCost, double waitHours)
+         double laneCost, double waitHours, double laneCostPerKm = 0.0)
         : type(laneType), routeName(name), speedMultiplier(mult), baseSpeedKmh(baseSpeed),
-          cost(laneCost), waitTimeHours(waitHours) {}
+          cost(laneCost), costPerKm(laneCostPerKm), waitTimeHours(waitHours) {}
 
     // Час переміщення цією смугою на відстань distanceKm:
     //   t = distanceKm / (baseSpeedKmh * speedMultiplier) + waitTimeHours
     double travelTimeHours(double distanceKm) const;
+    // Повна ціна проїзду цією лінією на відстань distanceKm:
+    //   cost + costPerKm * distanceKm (для більшості ліній costPerKm = 0 — фіксована ціна за ребро)
+    double effectiveCost(double distanceKm) const;
     double effectiveSpeedKmh() const { return baseSpeedKmh * speedMultiplier; }
     bool isAffordable(double remainingBudget) const { return cost <= remainingBudget; }
+    // Доступність із повною ціною за ребро (з урахуванням costPerKm)
+    bool isAffordable(double remainingBudget, double distanceKm) const {
+        return effectiveCost(distanceKm) <= remainingBudget;
+    }
 };
 
 } // namespace travel

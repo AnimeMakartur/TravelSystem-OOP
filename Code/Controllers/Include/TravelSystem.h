@@ -30,6 +30,9 @@ class TravelSystem {
     double weightCost = 0.2;
     // початок туристичного дня
     static constexpr double DAY_START_HOUR = 9.0;
+    // тривалість дії квитка на проїзд: наступна платна лінія протягом цього часу —
+    // безкоштовна пересадка (ціна 0), після закінчення купується новий квиток
+    static constexpr double TICKET_VALID_HOURS = 1.0;
     // Допоміжні вибірки в межах міста (cityId < 0 — усі міста)
     std::vector<TouristDestination*> catalogForCity(int cityId) const;
     std::vector<Route> routesForCity(int cityId) const;

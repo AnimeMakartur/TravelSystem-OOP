@@ -10,4 +10,9 @@ double Lane::travelTimeHours(double distanceKm) const {
     return distanceKm / speed + waitTimeHours;
 }
 
+double Lane::effectiveCost(double distanceKm) const {
+
+    return cost + costPerKm * distanceKm;
+}
+
 } // namespace travel

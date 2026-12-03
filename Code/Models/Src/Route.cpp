@@ -29,10 +29,12 @@ bool Route::hasAffordableLane(double remainingBudget, bool allowCar) const {
 
     if (lanes.empty())
         return true; // порожній набір = тротуар (безкоштовно)
+    // Перебираємо ВСІ лінії ребра (bus_lane і tram_line і car_lane разом — одна ділянка дороги);
+    // доступність рахуємо за повною ціною за ребро (effectiveCost з урахуванням costPerKm).
     for (const Lane& lane : lanes) {
         if (!allowCar && lane.type == LaneType::CarLane)
             continue;
-        if (lane.isAffordable(remainingBudget))
+        if (lane.isAffordable(remainingBudget, distanceKm))
             return true;
     }
     return false;
@@ -48,9 +50,9 @@ Lane Route::chooseBestLane(double remainingBudget, bool allowCar) const {
     for (const Lane& lane : lanes) {
         if (!allowCar && lane.type == LaneType::CarLane)
             continue;
-        if (!cheapest || lane.cost < cheapest->cost)
+        if (!cheapest || lane.effectiveCost(distanceKm) < cheapest->effectiveCost(distanceKm))
             cheapest = &lane;
-        if (!lane.isAffordable(remainingBudget))
+        if (!lane.isAffordable(remainingBudget, distanceKm))
             continue;
         if (!best || lane.travelTimeHours(distanceKm) < best->travelTimeHours(distanceKm)) {
             best = &lane;
@@ -67,7 +69,7 @@ double Route::optimalTravelTimeHours(double remainingBudget, bool allowCar) cons
 
 double Route::optimalCost(double remainingBudget, bool allowCar) const {
 
-    return chooseBestLane(remainingBudget, allowCar).cost;
+    return chooseBestLane(remainingBudget, allowCar).effectiveCost(distanceKm);
 }
 
 double Route::getTravelTime() const {

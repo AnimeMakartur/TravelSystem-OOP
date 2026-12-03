@@ -121,13 +121,14 @@ class TravelClient:
         ]
         lib.ts_add_route.restype = c_int
         lib.ts_add_route.argtypes = [c_void_p, c_int, c_int, c_int, c_double]
-        # laneType — int (enum LaneType), а не рядок
+        # laneType — int (enum LaneType), а не рядок; останній double — costPerKm
         lib.ts_add_lane.restype = None
         lib.ts_add_lane.argtypes = [
             c_void_p,
             c_int,
             c_int,
             c_char_p,
+            c_double,
             c_double,
             c_double,
             c_double,
@@ -254,13 +255,15 @@ class TravelClient:
     def _addLane(self, routeIndex, lane):
         """Додати одну смугу/лінію до ребра графа.
 
-        ``lane`` — рядок ("sidewalk") або dict із підмножиною полів; відсутні
-        числові поля добираються з дефолтів типу смуги на боці Python
-        (lane_types.lane_defaults).
+        ``lane`` — рядок ("sidewalk") або dict із підмножиною полів (зокрема
+        ``costPerKm`` для bike_lane); відсутні числові поля добираються з дефолтів
+        типу смуги на боці Python (lane_types.lane_defaults). На одному ребрі
+        може бути кілька ліній різних типів; у пішохідних зонах (де є sidewalk)
+        дозволена bike_lane — велосипед там, де дозволено ходити пішки.
         """
         laneType = lane if isinstance(lane, str) else str(lane.get("type", "sidewalk"))
-        base, mult, cost, wait = lane_defaults(laneType)
-        lane = normalizeLane(lane, (mult, base, cost, wait))
+        base, mult, cost, wait, costPerKm = lane_defaults(laneType)
+        lane = normalizeLane(lane, (mult, base, cost, wait, costPerKm))
         self._lib.ts_add_lane(
             self._handle,
             int(routeIndex),
@@ -270,6 +273,7 @@ class TravelClient:
             lane["baseSpeedKmh"],
             lane["cost"],
             lane["waitTimeHours"],
+            lane["costPerKm"],
         )
 
     def destinationName(self, destId):

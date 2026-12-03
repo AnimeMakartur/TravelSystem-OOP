@@ -5,7 +5,7 @@ lane-об'єктів рядковими полями та текстовий п�
 приватними іменами (_item, _fmtTransport, _enrichLanes, _fmtPlanSummary).
 """
 
-from lane_types import enrich_lane
+from lane_types import enrich_lane, is_ticket_transfer, lane_effective_cost
 
 
 def item(value, text=None, numeric=False):
@@ -37,6 +37,18 @@ def enrich_lanes(obj):
     return obj
 
 
+def fmt_transfer_cost(t):
+    """Ціна кроку для відображення: 0 за квиток позначаємо як безкоштовну пересадку.
+
+    Якщо лінія платна, а стягнута ціна кроку 0 (квиток на 1 годину покрив лінію) —
+    показуємо «0 (free transfer, fare X)», щоб не читалося як втрата даних.
+    """
+    if is_ticket_transfer(t):
+        fare = lane_effective_cost(t.get("lane", {}), t.get("distanceKm", 0.0))
+        return f"{t['cost']:g} (free transfer, fare {fare:g})"
+    return f"{t['cost']:g}"
+
+
 def fmt_plan_summary(plan):
     """Текстовий підсумок плану."""
     lines = [
@@ -63,7 +75,7 @@ def fmt_plan_summary(plan):
                 lines.append(
                     f"  -> transfer {t.get('fromName', t['fromId'])} -> "
                     f"{t.get('toName', t['toId'])}: {t['distanceKm']:g} km, "
-                    f"{t['timeHours']:g} h, {t['cost']:g} EUR — {desc}"
+                    f"{t['timeHours']:g} h, {fmt_transfer_cost(t)} EUR — {desc}"
                 )
             dest = item.get("destination")
             if dest:

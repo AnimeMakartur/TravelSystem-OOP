@@ -97,7 +97,8 @@ std::string laneToJson(const Lane& lane) {
         << ",\"speedMultiplier\":" << num(lane.speedMultiplier)
         << ",\"baseSpeedKmh\":" << num(lane.baseSpeedKmh)
         << ",\"effectiveSpeedKmh\":" << num(lane.effectiveSpeedKmh())
-        << ",\"cost\":" << num(lane.cost) << ",\"waitTimeHours\":" << num(lane.waitTimeHours)
+        << ",\"cost\":" << num(lane.cost) << ",\"costPerKm\":" << num(lane.costPerKm)
+        << ",\"waitTimeHours\":" << num(lane.waitTimeHours)
         << "}";
     return out.str();
 }
@@ -256,16 +257,17 @@ TRAVEL_API int ts_add_route(void* handle, int cityId, int fromId, int toId, doub
 
 // Додає смугу/лінію до ребра графа за індексом; type — int (enum LaneType), усі числові поля
 // — уже з дефолтами, добраними на боці Python (див. lane_types.py).
+// costPerKm — ціна за кілометр (напр. bike_lane); повна ціна за ребро = cost + costPerKm*distanceKm.
 TRAVEL_API void ts_add_lane(void* handle, int routeIndex, int laneType, const char* routeName,
                             double speedMultiplier, double baseSpeedKmh, double cost,
-                            double waitTimeHours) {
+                            double waitTimeHours, double costPerKm) {
     if (laneType < 0 || laneType >= static_cast<int>(LaneType::COUNT))
         return;
     if (!handle)
         return;
     LaneType type = static_cast<LaneType>(laneType);
     Lane lane(type, routeName ? routeName : "", speedMultiplier, baseSpeedKmh, cost,
-              waitTimeHours);
+              waitTimeHours, costPerKm);
     asSystem(handle)->addLane(static_cast<size_t>(routeIndex), lane);
 }
 
