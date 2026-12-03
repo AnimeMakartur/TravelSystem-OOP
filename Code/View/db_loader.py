@@ -11,6 +11,8 @@
 
 import json
 
+from lane_types import lane_default_name
+
 
 def loadDatabase(path):
     """Прочитати JSON-файл бази даних готовим парсером stdlib і повернути dict.
@@ -42,6 +44,8 @@ def normalizeLane(lane, defaults):
     На одному ребрі перелічуються ВСІ лінії ділянки (напр. bus_lane + tram_line +
     car_lane разом); у пішохідних зонах (де є sidewalk) дозволена також bike_lane —
     велосипед дозволений там, де дозволено ходити пішки (lane_types.PEDESTRIAN_ZONE_LANES).
+    ``routeName`` опціональний: якщо порожній — підставляється типова назва типу
+    (lane_types.lane_default_name), щоб у плані не було порожньої назви лінії.
     ``defaults`` — кортеж (speedMultiplier, baseSpeedKmh, cost, waitTimeHours, costPerKm)
     дефолтів типу смуги з Python-довідника lane_types; відсутні поля беруться з нього.
     """
@@ -50,9 +54,13 @@ def normalizeLane(lane, defaults):
     if not isinstance(lane, dict):
         lane = {"type": "sidewalk"}
     mult, speed, cost, wait, costPerKm = defaults
+    laneType = str(lane.get("type", "sidewalk"))
+    routeName = str(lane.get("routeName", lane.get("name", "")))
+    if not routeName:
+        routeName = lane_default_name(laneType)
     return {
-        "type": str(lane.get("type", "sidewalk")),
-        "routeName": str(lane.get("routeName", lane.get("name", ""))),
+        "type": laneType,
+        "routeName": routeName,
         "speedMultiplier": float(lane.get("speedMultiplier", mult)),
         "baseSpeedKmh": float(lane.get("baseSpeedKmh", speed)),
         "cost": float(lane.get("cost", cost)),
