@@ -53,6 +53,19 @@ LANE_DEFAULTS = [
     (90.0, 1.6, 0.90, 0.30),   # railway
 ]
 
+# Типова назва маршруту, якщо routeName у БД не заданий (щоб у плані не було порожньої
+# назви лінії). Для sidewalk/car_lane — порожній рядок: там достатньо виду транспорту.
+LANE_DEFAULT_NAMES = [
+    "",                # sidewalk
+    "Bike rental",     # bike_lane
+    "",                # car_lane
+    "Bus",             # bus_lane
+    "Metrobus",        # metrobus
+    "Tram",            # tram_line
+    "Suburban train",  # suburban_rail
+    "Railway",         # railway
+]
+
 # Альтернативні рядкові ключі (українські синоніми) -> canonical key
 LANE_ALIASES = {
     "тротуар": "sidewalk",
@@ -107,6 +120,12 @@ def lane_defaults(key):
     """Дефолтні параметри смуги: (baseSpeedKmh, speedMultiplier, cost, waitTimeHours)."""
     idx = lane_type_to_int(key)
     return LANE_DEFAULTS[idx]
+
+
+def lane_default_name(key):
+    """Типова назва маршруту смуги, якщо ``routeName`` у БД не заданий."""
+    idx = lane_type_to_int(key)
+    return LANE_DEFAULT_NAMES[idx]
 
 
 def lane_describe(lane):
