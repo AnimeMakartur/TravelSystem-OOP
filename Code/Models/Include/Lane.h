@@ -15,7 +15,8 @@ enum class LaneType {
     TramLine = 5,    // tram_line
     SuburbanRail = 6, // suburban_rail
     Railway = 7,     // railway
-    COUNT = 8        // кількість типів (для валідації int з C API)
+    MetroLine = 8,   // metro_line (metro/subway — для міст, де воно є)
+    COUNT = 9        // кількість типів (для валідації int з C API)
 };
 
 // Одна смуга/лінія дороги: тип, назва маршруту, швидкісні параметри, вартість, очікування.

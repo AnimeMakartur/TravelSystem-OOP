@@ -28,7 +28,7 @@ def loadDatabase(path):
     with open(path, "r", encoding="utf-8") as f:
         root = json.load(f)  # готовий парсер стандартної бібліотеки
     if not isinstance(root, dict):
-        raise ValueError(f"Корінь JSON бази має бути об'єктом: {path}")
+        raise ValueError(f"JSON database root must be an object: {path}")
     return {
         "cities": root.get("cities") or [],
         "destinations": root.get("destinations") or [],

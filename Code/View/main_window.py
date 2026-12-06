@@ -2,6 +2,8 @@
 БД travel_db.json автозавантажується при старті — за кулісами, без кнопок вибору файлу."""
 
 import os
+import json
+from datetime import datetime
 
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import *
@@ -22,6 +24,9 @@ from ui_config import (
 
 DefaultDb = os.path.normpath(
     os.path.join(appBaseDir(), "..", "DataBase", "travel_db.json")
+)
+PlansDir = os.path.normpath(
+    os.path.join(appBaseDir(), "..", "DataBase", "Plans")
 )
 
 class MainWindow(QMainWindow):
@@ -83,6 +88,7 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(self.stack)
         self.profilePage = ProfilePage()
         self.profilePage.profileSubmitted.connect(self.onProfileSubmitted)
+        self.profilePage.loadPlanRequested.connect(self.onLoadPlan)
         self.stack.addWidget(self.profilePage)
         self.stack.addWidget(self._buildPlannerPage())
         self.stack.setCurrentIndex(0)
@@ -195,6 +201,11 @@ class MainWindow(QMainWindow):
 
         tab = QWidget()
         lay = QVBoxLayout(tab)
+        btnRow = QHBoxLayout()
+        btnRow.addWidget(self._btn("Save plan", self.onSavePlan))
+        btnRow.addWidget(self._btn("Load plan", self.onLoadPlan))
+        btnRow.addStretch(1)
+        lay.addLayout(btnRow)
         self.lblMetrics = self._label("Plan not generated yet", wrap=True)
         lay.addWidget(self.lblMetrics)
         self.txtSummary = QTextEdit()
@@ -319,6 +330,7 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage(
             f"Database loaded automatically: {self.dbPath} — fill in the tourist profile"
         )
+        self._autoLoadSavedPlan()
         self.stack.setCurrentIndex(0)
 
     def onBackToProfile(self):
@@ -396,6 +408,95 @@ class MainWindow(QMainWindow):
             f"Plan generated: cost {plan.get('totalCost', 0):g} EUR, remaining {plan.get('remainingBudget', 0):g} EUR"
         )
         self.tabs.setCurrentIndex(1)
+
+    def onSavePlan(self):
+        if self.lastPlan is None:
+            self._showError("No plan to save", "Generate a plan first, then save it")
+            return
+        try:
+            os.makedirs(PlansDir, exist_ok=True)
+            tourist = str(self.lastPlan.get("tourist", "tourist")).strip() or "tourist"
+            safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in tourist)
+            ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+            path = os.path.join(PlansDir, f"{safe}_{ts}.json")
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(self.lastPlan, f, ensure_ascii=False, indent=2)
+            self.statusBar().showMessage(f"Plan saved: {os.path.basename(path)}")
+        except OSError as e:
+            self._showError("Save error", str(e))
+
+    def onLoadPlan(self):
+        if not os.path.isdir(PlansDir):
+            self._showError("No saved plans", f"Folder not found: {PlansDir}")
+            return
+        files = sorted(
+            f for f in os.listdir(PlansDir) if f.endswith(".json")
+        )
+        if not files:
+            self._showError("No saved plans", "No plan files in the Plans folder")
+            return
+        # Build list of (display name = tourist profile name, filename)
+        entries = []
+        for fn in files:
+            try:
+                with open(os.path.join(PlansDir, fn), "r", encoding="utf-8") as f:
+                    plan = json.load(f)
+                name = str(plan.get("tourist", "")).strip() or fn
+            except (OSError, json.JSONDecodeError):
+                name = fn
+            entries.append((name, fn))
+
+        dlg = QDialog(self)
+        dlg.setWindowTitle("Load saved plan")
+        dlgLay = QVBoxLayout(dlg)
+        dlgLay.addWidget(QLabel("Select a saved plan (profile name):"))
+        lst = QListWidget()
+        for name, fn in entries:
+            lst.addItem(f"{name}  ({fn})")
+        dlgLay.addWidget(lst)
+        btnBox = QHBoxLayout()
+        btnOk = QPushButton("Load")
+        btnCancel = QPushButton("Cancel")
+        btnBox.addWidget(btnOk)
+        btnBox.addWidget(btnCancel)
+        dlgLay.addLayout(btnBox)
+        btnOk.clicked.connect(dlg.accept)
+        btnCancel.clicked.connect(dlg.reject)
+        if dlg.exec() != QDialog.DialogCode.Accepted or lst.currentRow() < 0:
+            return
+        fn = entries[lst.currentRow()][1]
+        try:
+            with open(os.path.join(PlansDir, fn), "r", encoding="utf-8") as f:
+                plan = json.load(f)
+        except (OSError, json.JSONDecodeError) as e:
+            self._showError("Load error", str(e))
+            return
+        self.lastPlan = plan
+        self._fillPlanTree(plan)
+        self._fillMetrics(plan)
+        self.statusBar().showMessage(
+            f"Plan loaded: {entries[lst.currentRow()][0]} — cost {plan.get('totalCost', 0):g} EUR"
+        )
+        self.stack.setCurrentIndex(1)
+        self.tabs.setCurrentIndex(1)
+
+    def _autoLoadSavedPlan(self):
+        if not os.path.isdir(PlansDir):
+            return
+        files = sorted(f for f in os.listdir(PlansDir) if f.endswith(".json"))
+        if not files:
+            return
+        try:
+            with open(os.path.join(PlansDir, files[-1]), "r", encoding="utf-8") as f:
+                plan = json.load(f)
+            self.lastPlan = plan
+            self._fillPlanTree(plan)
+            self._fillMetrics(plan)
+            self.statusBar().showMessage(
+                f"Saved plan auto-loaded: {plan.get('tourist', '')} — cost {plan.get('totalCost', 0):g} EUR"
+            )
+        except (OSError, json.JSONDecodeError):
+            pass
 
     def _fillPlanTree(self, plan):
         self.treePlan.clear()

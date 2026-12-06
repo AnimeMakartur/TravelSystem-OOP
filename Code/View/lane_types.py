@@ -18,7 +18,7 @@ LANE_KEYS = [
 ]
 
 # Коротка назва (typeUkr)
-LANE_NAMES_UKR = [
+LANE_NAMES = [
     "sidewalk",
     "bike lane",
     "car lane",
@@ -30,7 +30,7 @@ LANE_NAMES_UKR = [
 ]
 
 # Опис виду транспорту (transportUkr)
-LANE_TRANSPORT_UKR = [
+LANE_TRANSPORT = [
     "On foot (sidewalk)",
     "Bicycle (bike lane)",
     "Car (general lane)",
@@ -108,12 +108,12 @@ def lane_type_from_int(value):
 
 def lane_type_ukr(value):
     idx = int(value)
-    return LANE_NAMES_UKR[idx] if 0 <= idx < len(LANE_NAMES_UKR) else "sidewalk"
+    return LANE_NAMES[idx] if 0 <= idx < len(LANE_NAMES) else "sidewalk"
 
 
 def lane_transport_ukr(value):
     idx = int(value)
-    return LANE_TRANSPORT_UKR[idx] if 0 <= idx < len(LANE_TRANSPORT_UKR) else "On foot (sidewalk)"
+    return LANE_TRANSPORT[idx] if 0 <= idx < len(LANE_TRANSPORT) else "On foot (sidewalk)"
 
 
 def lane_defaults(key):

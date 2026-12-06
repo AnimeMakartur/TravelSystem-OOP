@@ -58,9 +58,9 @@ def runGui(dbPath=None):
     if os.name != "nt" and qpa in ("", "xcb", "wayland", "wayland-egl") and not _displayReachable():
         os.environ["QT_QPA_PLATFORM"] = "offscreen"
         print(
-            "Увага: X-дисплей недоступний (DISPLAY=%r, WAYLAND_DISPLAY=%r) — GUI запущено "
-            "у headless-режимі QT_QPA_PLATFORM=offscreen. Для повноцінного GUI на Linux — "
-            "DISPLAY=:0 (сокет /tmp/.X11-unix прокидається docker-compose); у Docker під "
+            "Warning: X display is not available (DISPLAY=%r, WAYLAND_DISPLAY=%r) — GUI started "
+            "in headless mode QT_QPA_PLATFORM=offscreen. For a full GUI on Linux — "
+            "DISPLAY=:0 (socket /tmp/.X11-unix is forwarded by docker-compose); in Docker on "
             "Windows — VcXsrv/Xming + .env DISPLAY=host.docker.internal:0."
             % (os.environ.get("DISPLAY", ""), os.environ.get("WAYLAND_DISPLAY", ""))
         )

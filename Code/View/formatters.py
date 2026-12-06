@@ -19,9 +19,9 @@ def item(value, text=None, numeric=False):
 
 
 def fmt_transport(lane):
-    t = lane.get("transportUkr") or lane.get("description") or lane.get("type", "")
+    t = lane.get("transport") or lane.get("description") or lane.get("type", "")
     rn = lane.get("routeName", "")
-    return f"{t} «{rn}»" if rn else t
+    return f'{t} "{rn}"' if rn else t
 
 
 def enrich_lanes(obj):

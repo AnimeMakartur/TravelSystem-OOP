@@ -13,6 +13,7 @@
 Diagrams/*
 Джерела/*
 JSON CS2/*.json
+Code/DataBase/Plans/*
 *.gif
 
 _docx_full.txt
@@ -24,3 +25,7 @@ Code/Controllers/*.exp
 Code/Controllers/*.so
 __pycache__/
 *.pyc
+
+all_python_code.txt
+all_cpp_code.txt
+Get_all_code.ps1

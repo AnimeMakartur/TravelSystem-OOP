@@ -34,6 +34,7 @@ class ProfilePage(BackgroundPage):
 
     # dict із полями: name, budget, budgetModeTotal, days, hoursPerDay, hasCar, tags
     profileSubmitted = pyqtSignal(dict)
+    loadPlanRequested = pyqtSignal()
 
     def __init__(self, parent=None):
         super().__init__(ProfileBgImage, parent)
@@ -142,6 +143,8 @@ class ProfilePage(BackgroundPage):
 
         btnRow = QHBoxLayout()
         btnRow.addStretch(1)
+        self.btnLoadPlan = self._btn("Load plan", self.onLoadPlan)
+        btnRow.addWidget(self.btnLoadPlan)
         self.btnContinue = self._btn(
             "Apply profile and proceed to city selection →", self.onContinue
         )
@@ -176,3 +179,6 @@ class ProfilePage(BackgroundPage):
 
     def onContinue(self):
         self.profileSubmitted.emit(self.profileParams())
+
+    def onLoadPlan(self):
+        self.loadPlanRequested.emit()
