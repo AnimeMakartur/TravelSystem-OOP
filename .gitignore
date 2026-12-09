@@ -9,6 +9,7 @@
 *.vsdx
 *.pdf
 
+.js
 #Folder Ignore
 Diagrams/*
 Джерела/*

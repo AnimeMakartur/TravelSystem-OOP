@@ -5,6 +5,12 @@
       "name": "Beetham",
       "region": "Beetham",
       "description": "A city named Beetham is a beautiful place to visit."
+    },
+    {
+      "id": 2,
+      "name": "Singapura",
+      "region": "Singapore Strait",
+      "description": "Where neon pagodas meet quantum labs: Singapura blends hawker-street gastronomy, mega-malls and modern art galleries with science domes and working factories open for tours. Hop between 70 attractions via 10 bus lines, 4 trams, the MRT 1 metro spine and the Train 1 city rail."
     }
   ],
   "destinations": [
@@ -13,10 +19,10 @@
       "id": 659702,
       "cityId": 1,
       "name": "Europa Hotel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.2,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -33,10 +39,10 @@
       "id": 663227,
       "cityId": 1,
       "name": "Sunrise Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.7,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -53,10 +59,10 @@
       "id": 738619,
       "cityId": 1,
       "name": "Harbor View Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.45,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -73,10 +79,10 @@
       "id": 738620,
       "cityId": 1,
       "name": "Maple Street Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.5,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -93,10 +99,10 @@
       "id": 738621,
       "cityId": 1,
       "name": "Europa Grand Hotel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.25,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -113,10 +119,10 @@
       "id": 738622,
       "cityId": 1,
       "name": "Hotel Aurora",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.3,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -133,10 +139,10 @@
       "id": 738623,
       "cityId": 1,
       "name": "Blue Sky Hotel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.35,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -153,10 +159,10 @@
       "id": 738624,
       "cityId": 1,
       "name": "Royal Beetham Hotel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.4,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -173,10 +179,10 @@
       "id": 738625,
       "cityId": 1,
       "name": "Old Town Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.75,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -193,10 +199,10 @@
       "id": 738926,
       "cityId": 1,
       "name": "Lakeside Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.75,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -213,10 +219,10 @@
       "id": 768630,
       "cityId": 1,
       "name": "Hotel Beetham",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.25,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -233,10 +239,10 @@
       "id": 768631,
       "cityId": 1,
       "name": "Green Park Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.6,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -253,10 +259,10 @@
       "id": 768632,
       "cityId": 1,
       "name": "Riverside Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.65,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -273,10 +279,10 @@
       "id": 860129,
       "cityId": 1,
       "name": "City Center Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.65,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -293,10 +299,10 @@
       "id": 860130,
       "cityId": 1,
       "name": "Station Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.7,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -313,10 +319,10 @@
       "id": 872220,
       "cityId": 1,
       "name": "Southwest Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.75,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -333,10 +339,10 @@
       "id": 872222,
       "cityId": 1,
       "name": "Meadowbrook Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.5,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -353,10 +359,10 @@
       "id": 872223,
       "cityId": 1,
       "name": "Willow Creek Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.55,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -373,10 +379,10 @@
       "id": 872230,
       "cityId": 1,
       "name": "Hillcrest Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.55,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -393,10 +399,10 @@
       "id": 872232,
       "cityId": 1,
       "name": "Garden Gate Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.65,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -413,10 +419,10 @@
       "id": 899187,
       "cityId": 1,
       "name": "Sunset Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.55,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -433,10 +439,10 @@
       "id": 899190,
       "cityId": 1,
       "name": "Palm Court Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.7,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -453,10 +459,10 @@
       "id": 899192,
       "cityId": 1,
       "name": "Oakwood Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.45,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -473,10 +479,10 @@
       "id": 954974,
       "cityId": 1,
       "name": "Travelers Rest Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.75,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -493,10 +499,10 @@
       "id": 954975,
       "cityId": 1,
       "name": "Moonlight Motel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.45,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -513,10 +519,10 @@
       "id": 1024211,
       "cityId": 1,
       "name": "Grand Hotel",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.95,
-      "visitDuration": 0.0,
-      "openHour": 0.0,
+      "visitDuration": 0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "hotel",
@@ -533,11 +539,11 @@
       "id": 106427,
       "cityId": 1,
       "name": "Beetham Tower",
-      "cost": 8.0,
-      "rating": 5.0,
+      "cost": 8,
+      "rating": 5,
       "visitDuration": 0.75,
-      "openHour": 9.0,
-      "closeHour": 22.0,
+      "openHour": 9,
+      "closeHour": 22,
       "tags": [
         "architecture",
         "panoramic",
@@ -554,11 +560,11 @@
       "id": 140846,
       "cityId": 1,
       "name": "Riverside Skate Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.35,
-      "visitDuration": 1.0,
-      "openHour": 8.0,
-      "closeHour": 21.0,
+      "visitDuration": 1,
+      "openHour": 8,
+      "closeHour": 21,
       "tags": [
         "active",
         "outdoor",
@@ -575,11 +581,11 @@
       "id": 142738,
       "cityId": 1,
       "name": "Docklands Tower",
-      "cost": 8.0,
+      "cost": 8,
       "rating": 4.8,
       "visitDuration": 0.75,
-      "openHour": 9.0,
-      "closeHour": 22.0,
+      "openHour": 9,
+      "closeHour": 22,
       "tags": [
         "architecture",
         "panoramic",
@@ -596,11 +602,11 @@
       "id": 153174,
       "cityId": 1,
       "name": "Old Stone Temple",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.35,
       "visitDuration": 0.5,
-      "openHour": 8.0,
-      "closeHour": 20.0,
+      "openHour": 8,
+      "closeHour": 20,
       "tags": [
         "religion",
         "architecture",
@@ -617,11 +623,11 @@
       "id": 153175,
       "cityId": 1,
       "name": "Sunrise Temple",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.4,
       "visitDuration": 0.5,
-      "openHour": 8.0,
-      "closeHour": 20.0,
+      "openHour": 8,
+      "closeHour": 20,
       "tags": [
         "religion",
         "architecture",
@@ -638,11 +644,11 @@
       "id": 178560,
       "cityId": 1,
       "name": "Emerald Towers",
-      "cost": 8.0,
+      "cost": 8,
       "rating": 4.95,
       "visitDuration": 0.75,
-      "openHour": 9.0,
-      "closeHour": 22.0,
+      "openHour": 9,
+      "closeHour": 22,
       "tags": [
         "architecture",
         "panoramic",
@@ -659,11 +665,11 @@
       "id": 178579,
       "cityId": 1,
       "name": "Jubilee Carousel Park",
-      "cost": 2.0,
+      "cost": 2,
       "rating": 4.35,
       "visitDuration": 0.5,
-      "openHour": 9.0,
-      "closeHour": 21.0,
+      "openHour": 9,
+      "closeHour": 21,
       "tags": [
         "entertainment",
         "family_friendly",
@@ -679,11 +685,11 @@
       "id": 183495,
       "cityId": 1,
       "name": "Seaworth Building",
-      "cost": 8.0,
+      "cost": 8,
       "rating": 4.95,
       "visitDuration": 0.75,
-      "openHour": 9.0,
-      "closeHour": 22.0,
+      "openHour": 9,
+      "closeHour": 22,
       "tags": [
         "architecture",
         "panoramic",
@@ -700,10 +706,10 @@
       "id": 277627,
       "cityId": 1,
       "name": "Big Cinema",
-      "cost": 7.0,
+      "cost": 7,
       "rating": 4.35,
-      "visitDuration": 2.0,
-      "openHour": 10.0,
+      "visitDuration": 2,
+      "openHour": 10,
       "closeHour": 23.5,
       "tags": [
         "entertainment",
@@ -720,11 +726,11 @@
       "id": 277630,
       "cityId": 1,
       "name": "Bicycle Park",
-      "cost": 0.0,
-      "rating": 4.0,
+      "cost": 0,
+      "rating": 4,
       "visitDuration": 0.75,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "active",
         "outdoor",
@@ -742,11 +748,11 @@
       "id": 282302,
       "cityId": 1,
       "name": "Canopy Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.25,
       "visitDuration": 0.4,
-      "openHour": 6.0,
-      "closeHour": 23.0,
+      "openHour": 6,
+      "closeHour": 23,
       "tags": [
         "nature",
         "outdoor",
@@ -763,11 +769,11 @@
       "id": 282303,
       "cityId": 1,
       "name": "Elm Parkette",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.95,
       "visitDuration": 0.4,
-      "openHour": 6.0,
-      "closeHour": 23.0,
+      "openHour": 6,
+      "closeHour": 23,
       "tags": [
         "nature",
         "outdoor",
@@ -784,11 +790,11 @@
       "id": 282304,
       "cityId": 1,
       "name": "Blossom Mini Park",
-      "cost": 0.0,
-      "rating": 4.0,
+      "cost": 0,
+      "rating": 4,
       "visitDuration": 0.4,
-      "openHour": 6.0,
-      "closeHour": 23.0,
+      "openHour": 6,
+      "closeHour": 23,
       "tags": [
         "nature",
         "outdoor",
@@ -805,11 +811,11 @@
       "id": 282305,
       "cityId": 1,
       "name": "Birch Parkette",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.05,
       "visitDuration": 0.4,
-      "openHour": 6.0,
-      "closeHour": 23.0,
+      "openHour": 6,
+      "closeHour": 23,
       "tags": [
         "nature",
         "outdoor",
@@ -826,11 +832,11 @@
       "id": 282306,
       "cityId": 1,
       "name": "Acorn Mini Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.1,
       "visitDuration": 0.4,
-      "openHour": 6.0,
-      "closeHour": 23.0,
+      "openHour": 6,
+      "closeHour": 23,
       "tags": [
         "nature",
         "outdoor",
@@ -847,11 +853,11 @@
       "id": 282307,
       "cityId": 1,
       "name": "Willow Parkette",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.15,
       "visitDuration": 0.4,
-      "openHour": 6.0,
-      "closeHour": 23.0,
+      "openHour": 6,
+      "closeHour": 23,
       "tags": [
         "nature",
         "outdoor",
@@ -868,11 +874,11 @@
       "id": 307119,
       "cityId": 1,
       "name": "Songbird Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.3,
       "visitDuration": 1.5,
-      "openHour": 8.0,
-      "closeHour": 20.0,
+      "openHour": 8,
+      "closeHour": 20,
       "tags": [
         "nature",
         "outdoor",
@@ -890,11 +896,11 @@
       "id": 307120,
       "cityId": 1,
       "name": "Barkley Dog Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.95,
       "visitDuration": 0.5,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "nature",
         "outdoor",
@@ -912,11 +918,11 @@
       "id": 307121,
       "cityId": 1,
       "name": "Riverbend Dog Park",
-      "cost": 0.0,
-      "rating": 4.0,
+      "cost": 0,
+      "rating": 4,
       "visitDuration": 0.5,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "nature",
         "outdoor",
@@ -934,11 +940,11 @@
       "id": 307122,
       "cityId": 1,
       "name": "Hilltop Dog Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.05,
       "visitDuration": 0.5,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "nature",
         "outdoor",
@@ -956,11 +962,11 @@
       "id": 316115,
       "cityId": 1,
       "name": "Barnes Foundation",
-      "cost": 5.0,
+      "cost": 5,
       "rating": 4.75,
       "visitDuration": 2.5,
-      "openHour": 10.0,
-      "closeHour": 18.0,
+      "openHour": 10,
+      "closeHour": 18,
       "tags": [
         "art",
         "history",
@@ -979,10 +985,10 @@
       "id": 326922,
       "cityId": 1,
       "name": "Modern Plaza West",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.2,
       "visitDuration": 0.5,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "architecture",
@@ -1000,10 +1006,10 @@
       "id": 326923,
       "cityId": 1,
       "name": "Modern Plaza East",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.25,
       "visitDuration": 0.5,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "architecture",
@@ -1021,11 +1027,11 @@
       "id": 381849,
       "cityId": 1,
       "name": "Brookside Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.65,
       "visitDuration": 1.25,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "nature",
         "outdoor",
@@ -1042,11 +1048,11 @@
       "id": 381850,
       "cityId": 1,
       "name": "Fern Hollow Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.35,
       "visitDuration": 1.25,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "nature",
         "outdoor",
@@ -1063,11 +1069,11 @@
       "id": 381851,
       "cityId": 1,
       "name": "Cloverfield Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.4,
       "visitDuration": 1.25,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "nature",
         "outdoor",
@@ -1084,11 +1090,11 @@
       "id": 381852,
       "cityId": 1,
       "name": "Chirper Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.35,
       "visitDuration": 1.5,
-      "openHour": 8.0,
-      "closeHour": 20.0,
+      "openHour": 8,
+      "closeHour": 20,
       "tags": [
         "nature",
         "outdoor",
@@ -1106,11 +1112,11 @@
       "id": 407361,
       "cityId": 1,
       "name": "Old Ferris Wheel Park",
-      "cost": 5.0,
+      "cost": 5,
       "rating": 4.7,
       "visitDuration": 0.75,
-      "openHour": 9.0,
-      "closeHour": 22.0,
+      "openHour": 9,
+      "closeHour": 22,
       "tags": [
         "entertainment",
         "panoramic",
@@ -1130,8 +1136,8 @@
       "cost": 2.5,
       "rating": 4.7,
       "visitDuration": 2.5,
-      "openHour": 10.0,
-      "closeHour": 18.0,
+      "openHour": 10,
+      "closeHour": 18,
       "tags": [
         "history",
         "culture",
@@ -1148,11 +1154,11 @@
       "id": 474172,
       "cityId": 1,
       "name": "Modern Art Museum",
-      "cost": 3.0,
+      "cost": 3,
       "rating": 4.85,
       "visitDuration": 2.5,
-      "openHour": 10.0,
-      "closeHour": 18.0,
+      "openHour": 10,
+      "closeHour": 18,
       "tags": [
         "art",
         "culture",
@@ -1172,8 +1178,8 @@
       "cost": 3.5,
       "rating": 4.95,
       "visitDuration": 2.5,
-      "openHour": 10.0,
-      "closeHour": 18.0,
+      "openHour": 10,
+      "closeHour": 18,
       "tags": [
         "art",
         "culture",
@@ -1193,8 +1199,8 @@
       "cost": 3.5,
       "rating": 4.65,
       "visitDuration": 2.5,
-      "openHour": 10.0,
-      "closeHour": 18.0,
+      "openHour": 10,
+      "closeHour": 18,
       "tags": [
         "art",
         "culture",
@@ -1211,10 +1217,10 @@
       "id": 503442,
       "cityId": 1,
       "name": "Modern Plaza South",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.25,
       "visitDuration": 0.5,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "architecture",
@@ -1232,10 +1238,10 @@
       "id": 503443,
       "cityId": 1,
       "name": "Modern Plaza Central",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.3,
       "visitDuration": 0.5,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "architecture",
@@ -1253,11 +1259,11 @@
       "id": 504418,
       "cityId": 1,
       "name": "Basketball Center",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.1,
       "visitDuration": 0.75,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "active",
         "outdoor",
@@ -1273,11 +1279,11 @@
       "id": 611506,
       "cityId": 1,
       "name": "Amusement Pier",
-      "cost": 4.0,
+      "cost": 4,
       "rating": 4.45,
-      "visitDuration": 2.0,
-      "openHour": 9.0,
-      "closeHour": 23.0,
+      "visitDuration": 2,
+      "openHour": 9,
+      "closeHour": 23,
       "tags": [
         "entertainment",
         "family_friendly",
@@ -1294,11 +1300,11 @@
       "id": 611898,
       "cityId": 1,
       "name": "Beetham Summer Festival",
-      "cost": 6.0,
+      "cost": 6,
       "rating": 4.35,
-      "visitDuration": 4.0,
-      "openHour": 12.0,
-      "closeHour": 23.0,
+      "visitDuration": 4,
+      "openHour": 12,
+      "closeHour": 23,
       "tags": [
         "entertainment",
         "outdoor",
@@ -1313,10 +1319,10 @@
       "id": 646942,
       "cityId": 1,
       "name": "Tram Terminal Plaza",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.25,
       "visitDuration": 0.5,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "architecture",
@@ -1334,11 +1340,11 @@
       "id": 646979,
       "cityId": 1,
       "name": "Riverside Community Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.55,
       "visitDuration": 1.25,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "nature",
         "outdoor",
@@ -1355,11 +1361,11 @@
       "id": 738694,
       "cityId": 1,
       "name": "Sports Field",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.2,
-      "visitDuration": 1.0,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "visitDuration": 1,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "active",
         "outdoor",
@@ -1379,8 +1385,8 @@
       "cost": 3.5,
       "rating": 4.65,
       "visitDuration": 2.5,
-      "openHour": 10.0,
-      "closeHour": 18.0,
+      "openHour": 10,
+      "closeHour": 18,
       "tags": [
         "art",
         "culture",
@@ -1397,11 +1403,11 @@
       "id": 738923,
       "cityId": 1,
       "name": "Glendale Tower",
-      "cost": 8.0,
+      "cost": 8,
       "rating": 4.9,
       "visitDuration": 0.75,
-      "openHour": 9.0,
-      "closeHour": 22.0,
+      "openHour": 9,
+      "closeHour": 22,
       "tags": [
         "architecture",
         "panoramic",
@@ -1418,11 +1424,11 @@
       "id": 738927,
       "cityId": 1,
       "name": "Central Community Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.35,
       "visitDuration": 1.25,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "nature",
         "outdoor",
@@ -1439,10 +1445,10 @@
       "id": 738934,
       "cityId": 1,
       "name": "Old Stone Monument",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.15,
       "visitDuration": 0.5,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "nature",
@@ -1461,10 +1467,10 @@
       "id": 738935,
       "cityId": 1,
       "name": "Old Cemetery Ruins",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.1,
       "visitDuration": 0.75,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "history",
@@ -1482,10 +1488,10 @@
       "id": 738936,
       "cityId": 1,
       "name": "Ancient Stone Head Ruins",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.25,
       "visitDuration": 0.5,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "nature",
@@ -1504,10 +1510,10 @@
       "id": 738937,
       "cityId": 1,
       "name": "Stone Head Lookout Ruins",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.3,
       "visitDuration": 0.5,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "nature",
@@ -1526,11 +1532,11 @@
       "id": 768512,
       "cityId": 1,
       "name": "Beetham Finance Tower",
-      "cost": 8.0,
+      "cost": 8,
       "rating": 4.9,
       "visitDuration": 0.75,
-      "openHour": 9.0,
-      "closeHour": 22.0,
+      "openHour": 9,
+      "closeHour": 22,
       "tags": [
         "architecture",
         "panoramic",
@@ -1547,11 +1553,11 @@
       "id": 802192,
       "cityId": 1,
       "name": "Arroyo Seco Building",
-      "cost": 8.0,
-      "rating": 5.0,
+      "cost": 8,
+      "rating": 5,
       "visitDuration": 0.75,
-      "openHour": 9.0,
-      "closeHour": 22.0,
+      "openHour": 9,
+      "closeHour": 22,
       "tags": [
         "architecture",
         "panoramic",
@@ -1568,11 +1574,11 @@
       "id": 869035,
       "cityId": 1,
       "name": "Large City Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.65,
       "visitDuration": 1.25,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "nature",
         "outdoor",
@@ -1589,10 +1595,10 @@
       "id": 869036,
       "cityId": 1,
       "name": "Small Plaza",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.05,
       "visitDuration": 0.5,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "architecture",
@@ -1611,11 +1617,11 @@
       "id": 887611,
       "cityId": 1,
       "name": "Maple Playground",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.05,
       "visitDuration": 0.5,
-      "openHour": 7.0,
-      "closeHour": 21.0,
+      "openHour": 7,
+      "closeHour": 21,
       "tags": [
         "family_friendly",
         "outdoor",
@@ -1632,11 +1638,11 @@
       "id": 887612,
       "cityId": 1,
       "name": "Cedar Playground",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.1,
       "visitDuration": 0.5,
-      "openHour": 7.0,
-      "closeHour": 21.0,
+      "openHour": 7,
+      "closeHour": 21,
       "tags": [
         "family_friendly",
         "outdoor",
@@ -1653,11 +1659,11 @@
       "id": 887613,
       "cityId": 1,
       "name": "Sunnyvale Playground",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.15,
       "visitDuration": 0.5,
-      "openHour": 7.0,
-      "closeHour": 21.0,
+      "openHour": 7,
+      "closeHour": 21,
       "tags": [
         "family_friendly",
         "outdoor",
@@ -1674,11 +1680,11 @@
       "id": 887614,
       "cityId": 1,
       "name": "Pinecrest Playground",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.85,
       "visitDuration": 0.5,
-      "openHour": 7.0,
-      "closeHour": 21.0,
+      "openHour": 7,
+      "closeHour": 21,
       "tags": [
         "family_friendly",
         "outdoor",
@@ -1695,11 +1701,11 @@
       "id": 887615,
       "cityId": 1,
       "name": "Juniper Playground",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.9,
       "visitDuration": 0.5,
-      "openHour": 7.0,
-      "closeHour": 21.0,
+      "openHour": 7,
+      "closeHour": 21,
       "tags": [
         "family_friendly",
         "outdoor",
@@ -1716,11 +1722,11 @@
       "id": 907376,
       "cityId": 1,
       "name": "Daisy Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.4,
       "visitDuration": 1.25,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "nature",
         "outdoor",
@@ -1737,11 +1743,11 @@
       "id": 907377,
       "cityId": 1,
       "name": "Clover Mini Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.45,
       "visitDuration": 1.25,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "nature",
         "outdoor",
@@ -1758,11 +1764,11 @@
       "id": 907378,
       "cityId": 1,
       "name": "Pocket Green",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.5,
       "visitDuration": 1.25,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "nature",
         "outdoor",
@@ -1779,11 +1785,11 @@
       "id": 907379,
       "cityId": 1,
       "name": "Lark Mini Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.55,
       "visitDuration": 1.25,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "nature",
         "outdoor",
@@ -1800,11 +1806,11 @@
       "id": 913768,
       "cityId": 1,
       "name": "Riverbend Pocket Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.05,
       "visitDuration": 0.4,
-      "openHour": 6.0,
-      "closeHour": 23.0,
+      "openHour": 6,
+      "closeHour": 23,
       "tags": [
         "nature",
         "outdoor",
@@ -1821,11 +1827,11 @@
       "id": 913769,
       "cityId": 1,
       "name": "Meadow Pocket Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.1,
       "visitDuration": 0.4,
-      "openHour": 6.0,
-      "closeHour": 23.0,
+      "openHour": 6,
+      "closeHour": 23,
       "tags": [
         "nature",
         "outdoor",
@@ -1842,11 +1848,11 @@
       "id": 913770,
       "cityId": 1,
       "name": "Lakeside Pocket Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.15,
       "visitDuration": 0.4,
-      "openHour": 6.0,
-      "closeHour": 23.0,
+      "openHour": 6,
+      "closeHour": 23,
       "tags": [
         "nature",
         "outdoor",
@@ -1863,11 +1869,11 @@
       "id": 913771,
       "cityId": 1,
       "name": "Sunset Pocket Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.2,
       "visitDuration": 0.4,
-      "openHour": 6.0,
-      "closeHour": 23.0,
+      "openHour": 6,
+      "closeHour": 23,
       "tags": [
         "nature",
         "outdoor",
@@ -1884,11 +1890,11 @@
       "id": 913772,
       "cityId": 1,
       "name": "Moonlight Pocket Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.25,
       "visitDuration": 0.4,
-      "openHour": 6.0,
-      "closeHour": 23.0,
+      "openHour": 6,
+      "closeHour": 23,
       "tags": [
         "nature",
         "outdoor",
@@ -1905,11 +1911,11 @@
       "id": 913773,
       "cityId": 1,
       "name": "Greenfield Pocket Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.95,
       "visitDuration": 0.4,
-      "openHour": 6.0,
-      "closeHour": 23.0,
+      "openHour": 6,
+      "closeHour": 23,
       "tags": [
         "nature",
         "outdoor",
@@ -1926,11 +1932,11 @@
       "id": 913774,
       "cityId": 1,
       "name": "Urban Pocket Park",
-      "cost": 0.0,
-      "rating": 4.0,
+      "cost": 0,
+      "rating": 4,
       "visitDuration": 0.4,
-      "openHour": 6.0,
-      "closeHour": 23.0,
+      "openHour": 6,
+      "closeHour": 23,
       "tags": [
         "nature",
         "outdoor",
@@ -1947,11 +1953,11 @@
       "id": 913775,
       "cityId": 1,
       "name": "Riverside Outdoor Gym",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.05,
       "visitDuration": 0.5,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "active",
         "outdoor",
@@ -1967,11 +1973,11 @@
       "id": 913776,
       "cityId": 1,
       "name": "Central Outdoor Gym",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.1,
       "visitDuration": 0.5,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "active",
         "outdoor",
@@ -1987,11 +1993,11 @@
       "id": 913777,
       "cityId": 1,
       "name": "Basketball Court",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.05,
       "visitDuration": 0.75,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "active",
         "outdoor",
@@ -2007,11 +2013,11 @@
       "id": 913778,
       "cityId": 1,
       "name": "Central Skate Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.3,
-      "visitDuration": 1.0,
-      "openHour": 8.0,
-      "closeHour": 21.0,
+      "visitDuration": 1,
+      "openHour": 8,
+      "closeHour": 21,
       "tags": [
         "active",
         "outdoor",
@@ -2028,11 +2034,11 @@
       "id": 916130,
       "cityId": 1,
       "name": "City Hall",
-      "cost": 1.0,
+      "cost": 1,
       "rating": 4.5,
-      "visitDuration": 1.0,
-      "openHour": 9.0,
-      "closeHour": 17.0,
+      "visitDuration": 1,
+      "openHour": 9,
+      "closeHour": 17,
       "tags": [
         "history",
         "architecture",
@@ -2049,11 +2055,11 @@
       "id": 923818,
       "cityId": 1,
       "name": "Castle Ruins",
-      "cost": 2.0,
+      "cost": 2,
       "rating": 4.65,
       "visitDuration": 1.5,
-      "openHour": 8.0,
-      "closeHour": 20.0,
+      "openHour": 8,
+      "closeHour": 20,
       "tags": [
         "history",
         "architecture",
@@ -2071,10 +2077,10 @@
       "id": 938589,
       "cityId": 1,
       "name": "Harbor Boardwalk",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.4,
       "visitDuration": 0.75,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "scenic_route",
@@ -2093,10 +2099,10 @@
       "id": 938590,
       "cityId": 1,
       "name": "Marina Boardwalk",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.45,
       "visitDuration": 0.75,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "scenic_route",
@@ -2115,10 +2121,10 @@
       "id": 938591,
       "cityId": 1,
       "name": "Palm Boardwalk",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.5,
       "visitDuration": 0.75,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "scenic_route",
@@ -2137,10 +2143,10 @@
       "id": 938592,
       "cityId": 1,
       "name": "Sunset Boardwalk",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.55,
       "visitDuration": 0.75,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "scenic_route",
@@ -2159,10 +2165,10 @@
       "id": 938593,
       "cityId": 1,
       "name": "Old Harbor Boardwalk",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.6,
       "visitDuration": 0.75,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "scenic_route",
@@ -2181,10 +2187,10 @@
       "id": 938594,
       "cityId": 1,
       "name": "Seagull Boardwalk",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.65,
       "visitDuration": 0.75,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "scenic_route",
@@ -2203,10 +2209,10 @@
       "id": 938595,
       "cityId": 1,
       "name": "Fisherman's Boardwalk",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.35,
       "visitDuration": 0.75,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "scenic_route",
@@ -2225,10 +2231,10 @@
       "id": 938596,
       "cityId": 1,
       "name": "Coral Boardwalk",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.4,
       "visitDuration": 0.75,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "scenic_route",
@@ -2247,10 +2253,10 @@
       "id": 947063,
       "cityId": 1,
       "name": "Great Campfire Meadow",
-      "cost": 0.0,
-      "rating": 4.0,
-      "visitDuration": 1.0,
-      "openHour": 0.0,
+      "cost": 0,
+      "rating": 4,
+      "visitDuration": 1,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "nature",
@@ -2268,10 +2274,10 @@
       "id": 947064,
       "cityId": 1,
       "name": "Forest Campfire Ground",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.05,
-      "visitDuration": 1.0,
-      "openHour": 0.0,
+      "visitDuration": 1,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "nature",
@@ -2289,10 +2295,10 @@
       "id": 947065,
       "cityId": 1,
       "name": "Campfire Site",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 3.75,
-      "visitDuration": 1.0,
-      "openHour": 0.0,
+      "visitDuration": 1,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "nature",
@@ -2310,10 +2316,10 @@
       "id": 954023,
       "cityId": 1,
       "name": "Willow Boardwalk",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.35,
       "visitDuration": 0.75,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "scenic_route",
@@ -2332,10 +2338,10 @@
       "id": 954024,
       "cityId": 1,
       "name": "Amber Boardwalk",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.4,
       "visitDuration": 0.75,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "scenic_route",
@@ -2354,10 +2360,10 @@
       "id": 954025,
       "cityId": 1,
       "name": "Cedar Boardwalk",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.45,
       "visitDuration": 0.75,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "scenic_route",
@@ -2376,10 +2382,10 @@
       "id": 954026,
       "cityId": 1,
       "name": "Juniper Boardwalk",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.5,
       "visitDuration": 0.75,
-      "openHour": 0.0,
+      "openHour": 0,
       "closeHour": 23.99,
       "tags": [
         "scenic_route",
@@ -2398,11 +2404,11 @@
       "id": 955836,
       "cityId": 1,
       "name": "Mont Blanc Tower",
-      "cost": 8.0,
+      "cost": 8,
       "rating": 4.75,
       "visitDuration": 0.75,
-      "openHour": 9.0,
-      "closeHour": 22.0,
+      "openHour": 9,
+      "closeHour": 22,
       "tags": [
         "architecture",
         "panoramic",
@@ -2419,11 +2425,11 @@
       "id": 1017300,
       "cityId": 1,
       "name": "Chirper Park East",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.45,
       "visitDuration": 1.5,
-      "openHour": 8.0,
-      "closeHour": 20.0,
+      "openHour": 8,
+      "closeHour": 20,
       "tags": [
         "nature",
         "outdoor",
@@ -2441,11 +2447,11 @@
       "id": 1017301,
       "cityId": 1,
       "name": "Hilly Playground",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.1,
       "visitDuration": 0.5,
-      "openHour": 7.0,
-      "closeHour": 21.0,
+      "openHour": 7,
+      "closeHour": 21,
       "tags": [
         "family_friendly",
         "outdoor",
@@ -2462,11 +2468,11 @@
       "id": 1017302,
       "cityId": 1,
       "name": "Chirper Park West",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.55,
       "visitDuration": 1.5,
-      "openHour": 8.0,
-      "closeHour": 20.0,
+      "openHour": 8,
+      "closeHour": 20,
       "tags": [
         "nature",
         "outdoor",
@@ -2484,11 +2490,11 @@
       "id": 1021967,
       "cityId": 1,
       "name": "Spin Vista Park",
-      "cost": 5.0,
+      "cost": 5,
       "rating": 4.65,
       "visitDuration": 0.75,
-      "openHour": 9.0,
-      "closeHour": 22.0,
+      "openHour": 9,
+      "closeHour": 22,
       "tags": [
         "entertainment",
         "panoramic",
@@ -2505,11 +2511,11 @@
       "id": 1024210,
       "cityId": 1,
       "name": "National Gallery of Art",
-      "cost": 4.0,
-      "rating": 5.0,
+      "cost": 4,
+      "rating": 5,
       "visitDuration": 2.5,
-      "openHour": 10.0,
-      "closeHour": 18.0,
+      "openHour": 10,
+      "closeHour": 18,
       "tags": [
         "art",
         "architecture",
@@ -2527,11 +2533,11 @@
       "id": 1045935,
       "cityId": 1,
       "name": "Water Park",
-      "cost": 9.0,
+      "cost": 9,
       "rating": 4.75,
       "visitDuration": 3.5,
-      "openHour": 10.0,
-      "closeHour": 20.0,
+      "openHour": 10,
+      "closeHour": 20,
       "tags": [
         "entertainment",
         "active",
@@ -2547,11 +2553,11 @@
       "id": 1757922,
       "cityId": 1,
       "name": "Passage Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.5,
-      "visitDuration": 1.0,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "visitDuration": 1,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "nature",
         "outdoor",
@@ -2569,11 +2575,11 @@
       "id": 1757923,
       "cityId": 1,
       "name": "Dog Activity Park",
-      "cost": 0.0,
+      "cost": 0,
       "rating": 4.15,
       "visitDuration": 0.5,
-      "openHour": 6.0,
-      "closeHour": 22.0,
+      "openHour": 6,
+      "closeHour": 22,
       "tags": [
         "nature",
         "outdoor",
@@ -2591,11 +2597,11 @@
       "id": 1757924,
       "cityId": 1,
       "name": "Chirper Adventure Park",
-      "cost": 3.0,
+      "cost": 3,
       "rating": 4.55,
       "visitDuration": 2.5,
-      "openHour": 9.0,
-      "closeHour": 19.0,
+      "openHour": 9,
+      "closeHour": 19,
       "tags": [
         "nature",
         "outdoor",
@@ -2612,11 +2618,11 @@
       "id": 1881532,
       "cityId": 1,
       "name": "Chirper Adventure Park South",
-      "cost": 3.0,
+      "cost": 3,
       "rating": 4.65,
       "visitDuration": 2.5,
-      "openHour": 9.0,
-      "closeHour": 19.0,
+      "openHour": 9,
+      "closeHour": 19,
       "tags": [
         "nature",
         "outdoor",
@@ -2626,6 +2632,1629 @@
       ],
       "isOutdoor": true,
       "architecturalStyle": "adventure park",
+      "isSeasonal": false
+    },
+    {
+      "type": "hotel",
+      "id": 2000001,
+      "cityId": 2,
+      "name": "Changi Airport Capsule Hotel",
+      "cost": 0,
+      "rating": 4.1,
+      "visitDuration": 0,
+      "openHour": 0,
+      "closeHour": 23.99,
+      "tags": [
+        "hotel",
+        "accommodation",
+        "lodging",
+        "budget_friendly"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "modern airport hotel",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000002,
+      "cityId": 2,
+      "name": "Bedok Reservoir Park",
+      "cost": 0,
+      "rating": 4.4,
+      "visitDuration": 1.5,
+      "openHour": 6,
+      "closeHour": 22,
+      "tags": [
+        "nature",
+        "outdoor",
+        "relaxing",
+        "family_friendly",
+        "free_entry"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "waterfront park",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000003,
+      "cityId": 2,
+      "name": "Kallang Wave Mall",
+      "cost": 3,
+      "rating": 4.3,
+      "visitDuration": 2,
+      "openHour": 10,
+      "closeHour": 22,
+      "tags": [
+        "shopping",
+        "indoor",
+        "family_friendly",
+        "entertainment"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "modern shopping mall",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000004,
+      "cityId": 2,
+      "name": "National Stadium Arena",
+      "cost": 12,
+      "rating": 4.6,
+      "visitDuration": 2.5,
+      "openHour": 9,
+      "closeHour": 23,
+      "tags": [
+        "entertainment",
+        "outdoor",
+        "family_friendly",
+        "active"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "neo-futuristic stadium",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000005,
+      "cityId": 2,
+      "name": "Civic District Plaza",
+      "cost": 0,
+      "rating": 4.5,
+      "visitDuration": 0.75,
+      "openHour": 0,
+      "closeHour": 23.99,
+      "tags": [
+        "architecture",
+        "panoramic",
+        "outdoor",
+        "free_entry",
+        "quick_visit"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "contemporary civic architecture",
+      "isSeasonal": false
+    },
+    {
+      "type": "hotel",
+      "id": 2000006,
+      "cityId": 2,
+      "name": "Marina Grand Hotel",
+      "cost": 0,
+      "rating": 4.8,
+      "visitDuration": 0,
+      "openHour": 0,
+      "closeHour": 23.99,
+      "tags": [
+        "hotel",
+        "accommodation",
+        "lodging",
+        "premium"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "luxury marina hotel",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000007,
+      "cityId": 2,
+      "name": "Tanjong Pagar Heritage Row",
+      "cost": 0,
+      "rating": 4.2,
+      "visitDuration": 1,
+      "openHour": 8,
+      "closeHour": 20,
+      "tags": [
+        "history",
+        "culture",
+        "architecture",
+        "outdoor",
+        "quick_visit"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "conserved shophouses",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000008,
+      "cityId": 2,
+      "name": "Outram Botanic Garden",
+      "cost": 2,
+      "rating": 4.7,
+      "visitDuration": 2,
+      "openHour": 6,
+      "closeHour": 19,
+      "tags": [
+        "nature",
+        "outdoor",
+        "relaxing",
+        "scenic_route"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "tropical garden",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000009,
+      "cityId": 2,
+      "name": "Queenstown Hill Lookout",
+      "cost": 0,
+      "rating": 4.3,
+      "visitDuration": 0.5,
+      "openHour": 0,
+      "closeHour": 23.99,
+      "tags": [
+        "panoramic",
+        "outdoor",
+        "nature",
+        "free_entry",
+        "quick_visit"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "viewpoint",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000010,
+      "cityId": 2,
+      "name": "Bukit Merah Lake Park",
+      "cost": 1.5,
+      "rating": 4.4,
+      "visitDuration": 1.5,
+      "openHour": 6,
+      "closeHour": 21,
+      "tags": [
+        "nature",
+        "outdoor",
+        "relaxing",
+        "family_friendly"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "lakeside park",
+      "isSeasonal": false
+    },
+    {
+      "type": "museum",
+      "id": 2000011,
+      "cityId": 2,
+      "name": "Science Centre Singapura",
+      "cost": 15,
+      "rating": 4.7,
+      "visitDuration": 3.5,
+      "openHour": 10,
+      "closeHour": 18,
+      "tags": [
+        "science",
+        "museums",
+        "indoor",
+        "family_friendly",
+        "deep_dive"
+      ],
+      "exhibitsCount": 2600,
+      "hasAudioGuide": true,
+      "expositionTheme": "interactive science & technology"
+    },
+    {
+      "type": "attraction",
+      "id": 2000012,
+      "cityId": 2,
+      "name": "Clementi Forest Trail",
+      "cost": 0,
+      "rating": 4.1,
+      "visitDuration": 2,
+      "openHour": 6,
+      "closeHour": 19,
+      "tags": [
+        "nature",
+        "outdoor",
+        "active",
+        "scenic_route"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "rainforest trail",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000013,
+      "cityId": 2,
+      "name": "Woodlands Waterfront",
+      "cost": 0,
+      "rating": 4,
+      "visitDuration": 1.25,
+      "openHour": 6,
+      "closeHour": 21,
+      "tags": [
+        "nature",
+        "outdoor",
+        "relaxing"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "coastal boardwalk",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000014,
+      "cityId": 2,
+      "name": "Marsiling Nature Reserve",
+      "cost": 0,
+      "rating": 3.9,
+      "visitDuration": 1.5,
+      "openHour": 7,
+      "closeHour": 19,
+      "tags": [
+        "nature",
+        "outdoor",
+        "family_friendly"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "mangrove reserve",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000015,
+      "cityId": 2,
+      "name": "Choa Chu Kang Temple Court",
+      "cost": 0,
+      "rating": 4.2,
+      "visitDuration": 1,
+      "openHour": 8,
+      "closeHour": 19,
+      "tags": [
+        "religion",
+        "culture",
+        "history",
+        "outdoor",
+        "free_entry"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "chinese temple complex",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000016,
+      "cityId": 2,
+      "name": "Hillview Farm",
+      "cost": 5,
+      "rating": 4,
+      "visitDuration": 2,
+      "openHour": 9,
+      "closeHour": 18,
+      "tags": [
+        "nature",
+        "family_friendly",
+        "active",
+        "outdoor"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "agro-tourism farm",
+      "isSeasonal": false
+    },
+    {
+      "type": "museum",
+      "id": 2000017,
+      "cityId": 2,
+      "name": "Discovery Lab Singapura",
+      "cost": 12,
+      "rating": 4.5,
+      "visitDuration": 2.5,
+      "openHour": 10,
+      "closeHour": 18,
+      "tags": [
+        "science",
+        "museums",
+        "indoor",
+        "family_friendly"
+      ],
+      "exhibitsCount": 450,
+      "hasAudioGuide": true,
+      "expositionTheme": "robotics, space and biotech labs"
+    },
+    {
+      "type": "attraction",
+      "id": 2000018,
+      "cityId": 2,
+      "name": "Somerset Skate Park",
+      "cost": 8,
+      "rating": 4.1,
+      "visitDuration": 1.5,
+      "openHour": 10,
+      "closeHour": 22,
+      "tags": [
+        "entertainment",
+        "active",
+        "outdoor",
+        "family_friendly"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "urban skate plaza",
+      "isSeasonal": false
+    },
+    {
+      "type": "hotel",
+      "id": 2000019,
+      "cityId": 2,
+      "name": "Orchard Backpackers Hostel",
+      "cost": 0,
+      "rating": 3.8,
+      "visitDuration": 0,
+      "openHour": 0,
+      "closeHour": 23.99,
+      "tags": [
+        "hotel",
+        "accommodation",
+        "lodging",
+        "budget_friendly"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "boutique hostel",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000020,
+      "cityId": 2,
+      "name": "Velocity Novena Mall",
+      "cost": 2,
+      "rating": 4,
+      "visitDuration": 2,
+      "openHour": 10,
+      "closeHour": 22,
+      "tags": [
+        "shopping",
+        "indoor",
+        "gastronomy",
+        "family_friendly"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "lifestyle mall",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000021,
+      "cityId": 2,
+      "name": "Toa Payoh Dragon Kiln Studio",
+      "cost": 6,
+      "rating": 4.3,
+      "visitDuration": 1,
+      "openHour": 10,
+      "closeHour": 18,
+      "tags": [
+        "culture",
+        "art",
+        "history",
+        "indoor",
+        "quick_visit"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "historic kiln workshop",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000022,
+      "cityId": 2,
+      "name": "Yishun Central Mall",
+      "cost": 2,
+      "rating": 3.9,
+      "visitDuration": 2,
+      "openHour": 10,
+      "closeHour": 22,
+      "tags": [
+        "shopping",
+        "indoor",
+        "gastronomy"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "suburban mall",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000023,
+      "cityId": 2,
+      "name": "Ang Mo Kio Market & Food",
+      "cost": 3,
+      "rating": 4.4,
+      "visitDuration": 1.5,
+      "openHour": 10,
+      "closeHour": 23,
+      "tags": [
+        "gastronomy",
+        "culture",
+        "outdoor",
+        "nightlife"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "hawker market",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000024,
+      "cityId": 2,
+      "name": "Bishan-Ang Mo Kio Park",
+      "cost": 0,
+      "rating": 4.6,
+      "visitDuration": 1.5,
+      "openHour": 5,
+      "closeHour": 23,
+      "tags": [
+        "nature",
+        "outdoor",
+        "relaxing",
+        "family_friendly"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "riverine park",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000025,
+      "cityId": 2,
+      "name": "Little India Arcade",
+      "cost": 2,
+      "rating": 4.3,
+      "visitDuration": 1.5,
+      "openHour": 9,
+      "closeHour": 22,
+      "tags": [
+        "shopping",
+        "culture",
+        "gastronomy",
+        "outdoor",
+        "nightlife"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "ethnic shopping arcade",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000026,
+      "cityId": 2,
+      "name": "Bras Basah Art House",
+      "cost": 4,
+      "rating": 4.2,
+      "visitDuration": 1,
+      "openHour": 10,
+      "closeHour": 19,
+      "tags": [
+        "art",
+        "culture",
+        "indoor",
+        "quick_visit"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "heritage art house",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000027,
+      "cityId": 2,
+      "name": "Tiong Bahru Bakery Quarter",
+      "cost": 2,
+      "rating": 4.5,
+      "visitDuration": 1.25,
+      "openHour": 7,
+      "closeHour": 21,
+      "tags": [
+        "gastronomy",
+        "history",
+        "architecture",
+        "outdoor"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "art deco bakery street",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000028,
+      "cityId": 2,
+      "name": "HortPark Garden Centre",
+      "cost": 0,
+      "rating": 4,
+      "visitDuration": 1,
+      "openHour": 8,
+      "closeHour": 19,
+      "tags": [
+        "nature",
+        "outdoor",
+        "relaxing",
+        "family_friendly"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "garden centre",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000029,
+      "cityId": 2,
+      "name": "Tampines Mall",
+      "cost": 2,
+      "rating": 4,
+      "visitDuration": 2,
+      "openHour": 10,
+      "closeHour": 22,
+      "tags": [
+        "shopping",
+        "indoor",
+        "entertainment",
+        "family_friendly"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "regional mall",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000030,
+      "cityId": 2,
+      "name": "Pasir Ris Beach Park",
+      "cost": 0,
+      "rating": 4.4,
+      "visitDuration": 2.5,
+      "openHour": 5,
+      "closeHour": 23,
+      "tags": [
+        "nature",
+        "outdoor",
+        "active",
+        "family_friendly",
+        "free_entry"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "beach park",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000031,
+      "cityId": 2,
+      "name": "Siglap Seafood Village",
+      "cost": 6,
+      "rating": 4.6,
+      "visitDuration": 1.5,
+      "openHour": 17,
+      "closeHour": 23.5,
+      "tags": [
+        "gastronomy",
+        "nightlife",
+        "outdoor"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "open-air seafood village",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000032,
+      "cityId": 2,
+      "name": "Katong Laksa House",
+      "cost": 4,
+      "rating": 4.5,
+      "visitDuration": 0.75,
+      "openHour": 10,
+      "closeHour": 21,
+      "tags": [
+        "gastronomy",
+        "history",
+        "culture",
+        "quick_visit"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "heritage food house",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000033,
+      "cityId": 2,
+      "name": "Geylang Serai Market",
+      "cost": 3,
+      "rating": 4.3,
+      "visitDuration": 1.5,
+      "openHour": 16,
+      "closeHour": 23.99,
+      "tags": [
+        "gastronomy",
+        "nightlife",
+        "culture",
+        "outdoor"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "night serai market",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000034,
+      "cityId": 2,
+      "name": "East Coast Lagoon Food Village",
+      "cost": 5,
+      "rating": 4.4,
+      "visitDuration": 1.5,
+      "openHour": 11,
+      "closeHour": 23,
+      "tags": [
+        "gastronomy",
+        "outdoor",
+        "family_friendly",
+        "nightlife"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "lagoon food village",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000035,
+      "cityId": 2,
+      "name": "Holland Road Food Street",
+      "cost": 4,
+      "rating": 4.6,
+      "visitDuration": 1.5,
+      "openHour": 17,
+      "closeHour": 23.5,
+      "tags": [
+        "gastronomy",
+        "nightlife",
+        "outdoor"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "hawker street",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000036,
+      "cityId": 2,
+      "name": "One-North Science Park",
+      "cost": 0,
+      "rating": 4.4,
+      "visitDuration": 1.5,
+      "openHour": 8,
+      "closeHour": 20,
+      "tags": [
+        "science",
+        "architecture",
+        "outdoor"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "science park campus",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000037,
+      "cityId": 2,
+      "name": "Kent Ridge Canopy Walk",
+      "cost": 0,
+      "rating": 4.3,
+      "visitDuration": 1,
+      "openHour": 7,
+      "closeHour": 19,
+      "tags": [
+        "nature",
+        "outdoor",
+        "active",
+        "scenic_route",
+        "free_entry"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "forest canopy walk",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000038,
+      "cityId": 2,
+      "name": "North Vista Eco Farm",
+      "cost": 7,
+      "rating": 3.9,
+      "visitDuration": 2,
+      "openHour": 8,
+      "closeHour": 18,
+      "tags": [
+        "nature",
+        "family_friendly",
+        "active",
+        "outdoor"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "urban eco farm",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000039,
+      "cityId": 2,
+      "name": "Cargo Harbour Terminal & Museum",
+      "cost": 10,
+      "rating": 4.2,
+      "visitDuration": 2.5,
+      "openHour": 9,
+      "closeHour": 18,
+      "tags": [
+        "industrial",
+        "history",
+        "museums",
+        "outdoor",
+        "deep_dive"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "working port terminal",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000040,
+      "cityId": 2,
+      "name": "Far East Industrial Heritage",
+      "cost": 6,
+      "rating": 4,
+      "visitDuration": 1.5,
+      "openHour": 9,
+      "closeHour": 17,
+      "tags": [
+        "industrial",
+        "history",
+        "architecture",
+        "outdoor"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "industrial heritage trail",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000041,
+      "cityId": 2,
+      "name": "Westgate Innovation Yard",
+      "cost": 8,
+      "rating": 4.1,
+      "visitDuration": 2,
+      "openHour": 10,
+      "closeHour": 19,
+      "tags": [
+        "industrial",
+        "science",
+        "indoor",
+        "deep_dive"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "innovation factory yard",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000042,
+      "cityId": 2,
+      "name": "Serangoon Garden Circus",
+      "cost": 0,
+      "rating": 3.8,
+      "visitDuration": 1,
+      "openHour": 6,
+      "closeHour": 20,
+      "tags": [
+        "nature",
+        "outdoor",
+        "family_friendly",
+        "free_entry"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "neighbourhood garden",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000043,
+      "cityId": 2,
+      "name": "Hougang Riverside Walk",
+      "cost": 0,
+      "rating": 3.9,
+      "visitDuration": 1,
+      "openHour": 6,
+      "closeHour": 21,
+      "tags": [
+        "nature",
+        "outdoor",
+        "relaxing",
+        "scenic_route"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "riverside walk",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000044,
+      "cityId": 2,
+      "name": "Sengkang Floating Wetland",
+      "cost": 0,
+      "rating": 4.1,
+      "visitDuration": 1.25,
+      "openHour": 7,
+      "closeHour": 19,
+      "tags": [
+        "nature",
+        "outdoor",
+        "relaxing",
+        "science"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "floating wetland",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000045,
+      "cityId": 2,
+      "name": "Punggol Waterway Park",
+      "cost": 0,
+      "rating": 4.3,
+      "visitDuration": 1.5,
+      "openHour": 5,
+      "closeHour": 23,
+      "tags": [
+        "nature",
+        "outdoor",
+        "active",
+        "family_friendly"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "waterway park",
+      "isSeasonal": false
+    },
+    {
+      "type": "museum",
+      "id": 2000046,
+      "cityId": 2,
+      "name": "Paya Lebar Air Base Museum",
+      "cost": 8,
+      "rating": 4.2,
+      "visitDuration": 2,
+      "openHour": 10,
+      "closeHour": 18,
+      "tags": [
+        "history",
+        "museums",
+        "indoor",
+        "deep_dive"
+      ],
+      "exhibitsCount": 60,
+      "hasAudioGuide": true,
+      "expositionTheme": "air force history"
+    },
+    {
+      "type": "attraction",
+      "id": 2000047,
+      "cityId": 2,
+      "name": "Dakota Crescent Art Deco",
+      "cost": 0,
+      "rating": 4,
+      "visitDuration": 0.75,
+      "openHour": 0,
+      "closeHour": 23.99,
+      "tags": [
+        "art",
+        "architecture",
+        "history",
+        "outdoor",
+        "quick_visit"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "art deco estate",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000048,
+      "cityId": 2,
+      "name": "Kallang Theatre",
+      "cost": 10,
+      "rating": 4.1,
+      "visitDuration": 2,
+      "openHour": 12,
+      "closeHour": 23,
+      "tags": [
+        "entertainment",
+        "culture",
+        "indoor",
+        "nightlife"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "performing arts theatre",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000049,
+      "cityId": 2,
+      "name": "Ann Siang Hill Chapel",
+      "cost": 0,
+      "rating": 4.2,
+      "visitDuration": 0.5,
+      "openHour": 8,
+      "closeHour": 18,
+      "tags": [
+        "religion",
+        "history",
+        "architecture",
+        "outdoor",
+        "quick_visit"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "restored chapel",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000050,
+      "cityId": 2,
+      "name": "Gardens by the Bay Supertree",
+      "cost": 0,
+      "rating": 4.9,
+      "visitDuration": 1.5,
+      "openHour": 0,
+      "closeHour": 23.99,
+      "tags": [
+        "nature",
+        "panoramic",
+        "entertainment",
+        "nightlife",
+        "outdoor",
+        "free_entry"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "vertical gardens",
+      "isSeasonal": false
+    },
+    {
+      "type": "museum",
+      "id": 2000051,
+      "cityId": 2,
+      "name": "ArtScience Museum",
+      "cost": 18,
+      "rating": 4.8,
+      "visitDuration": 3,
+      "openHour": 10,
+      "closeHour": 19,
+      "tags": [
+        "modern_art",
+        "art",
+        "museums",
+        "culture",
+        "indoor",
+        "deep_dive"
+      ],
+      "exhibitsCount": 1200,
+      "hasAudioGuide": true,
+      "expositionTheme": "contemporary art & science"
+    },
+    {
+      "type": "museum",
+      "id": 2000052,
+      "cityId": 2,
+      "name": "MOCA Singapura",
+      "cost": 14,
+      "rating": 4.6,
+      "visitDuration": 2.5,
+      "openHour": 10,
+      "closeHour": 18,
+      "tags": [
+        "modern_art",
+        "art",
+        "museums",
+        "indoor",
+        "deep_dive"
+      ],
+      "exhibitsCount": 800,
+      "hasAudioGuide": true,
+      "expositionTheme": "museum of contemporary art"
+    },
+    {
+      "type": "museum",
+      "id": 2000053,
+      "cityId": 2,
+      "name": "Red Dot Design Museum",
+      "cost": 12,
+      "rating": 4.4,
+      "visitDuration": 1.5,
+      "openHour": 10,
+      "closeHour": 18,
+      "tags": [
+        "modern_art",
+        "art",
+        "design",
+        "museums",
+        "indoor"
+      ],
+      "exhibitsCount": 300,
+      "hasAudioGuide": false,
+      "expositionTheme": "design exhibitions"
+    },
+    {
+      "type": "museum",
+      "id": 2000054,
+      "cityId": 2,
+      "name": "SAM at Gillman Barracks",
+      "cost": 2,
+      "rating": 4.5,
+      "visitDuration": 2,
+      "openHour": 12,
+      "closeHour": 19,
+      "tags": [
+        "modern_art",
+        "art",
+        "museums",
+        "history"
+      ],
+      "exhibitsCount": 500,
+      "hasAudioGuide": true,
+      "expositionTheme": "contemporary art exhibitions"
+    },
+    {
+      "type": "museum",
+      "id": 2000055,
+      "cityId": 2,
+      "name": "National Gallery Modern Wing",
+      "cost": 16,
+      "rating": 4.7,
+      "visitDuration": 3,
+      "openHour": 10,
+      "closeHour": 19,
+      "tags": [
+        "modern_art",
+        "art",
+        "museums",
+        "architecture",
+        "indoor",
+        "deep_dive"
+      ],
+      "exhibitsCount": 1500,
+      "hasAudioGuide": true,
+      "expositionTheme": "southeast asian modern art"
+    },
+    {
+      "type": "museum",
+      "id": 2000056,
+      "cityId": 2,
+      "name": "Digital Art Museum NEON",
+      "cost": 15,
+      "rating": 4.3,
+      "visitDuration": 2,
+      "openHour": 11,
+      "closeHour": 23,
+      "tags": [
+        "modern_art",
+        "art",
+        "entertainment",
+        "indoor",
+        "nightlife"
+      ],
+      "exhibitsCount": 40,
+      "hasAudioGuide": true,
+      "expositionTheme": "digital immersive installations"
+    },
+    {
+      "type": "attraction",
+      "id": 2000057,
+      "cityId": 2,
+      "name": "Hawker Chan Food Court",
+      "cost": 3,
+      "rating": 4.7,
+      "visitDuration": 0.75,
+      "openHour": 11,
+      "closeHour": 23,
+      "tags": [
+        "gastronomy",
+        "nightlife",
+        "quick_visit",
+        "budget_friendly"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "hawker food court",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000058,
+      "cityId": 2,
+      "name": "Maxwell Food Centre",
+      "cost": 2,
+      "rating": 4.6,
+      "visitDuration": 1,
+      "openHour": 10,
+      "closeHour": 22,
+      "tags": [
+        "gastronomy",
+        "culture",
+        "budget_friendly"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "open-air hawker centre",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000059,
+      "cityId": 2,
+      "name": "Lau Pa Sat Satay Street",
+      "cost": 4,
+      "rating": 4.5,
+      "visitDuration": 1,
+      "openHour": 17,
+      "closeHour": 23.5,
+      "tags": [
+        "gastronomy",
+        "nightlife",
+        "outdoor"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "satay street with skewers",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000060,
+      "cityId": 2,
+      "name": "Jewel Sky Nets Adventure",
+      "cost": 20,
+      "rating": 4.8,
+      "visitDuration": 2,
+      "openHour": 10,
+      "closeHour": 21,
+      "tags": [
+        "entertainment",
+        "active",
+        "panoramic",
+        "family_friendly"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "indoor sky nets over rain vortex",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000061,
+      "cityId": 2,
+      "name": "Sentosa Fun Island",
+      "cost": 22,
+      "rating": 4.5,
+      "visitDuration": 4,
+      "openHour": 9,
+      "closeHour": 22,
+      "tags": [
+        "entertainment",
+        "family_friendly",
+        "outdoor",
+        "active"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "theme park island",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000062,
+      "cityId": 2,
+      "name": "VR Galaxy Arcade",
+      "cost": 10,
+      "rating": 4.2,
+      "visitDuration": 1.5,
+      "openHour": 12,
+      "closeHour": 23.99,
+      "tags": [
+        "entertainment",
+        "indoor",
+        "nightlife",
+        "family_friendly"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "VR arcade hall",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000063,
+      "cityId": 2,
+      "name": "Wild Wild Wet Water Park",
+      "cost": 18,
+      "rating": 4.4,
+      "visitDuration": 4,
+      "openHour": 10,
+      "closeHour": 20,
+      "tags": [
+        "entertainment",
+        "active",
+        "family_friendly",
+        "outdoor"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "water park",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000064,
+      "cityId": 2,
+      "name": "Marina Bay Sands Casino",
+      "cost": 25,
+      "rating": 4.3,
+      "visitDuration": 2.5,
+      "openHour": 0,
+      "closeHour": 23.99,
+      "tags": [
+        "nightlife",
+        "entertainment",
+        "indoor",
+        "premium"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "casino & night club",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000065,
+      "cityId": 2,
+      "name": "Clarke Quay Night Bazaar",
+      "cost": 3,
+      "rating": 4.2,
+      "visitDuration": 1.5,
+      "openHour": 18,
+      "closeHour": 23.99,
+      "tags": [
+        "nightlife",
+        "shopping",
+        "gastronomy",
+        "outdoor"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "riverside night bazaar",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000066,
+      "cityId": 2,
+      "name": "Raffles City Shopping Centre",
+      "cost": 3,
+      "rating": 4.1,
+      "visitDuration": 2,
+      "openHour": 10,
+      "closeHour": 22,
+      "tags": [
+        "shopping",
+        "indoor",
+        "family_friendly",
+        "gastronomy"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "iconic twin-tower mall",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000067,
+      "cityId": 2,
+      "name": "FIT BEE Bicycle Factory Tour",
+      "cost": 9,
+      "rating": 4.1,
+      "visitDuration": 1.5,
+      "openHour": 10,
+      "closeHour": 17,
+      "tags": [
+        "industrial",
+        "science",
+        "indoor",
+        "deep_dive",
+        "active"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "working bicycle factory",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000068,
+      "cityId": 2,
+      "name": "Nuclear Power Station Expo",
+      "cost": 12,
+      "rating": 4.3,
+      "visitDuration": 2,
+      "openHour": 9,
+      "closeHour": 17,
+      "tags": [
+        "industrial",
+        "science",
+        "deep_dive",
+        "indoor"
+      ],
+      "isOutdoor": false,
+      "architecturalStyle": "exhibition hall of power plant",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000069,
+      "cityId": 2,
+      "name": "Incineration Eco Plant Tour",
+      "cost": 7,
+      "rating": 4,
+      "visitDuration": 1.5,
+      "openHour": 9,
+      "closeHour": 17,
+      "tags": [
+        "industrial",
+        "science",
+        "outdoor"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "waste-to-energy plant",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 2000070,
+      "cityId": 2,
+      "name": "JP Water Treatment Plant",
+      "cost": 6,
+      "rating": 3.9,
+      "visitDuration": 1.5,
+      "openHour": 9,
+      "closeHour": 16,
+      "tags": [
+        "industrial",
+        "science",
+        "outdoor"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "wastewater treatment facility",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 137163,
+      "cityId": 1,
+      "name": "Incineration Plant — Eco Tour",
+      "cost": 8,
+      "rating": 4,
+      "visitDuration": 1.5,
+      "openHour": 9,
+      "closeHour": 17,
+      "tags": [
+        "industrial",
+        "science",
+        "history",
+        "outdoor",
+        "deep_dive"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "industrial",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 179090,
+      "cityId": 1,
+      "name": "Nuclear Power Station — Visitor Centre",
+      "cost": 12,
+      "rating": 4.3,
+      "visitDuration": 2,
+      "openHour": 9,
+      "closeHour": 17,
+      "tags": [
+        "industrial",
+        "science",
+        "history",
+        "outdoor",
+        "deep_dive"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "industrial",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 270092,
+      "cityId": 1,
+      "name": "Railway Depot Heritage Yard",
+      "cost": 6,
+      "rating": 4.1,
+      "visitDuration": 1.5,
+      "openHour": 9,
+      "closeHour": 17,
+      "tags": [
+        "industrial",
+        "science",
+        "history",
+        "outdoor",
+        "deep_dive"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "industrial",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 306704,
+      "cityId": 1,
+      "name": "Soviet Bus Depot Museum",
+      "cost": 5,
+      "rating": 3.9,
+      "visitDuration": 1,
+      "openHour": 9,
+      "closeHour": 17,
+      "tags": [
+        "industrial",
+        "science",
+        "history",
+        "outdoor",
+        "deep_dive"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "industrial",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 396348,
+      "cityId": 1,
+      "name": "Road Maintenance Depot Workshops",
+      "cost": 4,
+      "rating": 3.7,
+      "visitDuration": 1,
+      "openHour": 9,
+      "closeHour": 17,
+      "tags": [
+        "industrial",
+        "science",
+        "history",
+        "outdoor",
+        "deep_dive"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "industrial",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 439181,
+      "cityId": 1,
+      "name": "JP Water Treatment Plant Tour",
+      "cost": 7,
+      "rating": 4,
+      "visitDuration": 1.5,
+      "openHour": 9,
+      "closeHour": 17,
+      "tags": [
+        "industrial",
+        "science",
+        "history",
+        "outdoor",
+        "deep_dive"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "industrial",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 611594,
+      "cityId": 1,
+      "name": "Cargo Train Terminal & Logistics Museum",
+      "cost": 10,
+      "rating": 4.2,
+      "visitDuration": 2.5,
+      "openHour": 9,
+      "closeHour": 17,
+      "tags": [
+        "industrial",
+        "science",
+        "history",
+        "outdoor",
+        "deep_dive"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "industrial",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 1878169,
+      "cityId": 1,
+      "name": "Water Treatment Plant — Clean Water Tour",
+      "cost": 9,
+      "rating": 4.1,
+      "visitDuration": 2,
+      "openHour": 9,
+      "closeHour": 17,
+      "tags": [
+        "industrial",
+        "science",
+        "history",
+        "outdoor",
+        "deep_dive"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "industrial",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 424496,
+      "cityId": 1,
+      "name": "FIT BEE Bicycle Factory Tour",
+      "cost": 9,
+      "rating": 4.1,
+      "visitDuration": 1.5,
+      "openHour": 9,
+      "closeHour": 17,
+      "tags": [
+        "industrial",
+        "science",
+        "history",
+        "outdoor",
+        "deep_dive"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "industrial",
+      "isSeasonal": false
+    },
+    {
+      "type": "attraction",
+      "id": 802408,
+      "cityId": 1,
+      "name": "Water Pumping Station",
+      "cost": 5,
+      "rating": 3.8,
+      "visitDuration": 1,
+      "openHour": 9,
+      "closeHour": 17,
+      "tags": [
+        "industrial",
+        "science",
+        "history",
+        "outdoor",
+        "deep_dive"
+      ],
+      "isOutdoor": true,
+      "architecturalStyle": "industrial",
       "isSeasonal": false
     }
   ],
@@ -2685,7 +4314,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -2771,7 +4400,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -2792,7 +4421,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -2818,7 +4447,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -2854,7 +4483,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -2880,7 +4509,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -2921,7 +4550,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -2942,7 +4571,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -2963,7 +4592,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -2989,7 +4618,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3010,7 +4639,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -3036,7 +4665,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3057,7 +4686,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3078,7 +4707,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3099,7 +4728,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3120,7 +4749,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3141,7 +4770,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -3167,7 +4796,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3188,7 +4817,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3209,7 +4838,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3230,7 +4859,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3251,7 +4880,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -3277,7 +4906,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3298,7 +4927,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3319,7 +4948,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -3345,7 +4974,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3366,7 +4995,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -3392,7 +5021,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -3418,7 +5047,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3439,7 +5068,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3465,7 +5094,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3491,7 +5120,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3517,7 +5146,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3543,7 +5172,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3569,7 +5198,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3595,7 +5224,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3626,7 +5255,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3647,7 +5276,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3673,7 +5302,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3704,7 +5333,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3735,7 +5364,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3766,7 +5395,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3787,7 +5416,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3808,7 +5437,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -3834,7 +5463,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3855,7 +5484,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3876,7 +5505,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3897,7 +5526,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3918,7 +5547,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3939,7 +5568,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3965,7 +5594,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -3991,7 +5620,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4017,7 +5646,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4043,7 +5672,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4069,7 +5698,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4095,7 +5724,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4141,7 +5770,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4347,7 +5976,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4433,7 +6062,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4459,7 +6088,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4545,7 +6174,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4571,7 +6200,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4597,7 +6226,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4623,7 +6252,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4654,7 +6283,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4685,7 +6314,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4716,7 +6345,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4747,7 +6376,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4778,7 +6407,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4809,7 +6438,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4840,7 +6469,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4871,7 +6500,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4902,7 +6531,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4933,7 +6562,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4964,7 +6593,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -4995,7 +6624,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5026,7 +6655,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5057,7 +6686,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5088,7 +6717,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5119,7 +6748,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5150,7 +6779,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5181,7 +6810,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5212,7 +6841,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5243,7 +6872,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5274,7 +6903,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5305,7 +6934,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5336,7 +6965,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5367,7 +6996,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5398,7 +7027,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5429,7 +7058,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5460,7 +7089,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5481,7 +7110,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5502,7 +7131,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5523,7 +7152,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5554,7 +7183,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5585,7 +7214,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5616,7 +7245,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5647,7 +7276,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5678,7 +7307,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5709,7 +7338,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5740,7 +7369,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5766,7 +7395,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5792,7 +7421,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5813,7 +7442,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5839,7 +7468,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5870,7 +7499,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5901,7 +7530,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5932,7 +7561,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5963,7 +7592,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -5994,7 +7623,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6025,7 +7654,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6056,7 +7685,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6087,7 +7716,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6118,7 +7747,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6149,7 +7778,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6180,7 +7809,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6211,7 +7840,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6242,7 +7871,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6273,7 +7902,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6304,7 +7933,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6335,7 +7964,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6366,7 +7995,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6397,7 +8026,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6428,7 +8057,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6459,7 +8088,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6490,7 +8119,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6521,7 +8150,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6547,7 +8176,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6573,7 +8202,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6599,7 +8228,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6625,7 +8254,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6651,7 +8280,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6677,7 +8306,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6698,7 +8327,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6719,7 +8348,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6740,7 +8369,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6766,7 +8395,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6872,7 +8501,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6973,7 +8602,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -6999,7 +8628,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -7025,7 +8654,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -7051,7 +8680,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -7077,7 +8706,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -7103,7 +8732,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -7124,7 +8753,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -7145,7 +8774,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -7171,7 +8800,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -7197,7 +8826,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -7223,7 +8852,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -7249,7 +8878,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -7280,7 +8909,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -7316,7 +8945,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -7352,7 +8981,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -7388,7 +9017,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -7424,7 +9053,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -7460,7 +9089,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -7496,7 +9125,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -7532,7 +9161,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -7568,7 +9197,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -7604,7 +9233,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -7640,7 +9269,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -7676,7 +9305,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -7712,7 +9341,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -7748,7 +9377,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -7774,7 +9403,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -7800,7 +9429,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -7841,7 +9470,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -7867,7 +9496,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -7893,7 +9522,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8034,7 +9663,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -8060,7 +9689,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -8086,7 +9715,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -8112,7 +9741,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8133,7 +9762,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8154,7 +9783,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8180,7 +9809,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8201,7 +9830,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8222,7 +9851,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8243,7 +9872,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8269,7 +9898,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8295,7 +9924,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8321,7 +9950,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8347,7 +9976,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8373,7 +10002,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8419,7 +10048,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8445,7 +10074,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8471,7 +10100,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8497,7 +10126,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8523,7 +10152,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8549,7 +10178,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8575,7 +10204,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8621,7 +10250,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8667,7 +10296,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8688,7 +10317,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8749,7 +10378,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -8800,7 +10429,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8861,7 +10490,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -8887,7 +10516,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8908,7 +10537,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8929,7 +10558,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8950,7 +10579,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -8976,7 +10605,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9002,7 +10631,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9023,7 +10652,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -9049,7 +10678,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -9075,7 +10704,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -9101,7 +10730,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -9132,7 +10761,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9153,7 +10782,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9179,7 +10808,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9200,7 +10829,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9221,7 +10850,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9242,7 +10871,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9268,7 +10897,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9329,7 +10958,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9355,7 +10984,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9381,7 +11010,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9407,7 +11036,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9433,7 +11062,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9459,7 +11088,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9485,7 +11114,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9511,7 +11140,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9537,7 +11166,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9563,7 +11192,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9589,7 +11218,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9615,7 +11244,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9641,7 +11270,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9672,7 +11301,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -9708,7 +11337,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -9744,7 +11373,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -9780,7 +11409,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -9851,7 +11480,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9867,7 +11496,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -9943,7 +11572,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -9959,7 +11588,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -10020,7 +11649,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10036,7 +11665,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -10082,7 +11711,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10098,7 +11727,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -10144,7 +11773,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10165,7 +11794,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10191,7 +11820,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10217,7 +11846,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10258,7 +11887,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -10289,7 +11918,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10315,7 +11944,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10361,7 +11990,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10387,7 +12016,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10413,7 +12042,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10439,7 +12068,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10465,7 +12094,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10511,7 +12140,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10537,7 +12166,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10563,7 +12192,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10589,7 +12218,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10615,7 +12244,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10641,7 +12270,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10747,7 +12376,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10828,7 +12457,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10854,7 +12483,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10880,7 +12509,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10906,7 +12535,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10932,7 +12561,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10958,7 +12587,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -10984,7 +12613,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11010,7 +12639,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11036,7 +12665,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11117,7 +12746,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11223,7 +12852,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11354,7 +12983,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11380,7 +13009,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11411,7 +13040,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11492,7 +13121,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11523,7 +13152,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11554,7 +13183,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11585,7 +13214,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11616,7 +13245,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11697,7 +13326,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11748,7 +13377,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11774,7 +13403,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11830,7 +13459,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11856,7 +13485,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11882,7 +13511,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11908,7 +13537,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11934,7 +13563,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11960,7 +13589,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -11986,7 +13615,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12032,7 +13661,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12058,7 +13687,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12104,7 +13733,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12130,7 +13759,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12156,7 +13785,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12182,7 +13811,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12203,7 +13832,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12234,7 +13863,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12285,7 +13914,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12316,7 +13945,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12347,7 +13976,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12373,7 +14002,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12504,7 +14133,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12535,7 +14164,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12616,7 +14245,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12647,7 +14276,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12773,7 +14402,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12879,7 +14508,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12910,7 +14539,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12961,7 +14590,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -12987,7 +14616,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13013,7 +14642,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13039,7 +14668,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13065,7 +14694,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13091,7 +14720,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13117,7 +14746,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13143,7 +14772,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13169,7 +14798,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13195,7 +14824,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13221,7 +14850,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13247,7 +14876,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13273,7 +14902,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13299,7 +14928,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13325,7 +14954,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13351,7 +14980,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13377,7 +15006,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13403,7 +15032,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13429,7 +15058,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13455,7 +15084,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13481,7 +15110,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13507,7 +15136,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13533,7 +15162,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13559,7 +15188,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13610,7 +15239,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13661,7 +15290,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13677,7 +15306,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane",
@@ -13713,7 +15342,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13739,7 +15368,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13765,7 +15394,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13791,7 +15420,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13817,7 +15446,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13843,7 +15472,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13869,7 +15498,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13895,7 +15524,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13921,7 +15550,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -13947,7 +15576,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -14633,7 +16262,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -14684,7 +16313,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -14715,7 +16344,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -14746,7 +16375,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -14872,7 +16501,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -14898,7 +16527,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -14924,7 +16553,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -14950,7 +16579,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -14976,7 +16605,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -15007,7 +16636,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -15033,7 +16662,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -15054,7 +16683,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -15075,7 +16704,7 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
@@ -15106,10 +16735,1621 @@
         {
           "type": "bike_lane",
           "routeName": "Bike rental",
-          "cost": 1.0,
+          "cost": 1,
           "waitTimeHours": 0.05
         },
         "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000001,
+      "toId": 2000002,
+      "distanceKm": 3,
+      "lanes": [
+        {
+          "type": "railway",
+          "routeName": "MRT 1",
+          "cost": 0.9,
+          "waitTimeHours": 0.1,
+          "baseSpeedKmh": 90,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000002,
+      "toId": 2000003,
+      "distanceKm": 3,
+      "lanes": [
+        {
+          "type": "railway",
+          "routeName": "MRT 1",
+          "cost": 0.9,
+          "waitTimeHours": 0.1,
+          "baseSpeedKmh": 90,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 7",
+          "cost": 0.3,
+          "waitTimeHours": 0.1
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 10",
+          "cost": 0.4,
+          "waitTimeHours": 0.15
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000003,
+      "toId": 2000004,
+      "distanceKm": 2.5,
+      "lanes": [
+        {
+          "type": "railway",
+          "routeName": "MRT 1",
+          "cost": 0.9,
+          "waitTimeHours": 0.1,
+          "baseSpeedKmh": 90,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000004,
+      "toId": 2000005,
+      "distanceKm": 2.5,
+      "lanes": [
+        {
+          "type": "railway",
+          "routeName": "MRT 1",
+          "cost": 0.9,
+          "waitTimeHours": 0.1,
+          "baseSpeedKmh": 90,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000005,
+      "toId": 2000006,
+      "distanceKm": 2.5,
+      "lanes": [
+        {
+          "type": "railway",
+          "routeName": "MRT 1",
+          "cost": 0.9,
+          "waitTimeHours": 0.1,
+          "baseSpeedKmh": 90,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000006,
+      "toId": 2000007,
+      "distanceKm": 2.5,
+      "lanes": [
+        {
+          "type": "railway",
+          "routeName": "MRT 1",
+          "cost": 0.9,
+          "waitTimeHours": 0.1,
+          "baseSpeedKmh": 90,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000007,
+      "toId": 2000008,
+      "distanceKm": 2,
+      "lanes": [
+        {
+          "type": "railway",
+          "routeName": "MRT 1",
+          "cost": 0.9,
+          "waitTimeHours": 0.1,
+          "baseSpeedKmh": 90,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 8",
+          "cost": 0.3,
+          "waitTimeHours": 0.09
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000008,
+      "toId": 2000009,
+      "distanceKm": 2.915,
+      "lanes": [
+        {
+          "type": "railway",
+          "routeName": "MRT 1",
+          "cost": 0.9,
+          "waitTimeHours": 0.1,
+          "baseSpeedKmh": 90,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000009,
+      "toId": 2000010,
+      "distanceKm": 2.236,
+      "lanes": [
+        {
+          "type": "railway",
+          "routeName": "MRT 1",
+          "cost": 0.9,
+          "waitTimeHours": 0.1,
+          "baseSpeedKmh": 90,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000010,
+      "toId": 2000011,
+      "distanceKm": 2.596,
+      "lanes": [
+        {
+          "type": "railway",
+          "routeName": "MRT 1",
+          "cost": 0.9,
+          "waitTimeHours": 0.1,
+          "baseSpeedKmh": 90,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000011,
+      "toId": 2000012,
+      "distanceKm": 2.518,
+      "lanes": [
+        {
+          "type": "railway",
+          "routeName": "MRT 1",
+          "cost": 0.9,
+          "waitTimeHours": 0.1,
+          "baseSpeedKmh": 90,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000013,
+      "toId": 2000014,
+      "distanceKm": 2.5,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 1",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 1",
+          "cost": 0.3,
+          "waitTimeHours": 0.1
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000014,
+      "toId": 2000015,
+      "distanceKm": 2.5,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 1",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 1",
+          "cost": 0.3,
+          "waitTimeHours": 0.1
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000015,
+      "toId": 2000016,
+      "distanceKm": 2.5,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 1",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 1",
+          "cost": 0.3,
+          "waitTimeHours": 0.1
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000016,
+      "toId": 2000017,
+      "distanceKm": 1,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 1",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 1",
+          "cost": 0.3,
+          "waitTimeHours": 0.1
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000017,
+      "toId": 2000005,
+      "distanceKm": 1.5,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 1",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000005,
+      "toId": 2000018,
+      "distanceKm": 2,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 1",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 9",
+          "cost": 0.3,
+          "waitTimeHours": 0.08
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000018,
+      "toId": 2000019,
+      "distanceKm": 2,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 1",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 9",
+          "cost": 0.3,
+          "waitTimeHours": 0.08
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000019,
+      "toId": 2000020,
+      "distanceKm": 2,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 1",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 9",
+          "cost": 0.3,
+          "waitTimeHours": 0.08
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000020,
+      "toId": 2000021,
+      "distanceKm": 2.5,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 1",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 9",
+          "cost": 0.3,
+          "waitTimeHours": 0.08
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000022,
+      "toId": 2000023,
+      "distanceKm": 3.905,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 2",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000023,
+      "toId": 2000024,
+      "distanceKm": 2.915,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 2",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 3",
+          "cost": 0.3,
+          "waitTimeHours": 0.09
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000024,
+      "toId": 2000025,
+      "distanceKm": 2.915,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 2",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000025,
+      "toId": 2000006,
+      "distanceKm": 2.828,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 2",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000006,
+      "toId": 2000026,
+      "distanceKm": 2.5,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 2",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 4",
+          "cost": 0.3,
+          "waitTimeHours": 0.08
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000026,
+      "toId": 2000027,
+      "distanceKm": 2.915,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 2",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000027,
+      "toId": 2000010,
+      "distanceKm": 2.915,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 2",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 5",
+          "cost": 0.3,
+          "waitTimeHours": 0.14
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000010,
+      "toId": 2000028,
+      "distanceKm": 1.655,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 2",
+          "cost": 0.3,
+          "waitTimeHours": 0.05,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 5",
+          "cost": 0.3,
+          "waitTimeHours": 0.14
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000029,
+      "toId": 2000030,
+      "distanceKm": 3.162,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 3",
+          "cost": 0.3,
+          "waitTimeHours": 0.06,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000030,
+      "toId": 2000002,
+      "distanceKm": 3.64,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 3",
+          "cost": 0.3,
+          "waitTimeHours": 0.06,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000002,
+      "toId": 2000031,
+      "distanceKm": 3.202,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 3",
+          "cost": 0.3,
+          "waitTimeHours": 0.06,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 7",
+          "cost": 0.3,
+          "waitTimeHours": 0.1
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000031,
+      "toId": 2000032,
+      "distanceKm": 2.55,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 3",
+          "cost": 0.3,
+          "waitTimeHours": 0.06,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000032,
+      "toId": 2000004,
+      "distanceKm": 3.162,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 3",
+          "cost": 0.3,
+          "waitTimeHours": 0.06,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000004,
+      "toId": 2000033,
+      "distanceKm": 2.236,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 3",
+          "cost": 0.3,
+          "waitTimeHours": 0.06,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000033,
+      "toId": 2000034,
+      "distanceKm": 9.434,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 3",
+          "cost": 0.3,
+          "waitTimeHours": 0.06,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000035,
+      "toId": 2000036,
+      "distanceKm": 3.202,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 4",
+          "cost": 0.3,
+          "waitTimeHours": 0.06,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 6",
+          "cost": 0.3,
+          "waitTimeHours": 0.11
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000036,
+      "toId": 2000037,
+      "distanceKm": 3.905,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 4",
+          "cost": 0.3,
+          "waitTimeHours": 0.06,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 6",
+          "cost": 0.3,
+          "waitTimeHours": 0.11
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000037,
+      "toId": 2000009,
+      "distanceKm": 2.062,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 4",
+          "cost": 0.3,
+          "waitTimeHours": 0.06,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 6",
+          "cost": 0.3,
+          "waitTimeHours": 0.11
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000009,
+      "toId": 2000011,
+      "distanceKm": 4.81,
+      "lanes": [
+        {
+          "type": "tram_line",
+          "routeName": "Tram 4",
+          "cost": 0.3,
+          "waitTimeHours": 0.06,
+          "baseSpeedKmh": 35,
+          "speedMultiplier": 1.6
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000038,
+      "toId": 2000001,
+      "distanceKm": 13.601,
+      "lanes": [
+        {
+          "type": "suburban_rail",
+          "routeName": "Train 1",
+          "cost": 0.6,
+          "waitTimeHours": 0.25,
+          "baseSpeedKmh": 70,
+          "speedMultiplier": 1.4
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000001,
+      "toId": 2000039,
+      "distanceKm": 4.272,
+      "lanes": [
+        {
+          "type": "suburban_rail",
+          "routeName": "Train 1",
+          "cost": 0.6,
+          "waitTimeHours": 0.25,
+          "baseSpeedKmh": 70,
+          "speedMultiplier": 1.4
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000039,
+      "toId": 2000040,
+      "distanceKm": 4.61,
+      "lanes": [
+        {
+          "type": "suburban_rail",
+          "routeName": "Train 1",
+          "cost": 0.6,
+          "waitTimeHours": 0.25,
+          "baseSpeedKmh": 70,
+          "speedMultiplier": 1.4
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 10",
+          "cost": 0.4,
+          "waitTimeHours": 0.15
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000040,
+      "toId": 2000012,
+      "distanceKm": 19.66,
+      "lanes": [
+        {
+          "type": "suburban_rail",
+          "routeName": "Train 1",
+          "cost": 0.6,
+          "waitTimeHours": 0.25,
+          "baseSpeedKmh": 70,
+          "speedMultiplier": 1.4
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000012,
+      "toId": 2000041,
+      "distanceKm": 2.236,
+      "lanes": [
+        {
+          "type": "suburban_rail",
+          "routeName": "Train 1",
+          "cost": 0.6,
+          "waitTimeHours": 0.25,
+          "baseSpeedKmh": 70,
+          "speedMultiplier": 1.4
+        },
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 5",
+          "cost": 0.3,
+          "waitTimeHours": 0.14
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000022,
+      "toId": 2000043,
+      "distanceKm": 2.062,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 2",
+          "cost": 0.3,
+          "waitTimeHours": 0.12
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000043,
+      "toId": 2000044,
+      "distanceKm": 2.121,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 2",
+          "cost": 0.3,
+          "waitTimeHours": 0.12
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000044,
+      "toId": 2000045,
+      "distanceKm": 2.915,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 2",
+          "cost": 0.3,
+          "waitTimeHours": 0.12
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000045,
+      "toId": 2000029,
+      "distanceKm": 6,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 2",
+          "cost": 0.3,
+          "waitTimeHours": 0.12
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000024,
+      "toId": 2000042,
+      "distanceKm": 1.803,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 3",
+          "cost": 0.3,
+          "waitTimeHours": 0.09
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000042,
+      "toId": 2000048,
+      "distanceKm": 3.5,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 3",
+          "cost": 0.3,
+          "waitTimeHours": 0.09
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000048,
+      "toId": 2000004,
+      "distanceKm": 1.581,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 3",
+          "cost": 0.3,
+          "waitTimeHours": 0.09
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000025,
+      "toId": 2000005,
+      "distanceKm": 2.062,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 4",
+          "cost": 0.3,
+          "waitTimeHours": 0.08
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000005,
+      "toId": 2000049,
+      "distanceKm": 1.921,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 4",
+          "cost": 0.3,
+          "waitTimeHours": 0.08
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000049,
+      "toId": 2000050,
+      "distanceKm": 2.746,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 4",
+          "cost": 0.3,
+          "waitTimeHours": 0.08
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000050,
+      "toId": 2000006,
+      "distanceKm": 1.581,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 4",
+          "cost": 0.3,
+          "waitTimeHours": 0.08
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000028,
+      "toId": 2000012,
+      "distanceKm": 3.513,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 5",
+          "cost": 0.3,
+          "waitTimeHours": 0.14
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000035,
+      "toId": 2000016,
+      "distanceKm": 3.606,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 6",
+          "cost": 0.3,
+          "waitTimeHours": 0.11
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000030,
+      "toId": 2000034,
+      "distanceKm": 4.472,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 7",
+          "cost": 0.3,
+          "waitTimeHours": 0.1
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000034,
+      "toId": 2000031,
+      "distanceKm": 3.536,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 7",
+          "cost": 0.3,
+          "waitTimeHours": 0.1
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000033,
+      "toId": 2000032,
+      "distanceKm": 5.385,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 8",
+          "cost": 0.3,
+          "waitTimeHours": 0.09
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000032,
+      "toId": 2000047,
+      "distanceKm": 1.803,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 8",
+          "cost": 0.3,
+          "waitTimeHours": 0.09
+        },
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000047,
+      "toId": 2000008,
+      "distanceKm": 11.597,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 8",
+          "cost": 0.3,
+          "waitTimeHours": 0.09
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000046,
+      "toId": 2000003,
+      "distanceKm": 2.693,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 10",
+          "cost": 0.4,
+          "waitTimeHours": 0.15
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000002,
+      "toId": 2000040,
+      "distanceKm": 7.071,
+      "lanes": [
+        {
+          "type": "bus_lane",
+          "routeName": "Bus 10",
+          "cost": 0.4,
+          "waitTimeHours": 0.15
+        },
+        "sidewalk",
+        "car_lane"
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000016,
+      "toId": 2000025,
+      "distanceKm": 0.707,
+      "lanes": [
+        "sidewalk",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000017,
+      "toId": 2000025,
+      "distanceKm": 0.707,
+      "lanes": [
+        "sidewalk",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 2,
+      "fromId": 2000028,
+      "toId": 2000011,
+      "distanceKm": 1,
+      "lanes": [
+        "sidewalk",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 1,
+      "fromId": 137163,
+      "toId": 738934,
+      "distanceKm": 1.9,
+      "lanes": [
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 1,
+      "fromId": 179090,
+      "toId": 738937,
+      "distanceKm": 1.1,
+      "lanes": [
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 1,
+      "fromId": 270092,
+      "toId": 738934,
+      "distanceKm": 1.3,
+      "lanes": [
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 1,
+      "fromId": 306704,
+      "toId": 738934,
+      "distanceKm": 1.4,
+      "lanes": [
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 1,
+      "fromId": 396348,
+      "toId": 938596,
+      "distanceKm": 0.6,
+      "lanes": [
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 1,
+      "fromId": 439181,
+      "toId": 738934,
+      "distanceKm": 1.7,
+      "lanes": [
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 1,
+      "fromId": 611594,
+      "toId": 738934,
+      "distanceKm": 1.3,
+      "lanes": [
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 1,
+      "fromId": 1878169,
+      "toId": 738934,
+      "distanceKm": 1.7,
+      "lanes": [
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 1,
+      "fromId": 424496,
+      "toId": 738934,
+      "distanceKm": 1.7,
+      "lanes": [
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
+      ]
+    },
+    {
+      "cityId": 1,
+      "fromId": 802408,
+      "toId": 1017302,
+      "distanceKm": 0.3,
+      "lanes": [
+        "sidewalk",
+        "car_lane",
+        {
+          "type": "bike_lane",
+          "routeName": "Bike rental",
+          "cost": 1,
+          "waitTimeHours": 0.05
+        }
       ]
     }
   ]
