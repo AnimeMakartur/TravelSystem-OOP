@@ -152,6 +152,8 @@ class TravelClient:
         ]
         lib.ts_set_target_city.restype = None
         lib.ts_set_target_city.argtypes = [c_void_p, c_int]
+        lib.ts_set_target_hotel.restype = None
+        lib.ts_set_target_hotel.argtypes = [c_void_p, c_int]
         lib.ts_get_profile.restype = c_void_p
         lib.ts_get_profile.argtypes = [c_void_p]
         lib.ts_catalog_size.restype = c_int
@@ -316,6 +318,10 @@ class TravelClient:
     def setTargetCity(self, cityId):
         """Змінити обране місто/агломерацію у поточному профілі туриста."""
         self._lib.ts_set_target_city(self._handle, int(cityId))
+
+    def setTargetHotel(self, hotelId):
+        """Задати готель як стартову й кінцеву точку кожного дня."""
+        self._lib.ts_set_target_hotel(self._handle, int(hotelId))
 
     def getProfile(self):
         return self._takeJson(self._lib.ts_get_profile(self._handle))

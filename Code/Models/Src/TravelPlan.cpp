@@ -29,6 +29,18 @@ void TravelPlan::addDayStep(int day, const TouristDestination& dest) {
     addDayStep(day, dest, std::vector<PathStep>());
 }
 
+void TravelPlan::addDayReturn(int day, const std::vector<PathStep>& transfers) {
+    if (day < 1)
+        day = 1;
+    size_t index = static_cast<size_t>(day - 1);
+    if (days.size() < index + 1)
+        days.resize(index + 1);
+
+    DayItem item;
+    item.transfers = transfers;
+    days[index].push_back(item);
+}
+
 void TravelPlan::calculateTotalMetrics() {
 
     totalCost = 0.0;

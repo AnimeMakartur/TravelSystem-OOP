@@ -35,6 +35,8 @@ class TravelPlan {
     void addDayStep(int day, const TouristDestination& dest,
                     const std::vector<PathStep>& transfers);
     void addDayStep(int day, const TouristDestination& dest); // без переходу (старт дня)
+    // Додає шлях повернення до готелю окремим кроком без об'єкта призначення.
+    void addDayReturn(int day, const std::vector<PathStep>& transfers);
 
     void calculateTotalMetrics();
 

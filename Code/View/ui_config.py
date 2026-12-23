@@ -55,3 +55,4 @@ SortOptions = ["No sorting", "Relevance ↓", "Price ↑", "Price ↓", "Rating 
 SortColumnMap = {2: 2, 3: 2, 4: 3}
 SortAscending = {2: True, 3: False, 4: False}
 PlanColumns = ["Step", "Time, h", "Cost, EUR", "Details"]
+HotelMarkers = {"hotel", "hotels", "hostel", "accommodation", "lodging"}

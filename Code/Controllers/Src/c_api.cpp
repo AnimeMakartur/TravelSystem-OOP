@@ -311,6 +311,14 @@ TRAVEL_API void ts_set_target_city(void* handle, int cityId) {
     asSystem(handle)->setTouristProfile(t);
 }
 
+TRAVEL_API void ts_set_target_hotel(void* handle, int hotelId) {
+    if (!handle || !asSystem(handle)->hasProfile())
+        return;
+    Tourist t = asSystem(handle)->getTourist();
+    t.setTargetHotelId(hotelId);
+    asSystem(handle)->setTouristProfile(t);
+}
+
 TRAVEL_API char* ts_get_profile(void* handle) {
 
     if (!handle)
@@ -326,6 +334,7 @@ TRAVEL_API char* ts_get_profile(void* handle) {
         << ",\"dailyBudget\":" << num(t.getDailyBudget())
         << ",\"totalBudget\":" << num(t.getTotalBudget())
         << ",\"targetCityId\":" << t.getTargetCityId()
+        << ",\"targetHotelId\":" << t.getTargetHotelId()
         << ",\"hasCar\":" << (t.getHasCar() ? "true" : "false")
         << ",\"interests\":" << tagsToJson(t.getInterests()) << "}";
     return toCString(out.str());
@@ -392,6 +401,7 @@ TRAVEL_API char* ts_generate_plan(void* handle) {
     out << "{";
     out << "\"tourist\":" << q(plan.getTourist().getName());
     out << ",\"targetCityId\":" << plan.getTourist().getTargetCityId();
+    out << ",\"targetHotelId\":" << plan.getTourist().getTargetHotelId();
     out << ",\"days\":[";
     const auto& days = plan.getDays();
     for (size_t d = 0; d < days.size(); ++d) {

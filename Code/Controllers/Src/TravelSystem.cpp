@@ -2,7 +2,35 @@
 
 #include "Algorithms.h"
 
+#include <algorithm>
+#include <cctype>
+
 namespace travel {
+namespace {
+std::string normalized(std::string text) {
+    std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) {
+        return static_cast<char>(std::tolower(c));
+    });
+    return text;
+}
+
+bool isHotelDestination(const TouristDestination* dest) {
+    if (!dest)
+        return false;
+    if (normalized(dest->getType()) == "hotel")
+        return true;
+    for (const std::string& tag : dest->getTags()) {
+        const std::string marker = normalized(tag);
+        if (marker == "hotel" || marker == "hotels" || marker == "hostel" ||
+            marker == "accommodation" || marker == "lodging")
+            return true;
+    }
+    const std::string name = normalized(dest->getName());
+    return name.find("hotel") != std::string::npos ||
+           name.find("hostel") != std::string::npos;
+}
+} // namespace
+
 TravelSystem::TravelSystem() : currentPlan(nullptr), hasTourist(false) {}
 TravelSystem::~TravelSystem() {
     for (TouristDestination* dest : catalog)
@@ -86,8 +114,12 @@ std::vector<TouristDestination*> TravelSystem::filterDestinations() {
     if (!hasTourist)
         return {};
     // Каталог лише обраного міста — локації різних міст не змішуються.
+    // Готелі є точками початку/фінішу дня, а не об'єктами для огляду.
+    std::vector<TouristDestination*> cityCatalog = catalogForCity(activeCityId());
+    cityCatalog.erase(std::remove_if(cityCatalog.begin(), cityCatalog.end(), isHotelDestination),
+                      cityCatalog.end());
     // Первинна фільтрація на повний денний бюджет/час і стартову годину дня.
-    return algorithms::linearFilter(catalogForCity(activeCityId()), currentTourist, DAY_START_HOUR,
+    return algorithms::linearFilter(cityCatalog, currentTourist, DAY_START_HOUR,
                                     currentTourist.getDailyBudget(),
                                     currentTourist.getDailyTimeLimit());
 }
@@ -105,12 +137,29 @@ TravelPlan TravelSystem::generatePersonalizedPlan() {
         return plan;
 
     const int cityId = activeCityId();
+    const int hotelId = currentTourist.getTargetHotelId();
+    const bool hasHotel = hotelId >= 0;
+    const bool allowCar = currentTourist.getHasCar();
     const std::vector<Route> cityRoutes = routesForCity(cityId);
 
     // 1. Фільтрація каталогу обраного міста (лінійний пошук)
     std::vector<TouristDestination*> candidates = filterDestinations();
     // 2. Розрахунок релевантності та 3. сортування за нею
     sortDestinations(candidates);
+
+    auto buildPath = [&](int fromId, int toId, double budget) {
+        std::vector<PathStep> path =
+            algorithms::dijkstra(cityRoutes, fromId, toId, budget, allowCar);
+        if (allowCar)
+            path = collapseCarPath(path, fromId, toId, cityId);
+        return path;
+    };
+    auto addPathMetrics = [](const std::vector<PathStep>& path, double& time, double& cost) {
+        for (const PathStep& step : path) {
+            time += step.timeHours;
+            cost += step.cost;
+        }
+    };
 
     // Жадібний розподіл об'єктів по днях з динамічним перерахунком залишків
     std::vector<bool> visited(catalog.size(), false);
@@ -125,7 +174,7 @@ TravelPlan TravelSystem::generatePersonalizedPlan() {
         double budgetLeft = currentTourist.getDailyBudget();
         double timeLeft = currentTourist.getDailyTimeLimit();
         double currentHour = DAY_START_HOUR;
-        int currentId = -1; // вершина, у якій перебуває турист на початку кроку
+        int currentId = hasHotel ? hotelId : -1; // кожен день починається в обраному готелі
 
         for (TouristDestination* dest : candidates) {
             size_t idx = indexOf(dest);
@@ -142,23 +191,33 @@ TravelPlan TravelSystem::generatePersonalizedPlan() {
             double travelTime = 0.0;
             double travelCost = 0.0;
             if (currentId != -1) {
-                // Дейкстра лише по ребрах обраного міста, з поточним залишком бюджету:
-                // на кожному ребрі автоматично обирається найшвидша доступна лінія.
-                // Без власної машини car_lane недоступна.
-                const bool allowCar = currentTourist.getHasCar();
-                path = algorithms::dijkstra(cityRoutes, currentId, dest->getId(), budgetLeft,
-                                            allowCar);
-                if (allowCar)
-                    path = collapseCarPath(path, currentId, dest->getId(), cityId);
+                // Перший переїзд дня — з готелю; далі — від попередньої локації.
+                path = buildPath(currentId, dest->getId(), budgetLeft);
                 if (path.empty())
                     continue; // вершина недосяжна — пропускаємо
-                for (const PathStep& step : path) {
-                    travelTime += step.timeHours;
-                    travelCost += step.cost;
-                }
-                if (travelTime + dest->getVisitDuration() > timeLeft)
+                addPathMetrics(path, travelTime, travelCost);
+            }
+
+            if (travelCost + dest->getCost() > budgetLeft)
+                continue;
+            if (travelTime + dest->getVisitDuration() > timeLeft)
+                continue;
+            if (!dest->isOpen(currentHour + travelTime))
+                continue;
+
+            // Резервуємо час і бюджет на повернення до готелю саме з цієї локації.
+            // Якщо пізніше буде додано наступну локацію, цей резерв заміниться новим маршрутом.
+            if (hasHotel) {
+                const double budgetAfterVisit = budgetLeft - travelCost - dest->getCost();
+                const double timeAfterVisit = timeLeft - travelTime - dest->getVisitDuration();
+                const std::vector<PathStep> returnPath =
+                    buildPath(dest->getId(), hotelId, budgetAfterVisit);
+                if (returnPath.empty())
                     continue;
-                if (travelCost + dest->getCost() > budgetLeft)
+                double returnTime = 0.0;
+                double returnCost = 0.0;
+                addPathMetrics(returnPath, returnTime, returnCost);
+                if (returnCost > budgetAfterVisit || returnTime > timeAfterVisit)
                     continue;
             }
 
@@ -171,6 +230,19 @@ TravelPlan TravelSystem::generatePersonalizedPlan() {
             currentId = dest->getId();
             if (idx < visited.size())
                 visited[idx] = true;
+        }
+
+        // Завершуємо непорожній день маршрутом від останньої локації до того ж готелю.
+        if (hasHotel && currentId != -1 && currentId != hotelId) {
+            const std::vector<PathStep> returnPath = buildPath(currentId, hotelId, budgetLeft);
+            double returnTime = 0.0;
+            double returnCost = 0.0;
+            addPathMetrics(returnPath, returnTime, returnCost);
+            if (!returnPath.empty() && returnCost <= budgetLeft && returnTime <= timeLeft) {
+                plan.addDayReturn(day, returnPath);
+                budgetLeft -= returnCost;
+                timeLeft -= returnTime;
+            }
         }
     }
 

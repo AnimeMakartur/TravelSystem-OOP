@@ -91,8 +91,13 @@ std::vector<PathStep> dijkstra(const std::vector<Route>& routes, int startId, in
             // Пропускаємо ребро, якщо жодна його смуга/лінія не вписується в бюджет
             if (!route.hasAffordableLane(remainingBudget, allowCar))
                 continue;
-            // Автоматичний вибір оптимальної лінії/смуги з мінімальним часом переходу
-            PathStep step(route, route.chooseBestLane(remainingBudget, allowCar));
+            // Автоматичний вибір оптимальної лінії/смуги з мінімальним часом переходу.
+            // Ребро зберігаємо у напрямку фактичного руху u -> v, зокрема на шляху назад.
+            Route directedRoute = route;
+            if (route.getFromId() != u || route.getToId() != v) {
+                directedRoute = Route(route.getCityId(), u, v, route.getDistance(), route.getLanes());
+            }
+            PathStep step(directedRoute, route.chooseBestLane(remainingBudget, allowCar));
             double w = step.timeHours; // вага ребра — мінімальний час переміщення
             // Релаксація: d[v] = min(d[v], d[u] + w(u, v))
             if (dist[u] + w < dist[v]) {

@@ -41,7 +41,8 @@ def fmt_plan_summary(plan):
     """Текстовий підсумок плану."""
     lines = [
         f"=== Personalized travel plan for {plan.get('tourist', '')} "
-        f"(city id={plan.get('targetCityId', -1)}) ===",
+        f"(city id={plan.get('targetCityId', -1)}, "
+        f"hotel id={plan.get('targetHotelId', -1)}) ===",
         f"Total: cost {plan.get('totalCost', 0):g} EUR "
         f"(remaining budget {plan.get('remainingBudget', 0):g} EUR), "
         f"time on site {plan.get('totalVisitTime', 0):g} h, "
@@ -57,15 +58,16 @@ def fmt_plan_summary(plan):
             lines.append("")
             continue
         for i, item in enumerate(items):
+            dest = item.get("destination")
             for t in item.get("transfers", []):
                 lane = t.get("lane", {})
                 desc = lane.get("description", lane.get("type", ""))
+                action = "transfer" if dest else "return"
                 lines.append(
-                    f"  -> transfer {t.get('fromName', t['fromId'])} -> "
+                    f"  -> {action} {t.get('fromName', t['fromId'])} -> "
                     f"{t.get('toName', t['toId'])}: {t['distanceKm']:g} km, "
                     f"{t['timeHours']:g} h, {t['cost']:g} EUR — {desc}"
                 )
-            dest = item.get("destination")
             if dest:
                 lines.append(
                     f"  {i + 1}. {dest['name']} ({dest['type']}, {dest['cost']:g} EUR, "

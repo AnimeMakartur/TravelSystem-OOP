@@ -16,6 +16,7 @@ from ui_config import (
     CatalogColumns,
     CatalogNumeric,
     CatalogSearchColumns,
+    HotelMarkers,
     PlanColumns,
     SortAscending,
     SortColumnMap,
@@ -151,7 +152,14 @@ class MainWindow(QMainWindow):
         gbCity.layout().addWidget(self.lblCityDesc)
         lay.addWidget(gbCity)
 
-        gbAct = self._group("2. Actions")
+        gbHotel = self._group("2. Hotel (daily start and finish)")
+        self.comboHotel = self._combo([], self.onHotelChanged)
+        gbHotel.layout().addWidget(self.comboHotel)
+        self.lblHotelHint = self._label("", wrap=True, gray=True)
+        gbHotel.layout().addWidget(self.lblHotelHint)
+        lay.addWidget(gbHotel)
+
+        gbAct = self._group("3. Actions")
         act = gbAct.layout()
         act.addWidget(self._btn("Catalog of the selected city", self.onShowCatalog))
         act.addWidget(self._btn("Filter by tourist parameters", self.onFilter))
@@ -236,6 +244,17 @@ class MainWindow(QMainWindow):
     def _currentCityId(self):
         return self._comboId(self.comboCity)
 
+    def _currentHotelId(self):
+        return self._comboId(self.comboHotel)
+
+    @staticmethod
+    def _isHotel(dest):
+        text = f"{dest.get('type', '')} {dest.get('name', '')}".lower()
+        tags = {str(t).lower() for t in dest.get("tags", [])}
+        return bool(tags & HotelMarkers) or any(
+            marker in text for marker in ("hotel", "hostel", "готель")
+        )
+
     def _selectedTags(self):
         return self.profilePage.selectedTags()
 
@@ -252,7 +271,7 @@ class MainWindow(QMainWindow):
             cityId=self._currentCityId(),
             hasCar=params["hasCar"],
         )
-
+        self.client.setTargetHotel(self._currentHotelId())
 
     def _fillCities(self):
         self.comboCity.blockSignals(True)
@@ -271,6 +290,27 @@ class MainWindow(QMainWindow):
         idx = self.comboCity.currentIndex()
         self.lblCityDesc.setText(
             self.cities[idx].get("description", "") if 0 <= idx < len(self.cities) else ""
+        )
+
+    def _fillHotels(self):
+        self.comboHotel.blockSignals(True)
+        self.comboHotel.clear()
+        cityId = self._currentCityId()
+        hotels = sorted(
+            (
+                d
+                for d in (self.client.getCatalog(cityId) if cityId >= 0 else [])
+                if self._isHotel(d)
+            ),
+            key=lambda d: str(d.get("name", "")),
+        )
+        for hotel in hotels:
+            self.comboHotel.addItem(hotel["name"], hotel["id"])
+        self.comboHotel.blockSignals(False)
+        self.lblHotelHint.setText(
+            f"Hotels in this city: {len(hotels)}. Each day starts and ends at the selected hotel."
+            if hotels
+            else "No hotels found in this city. Add a destination tagged hotel/accommodation."
         )
 
     def _fillCatalogTable(self, rows):
@@ -342,6 +382,7 @@ class MainWindow(QMainWindow):
         if not self._requireClient():
             return
         cityId = self._currentCityId()
+        self._fillHotels()
         if cityId >= 0:
             try:
                 self._applyProfile()
@@ -349,6 +390,18 @@ class MainWindow(QMainWindow):
                 pass
         self.statusBar().showMessage(f"Selected city id={cityId}")
         self.onShowCatalog()
+
+    def onHotelChanged(self, _index):
+        hotelId = self._currentHotelId()
+        if hotelId >= 0 and self.client:
+            try:
+                self._applyProfile()
+            except Exception as e:
+                self._showError("Hotel selection error", str(e))
+                return
+            self.statusBar().showMessage(
+                f"Hotel: {self.client.destinationName(hotelId)} — daily start and finish"
+            )
 
     def onShowCatalog(self):
         if not self._requireClient():
@@ -394,6 +447,12 @@ class MainWindow(QMainWindow):
 
     def onGenerate(self):
         if not self._requireClient():
+            return
+        if self._currentHotelId() < 0:
+            self._showError(
+                "Hotel not selected",
+                "Select a hotel in the selected city so each day can start and end there.",
+            )
             return
         try:
             self._applyProfile()
@@ -509,11 +568,13 @@ class MainWindow(QMainWindow):
             node.setFont(0, f)
             for it in day.get("items", []):
                 dest = it.get("destination") or {}
-                for t in it.get("transfers", []):
+                transfers = it.get("transfers", [])
+                for t in transfers:
+                    action = "transfer" if dest else "return"
                     QTreeWidgetItem(
                         node,
                         [
-                            f"→ transfer {t.get('fromName', t['fromId'])} → {t.get('toName', t['toId'])}",
+                            f"→ {action} {t.get('fromName', t['fromId'])} → {t.get('toName', t['toId'])}",
                             f"{t['timeHours']:.3f}",
                             f"{t['cost']:g}",
                             f"{t['distanceKm']:g} km — {fmt_transport(t.get('lane', {}))}",
@@ -539,9 +600,14 @@ class MainWindow(QMainWindow):
         self.treePlan.expandAll()
 
     def _fillMetrics(self, plan):
+        hotelId = plan.get("targetHotelId", -1)
+        hotelName = (
+            self.client.destinationName(hotelId) if self.client and hotelId >= 0 else "not selected"
+        )
         self.lblMetrics.setText(
             f"Total cost: {plan.get('totalCost', 0):g} EUR\nRemaining budget: {plan.get('remainingBudget', 0):g} EUR\n"
             f"Travel time: {plan.get('totalTravelTime', 0):.2f} h\nTime on site: {plan.get('totalVisitTime', 0):.2f} h\n"
-            f"Total plan time: {plan.get('totalDuration', 0):.2f} h\nSelected city: id={plan.get('targetCityId', -1)}"
+            f"Total plan time: {plan.get('totalDuration', 0):.2f} h\nSelected city: id={plan.get('targetCityId', -1)}\n"
+            f"Hotel: {hotelName} (id={hotelId})"
         )
         self.txtSummary.setPlainText(plan.get("summary", ""))
