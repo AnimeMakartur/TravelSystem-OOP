@@ -27,6 +27,10 @@ Code/Controllers/*.so
 __pycache__/
 *.pyc
 
+.zip
+*.tar.gz
+*.rar
+
 all_python_code.txt
 all_cpp_code.txt
 Get_all_code.ps1
