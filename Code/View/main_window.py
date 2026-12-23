@@ -388,7 +388,7 @@ class MainWindow(QMainWindow):
                 self._applyProfile()
             except Exception:
                 pass
-        self.statusBar().showMessage(f"Selected city id={cityId}")
+        self.statusBar().showMessage(f"Selected city: {self.comboCity.currentText()}")
         self.onShowCatalog()
 
     def onHotelChanged(self, _index):
@@ -530,6 +530,8 @@ class MainWindow(QMainWindow):
         except (OSError, json.JSONDecodeError) as e:
             self._showError("Load error", str(e))
             return
+        if self.client:
+            plan = self.client.enrichPlan(plan)
         self.lastPlan = plan
         self._fillPlanTree(plan)
         self._fillMetrics(plan)
@@ -548,6 +550,8 @@ class MainWindow(QMainWindow):
         try:
             with open(os.path.join(PlansDir, files[-1]), "r", encoding="utf-8") as f:
                 plan = json.load(f)
+            if self.client:
+                plan = self.client.enrichPlan(plan)
             self.lastPlan = plan
             self._fillPlanTree(plan)
             self._fillMetrics(plan)
@@ -574,7 +578,8 @@ class MainWindow(QMainWindow):
                     QTreeWidgetItem(
                         node,
                         [
-                            f"→ {action} {t.get('fromName', t['fromId'])} → {t.get('toName', t['toId'])}",
+                            f"→ {action} {t.get('fromName') or 'Unknown destination'} → "
+                            f"{t.get('toName') or 'Unknown destination'}",
                             f"{t['timeHours']:.3f}",
                             f"{t['cost']:g}",
                             f"{t['distanceKm']:g} km — {fmt_transport(t.get('lane', {}))}",
@@ -600,14 +605,20 @@ class MainWindow(QMainWindow):
         self.treePlan.expandAll()
 
     def _fillMetrics(self, plan):
+        cityId = plan.get("targetCityId", -1)
         hotelId = plan.get("targetHotelId", -1)
-        hotelName = (
-            self.client.destinationName(hotelId) if self.client and hotelId >= 0 else "not selected"
+        cityName = plan.get("targetCityName") or (
+            self.client.cityName(cityId) if self.client and cityId >= 0 else "Not selected"
+        )
+        hotelName = plan.get("targetHotelName") or (
+            self.client.destinationName(hotelId)
+            if self.client and hotelId >= 0
+            else "Not selected"
         )
         self.lblMetrics.setText(
             f"Total cost: {plan.get('totalCost', 0):g} EUR\nRemaining budget: {plan.get('remainingBudget', 0):g} EUR\n"
             f"Travel time: {plan.get('totalTravelTime', 0):.2f} h\nTime on site: {plan.get('totalVisitTime', 0):.2f} h\n"
-            f"Total plan time: {plan.get('totalDuration', 0):.2f} h\nSelected city: id={plan.get('targetCityId', -1)}\n"
-            f"Hotel: {hotelName} (id={hotelId})"
+            f"Total plan time: {plan.get('totalDuration', 0):.2f} h\nSelected city: {cityName}\n"
+            f"Hotel: {hotelName}"
         )
         self.txtSummary.setPlainText(plan.get("summary", ""))

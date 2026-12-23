@@ -41,8 +41,8 @@ def fmt_plan_summary(plan):
     """Текстовий підсумок плану."""
     lines = [
         f"=== Personalized travel plan for {plan.get('tourist', '')} "
-        f"(city id={plan.get('targetCityId', -1)}, "
-        f"hotel id={plan.get('targetHotelId', -1)}) ===",
+        f"(city: {plan.get('targetCityName') or 'Unknown city'}, "
+        f"hotel: {plan.get('targetHotelName') or 'Not selected'}) ===",
         f"Total: cost {plan.get('totalCost', 0):g} EUR "
         f"(remaining budget {plan.get('remainingBudget', 0):g} EUR), "
         f"time on site {plan.get('totalVisitTime', 0):g} h, "
@@ -64,8 +64,8 @@ def fmt_plan_summary(plan):
                 desc = lane.get("description", lane.get("type", ""))
                 action = "transfer" if dest else "return"
                 lines.append(
-                    f"  -> {action} {t.get('fromName', t['fromId'])} -> "
-                    f"{t.get('toName', t['toId'])}: {t['distanceKm']:g} km, "
+                    f"  -> {action} {t.get('fromName') or 'Unknown destination'} -> "
+                    f"{t.get('toName') or 'Unknown destination'}: {t['distanceKm']:g} km, "
                     f"{t['timeHours']:g} h, {t['cost']:g} EUR — {desc}"
                 )
             if dest:

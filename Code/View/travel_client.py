@@ -274,10 +274,17 @@ class TravelClient:
             lane["waitTimeHours"],
         )
 
+    def cityName(self, cityId):
+        """Назва міста для відображення без технічного ідентифікатора."""
+        for city in self.getCities():
+            if int(city.get("id", -1)) == int(cityId):
+                return str(city.get("name") or "Unknown city")
+        return "Unknown city"
+
     def destinationName(self, destId):
-        """Назва об'єкта за id вершини графа (fallback — 'id=N', якщо об'єкта немає в каталозі)."""
+        """Назва об'єкта для відображення без технічного ідентифікатора."""
         name = self._namesById.get(int(destId))
-        return name if name else f"id={destId}"
+        return name if name else "Unknown destination"
 
     def _enrichPath(self, steps):
         """Додає до кожного кроку маршруту назви вершин (fromName/toName) замість голих ID."""
@@ -349,20 +356,27 @@ class TravelClient:
         """Фільтрація + оцінка релевантності + сортування (UC6, UC7, UC9)."""
         return self._takeJson(self._lib.ts_sorted_destinations(self._handle)) or []
 
-    def generatePlan(self):
-        """Згенерувати персоналізований туристичний план (UC2).
-
-        Трансфери всередині плану збагачені назвами об'єктів (fromName/toName)
-        та рядковими полями смуг; текстовий summary формується тут, у Python.
-        """
-        plan = self._takeJson(self._lib.ts_generate_plan(self._handle))
-        if plan:
-            enrich_lanes(plan)
-            for day in plan.get("days", []):
-                for item in day.get("items", []):
-                    self._enrichPath(item.get("transfers", []))
-            plan["summary"] = fmt_plan_summary(plan)
+    def enrichPlan(self, plan):
+        """Додати назви для GUI та перерахувати summary без технічних ID."""
+        if not plan:
+            return plan
+        enrich_lanes(plan)
+        for day in plan.get("days", []):
+            for item in day.get("items", []):
+                self._enrichPath(item.get("transfers", []))
+        cityId = int(plan.get("targetCityId", -1))
+        hotelId = int(plan.get("targetHotelId", -1))
+        plan["targetCityName"] = self.cityName(cityId) if cityId >= 0 else "Not selected"
+        plan["targetHotelName"] = (
+            self.destinationName(hotelId) if hotelId >= 0 else "Not selected"
+        )
+        plan["summary"] = fmt_plan_summary(plan)
         return plan
+
+    def generatePlan(self):
+        """Згенерувати персоналізований туристичний план (UC2)."""
+        plan = self._takeJson(self._lib.ts_generate_plan(self._handle))
+        return self.enrichPlan(plan)
 
     def close(self):
         if self._handle is not None:
