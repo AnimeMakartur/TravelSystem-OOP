@@ -15,6 +15,7 @@ LANE_KEYS = [
     "tram_line",
     "suburban_rail",
     "railway",
+    "metro_line",
 ]
 
 # Коротка назва (typeUkr)
@@ -27,6 +28,7 @@ LANE_NAMES = [
     "express tram",
     "suburban train",
     "city railway",
+    "metro line",
 ]
 
 # Опис виду транспорту (transportUkr)
@@ -39,6 +41,7 @@ LANE_TRANSPORT = [
     "Express tram",
     "Suburban train",
     "City railway",
+    "Metro (subway)",
 ]
 
 # Дефолтні параметри: (baseSpeedKmh, speedMultiplier, cost, waitTimeHours)
@@ -51,6 +54,7 @@ LANE_DEFAULTS = [
     (35.0, 1.6, 0.30, 0.12),   # tram_line
     (70.0, 1.4, 0.60, 0.25),   # suburban_rail
     (90.0, 1.6, 0.90, 0.30),   # railway
+    (45.0, 1.6, 0.50, 0.08),   # metro_line
 ]
 
 # Типова назва маршруту, якщо routeName у БД не заданий (щоб у плані не було порожньої
@@ -64,34 +68,12 @@ LANE_DEFAULT_NAMES = [
     "Tram",            # tram_line
     "Suburban train",  # suburban_rail
     "Railway",         # railway
+    "Metro",           # metro_line
 ]
-
-# Альтернативні рядкові ключі (українські синоніми) -> canonical key
-LANE_ALIASES = {
-    "тротуар": "sidewalk",
-    "велодоріжка": "bike_lane",
-    "велосипедна доріжка": "bike_lane",
-    "автомобільна смуга": "car_lane",
-    "автомобільна дорога": "car_lane",
-    "автобусна смуга": "bus_lane",
-    "виділена автобусна смуга": "bus_lane",
-    "метробус": "metrobus",
-    "brt": "metrobus",
-    "лінія метробуса": "metrobus",
-    "трамвайна лінія": "tram_line",
-    "швидкісний трамвай": "tram_line",
-    "відокремлена лінія трамвая": "tram_line",
-    "приміська електричка": "suburban_rail",
-    "електричка": "suburban_rail",
-    "залізниця": "railway",
-    "залізнична колія": "railway",
-    "міська залізниця": "railway",
-}
 
 
 def lane_type_to_int(key):
-    """Canonical рядковий ключ (або синонім) -> int enum для C++ API."""
-    key = LANE_ALIASES.get(key, key)
+    """Canonical рядковий ключ -> int enum для C++ API."""
     try:
         return LANE_KEYS.index(key)
     except ValueError:

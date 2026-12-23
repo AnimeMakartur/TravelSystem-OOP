@@ -1,19 +1,5 @@
 @echo off
 chcp 65001 >nul
-REM ================================================================
-REM  TravelSystem — єдиний скрипт запуску: САМ збирає C++ ядро
-REM  (Controllers\travelcore.dll) і запускає програму (Main.py).
-REM
-REM Використання:
-REM   run.bat                        — GUI, база DataBase\travel_db.json
-REM   run.bat <файл_бд.json>         — GUI з вказаною базою
-REM   run.bat --build [args...]      — примусово перезібрати DLL, потім запуск
-REM   run.bat --build-only           — лише зібрати travelcore.dll і вийти
-REM
-REM Збірка ядра: порядок пошуку компілятора g++ -> clang++ -> MSVC cl.
-REM УВАГА: скрипт НЕ змінює поточну папку викликника (pushd/popd), тому
-REM його безпечно викликати через call з будь-якого каталогу.
-REM ================================================================
 pushd "%~dp0" || exit /b 1
 call :main %*
 set "RC=%errorlevel%"
